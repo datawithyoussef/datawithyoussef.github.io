@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Youssef Ashraf | Data Analyst Portfolio</title>
+
+        <!-- Search / link preview -->
+        <meta name="description" content="Data analyst in Cairo working in Python, Pandas and Power BI: catalog data cleaning, failed-order analysis, and an interactive churn dashboard with a full walkthrough.">
+        <meta name="author" content="Youssef Ashraf">
+        <meta name="theme-color" content="#090d16">
+        <link rel="canonical" href="https://datawithyoussef.github.io/">
+
+        <!-- Open Graph (LinkedIn, Facebook, WhatsApp) -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Youssef Ashraf">
+        <meta property="og:title" content="Youssef Ashraf | Data Analyst">
+        <meta property="og:description" content="Python, Pandas and Power BI work: catalog data cleaning, failed-order EDA, and a 5-page churn dashboard walkthrough.">
+        <meta property="og:url" content="https://datawithyoussef.github.io/">
+        <meta property="og:image" content="https://datawithyoussef.github.io/og-preview.jpg">
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Youssef Ashraf, Data Analyst">
+        <meta property="og:locale" content="en_US">
+
+        <!-- Twitter / X -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Youssef Ashraf | Data Analyst">
+        <meta name="twitter:description" content="Python, Pandas and Power BI work: catalog data cleaning, failed-order EDA, and a 5-page churn dashboard walkthrough.">
+        <meta name="twitter:image" content="https://datawithyoussef.github.io/og-preview.jpg">
+        <meta name="twitter:image:alt" content="Youssef Ashraf, Data Analyst">
+
+        <!-- Icons -->
+        <link rel="icon" href="favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Youssef Ashraf",
+          "jobTitle": "Data Analyst",
+          "url": "https://datawithyoussef.github.io/",
+          "image": "https://datawithyoussef.github.io/d33441cd.jpg",
+          "email": "mailto:youssef.ashraaf1@gmail.com",
+          "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+          "sameAs": [
+            "https://www.linkedin.com/in/youssef-ashraf-data/",
+            "https://github.com/datawithyoussef"
+          ],
+          "knowsAbout": ["Python", "Pandas", "Power BI", "DAX", "Power Query", "Excel", "Data Cleaning", "Exploratory Data Analysis"]
+        }
+        </script>
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+        <style>
+            :root {
+                --bg-dark: #090d16;
+                --bg-surface: #111827;
+                --card-bg: #151e30;
+                --card-border: rgba(255, 255, 255, 0.09);
+                --accent: #38bdf8;
+                --accent-hover: #0ea5e9;
+                --accent-glow: rgba(56, 189, 248, 0.25);
+                --powerbi-gold: #facc15;
+                --text-main: #f8fafc;
+                --text-muted: #94a3b8;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 24px;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                background-color: var(--bg-dark);
+                color: var(--text-main);
+                line-height: 1.65;
+                overflow-x: hidden;
+            }
+
+            /* Subtle Ambient Glow */
+            .ambient-glow {
+                position: fixed;
+                top: -180px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 850px;
+                height: 520px;
+                background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(9, 13, 22, 0) 70%);
+                pointer-events: none;
+                z-index: -1;
+            }
+
+            /* Hero Section (No Top Navbar) */
+            .hero {
+                min-height: 86vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                text-align: left;
+                padding: 4.5rem 8% 3.5rem;
+                max-width: 1240px;
+                margin: 0 auto;
+            }
+
+            .hero-split {
+                display: flex;
+                align-items: center;
+                gap: 2.5rem;
+                width: 100%;
+            }
+
+            /* Circular Profile Portrait */
+            .profile-avatar-wrapper {
+                position: relative;
+                width: 320px;
+                height: 320px;
+                flex-shrink: 0;
+                border-radius: 50%;
+                overflow: hidden;
+                border: 3px solid var(--accent);
+                box-shadow: 0 0 48px rgba(56, 189, 248, 0.42);
+                background: linear-gradient(135deg, #151e30 0%, #0f172a 100%);
+                animation: fadeInScale 0.6s ease-out both;
+                transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            box-shadow 0.35s ease;
+            }
+
+            .profile-avatar-wrapper:hover {
+                transform: translateY(-6px) scale(1.03);
+                box-shadow: 0 14px 42px rgba(56, 189, 248, 0.5);
+            }
+
+            .profile-avatar-wrapper img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 20%;
+                display: block;
+                transform: scale(0.88);
+                border-radius: 50%;
+            }
+
+            .avatar-fallback {
+                display: none;
+                width: 100%;
+                height: 100%;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 5.5rem;
+                font-weight: 800;
+                letter-spacing: -1px;
+                background: linear-gradient(135deg, #162238 0%, #0c1322 100%);
+                color: var(--accent);
+            }
+
+            /* Hero Right Column */
+            .hero-info {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero h1 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: clamp(2.5rem, 4.8vw, 3.85rem);
+                font-weight: 800;
+                line-height: 1.12;
+                letter-spacing: -1px;
+                margin-bottom: 0.75rem;
+                animation: slideUp 0.6s ease-out 0.08s both;
+            }
+
+            .hero h1 span {
+                background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .hero-bio {
+                color: var(--text-muted);
+                font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+                max-width: 670px;
+                margin-bottom: 1.85rem;
+                animation: slideUp 0.6s ease-out 0.2s both;
+            }
+
+            .hero-gradient-sub {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+                font-weight: 800;
+                background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                margin-bottom: 1rem;
+                letter-spacing: -0.3px;
+                animation: slideUp 0.6s ease-out 0.16s both;
+            }
+
+            .hero-bio {
+                color: var(--text-muted);
+                font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+                max-width: 670px;
+                margin-bottom: 1.85rem;
+                animation: slideUp 0.6s ease-out 0.24s both;
+            }
+
+            /* Action Row: Explore Projects Button + 4 Glassmorphic Social Icons */
+            .hero-actions {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                animation: slideUp 0.6s ease-out 0.32s both;
+            }
+
+            .btn-primary {
+                padding: 0.85rem 1.75rem;
+                border-radius: 12px;
+                background: var(--accent);
+                color: #090d16;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 0.96rem;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                box-shadow: 0 6px 22px var(--accent-glow);
+                transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                            background-color 0.25s ease,
+                            box-shadow 0.3s ease;
+            }
+
+            .btn-primary:hover {
+                background: var(--accent-hover);
+                transform: translateY(-4px);
+                box-shadow: 0 12px 28px rgba(56, 189, 248, 0.42);
+            }
+
+            .hero-socials {
+                display: flex;
+                align-items: center;
+                gap: 0.7rem;
+            }
+
+            .social-icon-btn {
+                position: relative;
+                width: 46px;
+                height: 46px;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                color: var(--text-main);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                            border-color 0.3s ease,
+                            background-color 0.3s ease,
+                            color 0.3s ease,
+                            box-shadow 0.3s ease;
+            }
+
+            .social-icon-btn svg {
+                width: 20px;
+                height: 20px;
+                fill: currentColor;
+                transition: transform 0.25s ease;
+            }
+
+            .social-icon-btn:hover {
+                transform: translateY(-4px);
+                border-color: var(--accent);
+                background: rgba(56, 189, 248, 0.14);
+                color: var(--accent);
+                box-shadow: 0 10px 24px -6px rgba(56, 189, 248, 0.45);
+            }
+
+            .social-icon-btn:hover svg {
+                transform: scale(1.08);
+            }
+
+            .social-icon-btn::after {
+                content: attr(title);
+                position: absolute;
+                bottom: -32px;
+                left: 50%;
+                transform: translateX(-50%) translateY(4px);
+                background: var(--bg-surface);
+                color: var(--text-main);
+                border: 1px solid var(--card-border);
+                font-size: 0.73rem;
+                font-weight: 600;
+                padding: 0.22rem 0.58rem;
+                border-radius: 6px;
+                white-space: nowrap;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s ease, transform 0.2s ease;
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+            }
+
+            .social-icon-btn:hover::after {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            /* Core Tools Pills Strip */
+            .tools-bar {
+                margin-top: 3.25rem;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                gap: 0.85rem;
+                width: 100%;
+                padding-top: 1.85rem;
+                border-top: 1px solid var(--card-border);
+                animation: slideUp 0.6s ease-out 0.4s both;
+            }
+
+            .tool-badge {
+                background: var(--bg-surface);
+                border: 1px solid var(--card-border);
+                padding: 0.52rem 1rem;
+                border-radius: 10px;
+                font-size: 0.85rem;
+                font-weight: 500;
+                color: var(--text-muted);
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+            }
+
+            .tool-badge:hover {
+                border-color: rgba(56, 189, 248, 0.4);
+                color: var(--text-main);
+                transform: translateY(-2px);
+            }
+
+            .tool-badge svg {
+                width: 16px;
+                height: 16px;
+                color: var(--accent);
+                flex-shrink: 0;
+            }
+
+            @media (max-width: 768px) {
+                .hero {
+                    align-items: center;
+                    text-align: center;
+                    padding-top: 3.25rem;
+                }
+
+                .hero-split {
+                    flex-direction: column;
+                    gap: 1.75rem;
+                    text-align: center;
+                }
+
+                .profile-avatar-wrapper {
+                    width: 250px;
+                    height: 250px;
+                }
+
+                .hero-info {
+                    align-items: center;
+                }
+
+                .hero-actions,
+                .tools-bar {
+                    justify-content: center;
+                }
+            }
+
+            /* Sections Layout */
+            section {
+                padding: 4.5rem 8%;
+                max-width: 1240px;
+                margin: 0 auto;
+            }
+
+            .section-title {
+                text-align: center;
+                margin-bottom: 2.75rem;
+            }
+
+            .section-title h2 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: clamp(1.9rem, 3.5vw, 2.35rem);
+                font-weight: 800;
+                margin-bottom: 0.55rem;
+                letter-spacing: -0.5px;
+            }
+
+            .section-title p {
+                color: var(--text-muted);
+                max-width: 600px;
+                margin: 0 auto;
+                font-size: 0.98rem;
+            }
+
+            /* 2-Column Projects Grid (No Filter Buttons) */
+            .projects-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 2rem;
+            }
+
+            @media (max-width: 860px) {
+                .projects-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* Project Card with Smooth Lift & Cyan Glow */
+            .project-card {
+                background: var(--card-bg);
+                border: 1px solid var(--card-border);
+                border-radius: 18px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            border-color 0.35s ease,
+                            box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .project-card:hover {
+                transform: translateY(-10px);
+                border-color: rgba(56, 189, 248, 0.65);
+                box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.78),
+                            0 0 30px rgba(56, 189, 248, 0.22);
+            }
+
+            .card-thumb {
+                position: relative;
+                aspect-ratio: 16 / 9;
+                width: 100%;
+                overflow: hidden;
+                background: #0d1322;
+                border-bottom: 1px solid var(--card-border);
+                cursor: zoom-in;
+            }
+
+            .card-thumb.media-thumb {
+                cursor: zoom-in;
+                background: #070b14;
+            }
+
+            .card-thumb img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .project-card:hover .card-thumb img {
+                transform: scale(1.05);
+            }
+
+            .card-thumb video {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                display: block;
+                background: #070b14;
+                transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .project-card:hover .card-thumb video {
+                transform: scale(1.02);
+            }
+
+            /* Fallback loader shown only when local video file is not yet hosted (e.g., Sandbox Preview) */
+            .video-loader-overlay {
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(circle at center, rgba(21, 30, 48, 0.92) 0%, rgba(7, 11, 20, 0.98) 100%);
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0.65rem;
+                padding: 1.25rem;
+                text-align: center;
+                z-index: 6;
+                cursor: default;
+            }
+
+            .video-loader-overlay.active {
+                display: flex;
+            }
+
+            .video-loader-overlay p {
+                color: var(--text-muted);
+                font-size: 0.82rem;
+                max-width: 290px;
+                line-height: 1.45;
+            }
+
+            .video-pick-btn {
+                padding: 0.55rem 1.1rem;
+                border-radius: 999px;
+                background: var(--powerbi-gold);
+                color: #090d16;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 0.8rem;
+                font-weight: 800;
+                border: none;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                box-shadow: 0 6px 20px rgba(250, 204, 21, 0.3);
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            .video-pick-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 24px rgba(250, 204, 21, 0.45);
+            }
+
+            /* Floating Click-to-Enlarge Pill Badge on Video */
+            .enlarge-pill {
+                position: absolute;
+                bottom: 12px;
+                left: 12px;
+                padding: 0.38rem 0.82rem;
+                border-radius: 999px;
+                background: rgba(9, 13, 22, 0.86);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                color: var(--text-main);
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 0.74rem;
+                font-weight: 700;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                z-index: 5;
+                pointer-events: none;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+                transition: background-color 0.25s ease,
+                            border-color 0.25s ease,
+                            color 0.25s ease,
+                            transform 0.25s ease;
+            }
+
+            .enlarge-pill svg {
+                width: 13px;
+                height: 13px;
+                color: var(--accent);
+                transition: color 0.25s ease;
+            }
+
+            .card-thumb.media-thumb:hover .enlarge-pill,
+            .project-card:hover .enlarge-pill {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: #090d16;
+                transform: translateY(-2px);
+            }
+
+            .card-thumb.media-thumb:hover .enlarge-pill svg,
+            .project-card:hover .enlarge-pill svg {
+                color: #090d16;
+            }
+
+            .type-tag {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                padding: 0.35rem 0.85rem;
+                border-radius: 8px;
+                font-size: 0.75rem;
+                font-weight: 700;
+                background: rgba(9, 13, 22, 0.86);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                border: 1px solid rgba(56, 189, 248, 0.45);
+                color: var(--accent);
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                z-index: 4;
+            }
+
+            .type-tag svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            .type-tag.pbi {
+                border-color: rgba(250, 204, 21, 0.55);
+                color: var(--powerbi-gold);
+            }
+
+            .card-body {
+                padding: 1.75rem;
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
+            }
+
+            .card-body h3 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 1.32rem;
+                font-weight: 800;
+                margin-bottom: 0.65rem;
+                color: var(--text-main);
+                transition: color 0.3s ease;
+            }
+
+            .project-card:hover .card-body h3 {
+                color: var(--accent);
+            }
+
+            .card-body p {
+                color: var(--text-muted);
+                font-size: 0.93rem;
+                margin-bottom: 1.35rem;
+                flex-grow: 1;
+            }
+
+            .tech-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-bottom: 1.45rem;
+            }
+
+            .tech-tags span {
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                color: #cbd5e1;
+                font-size: 0.78rem;
+                padding: 0.28rem 0.72rem;
+                border-radius: 6px;
+                font-weight: 500;
+            }
+
+            .card-btn {
+                width: 100%;
+                padding: 0.82rem 1.2rem;
+                border-radius: 10px;
+                background: rgba(56, 189, 248, 0.1);
+                border: 1px solid rgba(56, 189, 248, 0.3);
+                color: var(--accent);
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 0.9rem;
+                text-decoration: none;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+                transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+            }
+
+            .card-btn svg {
+                width: 17px;
+                height: 17px;
+                flex-shrink: 0;
+            }
+
+            .card-btn:hover {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: #090d16;
+            }
+
+            .card-btn.btn-theater {
+                background: rgba(250, 204, 21, 0.12);
+                border-color: rgba(250, 204, 21, 0.4);
+                color: var(--powerbi-gold);
+            }
+
+            .card-btn.btn-theater:hover {
+                background: var(--powerbi-gold);
+                border-color: var(--powerbi-gold);
+                color: #090d16;
+            }
+
+            /* Contact Section */
+            .contact-wrapper {
+                border-top: 1px solid var(--card-border);
+            }
+
+            .contact-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(172px, 1fr));
+                gap: 1.35rem;
+            }
+
+            .contact-box {
+                background: var(--card-bg);
+                border: 1px solid var(--card-border);
+                border-radius: 16px;
+                padding: 1.75rem 1.25rem;
+                text-align: center;
+                text-decoration: none;
+                color: var(--text-main);
+                transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            border-color 0.35s ease,
+                            box-shadow 0.35s ease;
+            }
+
+            .contact-box:hover {
+                transform: translateY(-10px);
+                border-color: var(--accent);
+                box-shadow: 0 18px 36px -12px rgba(56, 189, 248, 0.25);
+            }
+
+            .contact-icon {
+                width: 50px;
+                height: 50px;
+                margin: 0 auto 0.95rem;
+                border-radius: 14px;
+                background: rgba(56, 189, 248, 0.1);
+                color: var(--accent);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .contact-icon svg {
+                width: 22px;
+                height: 22px;
+                fill: currentColor;
+            }
+
+            .contact-box h4 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 1.02rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .contact-box span {
+                color: var(--text-muted);
+                font-size: 0.85rem;
+                word-break: break-word;
+            }
+
+            footer {
+                text-align: center;
+                padding: 2rem;
+                border-top: 1px solid var(--card-border);
+                color: var(--text-muted);
+                font-size: 0.85rem;
+            }
+
+            /* Lightbox Modal for Project Images */
+            .lightbox {
+                position: fixed;
+                inset: 0;
+                background: rgba(5, 8, 15, 0.92);
+                display: none;
+                justify-content: center;
+                align-items: center;
+                padding: 2rem;
+                z-index: 2000;
+                cursor: zoom-out;
+            }
+
+            .lightbox.open {
+                display: flex;
+            }
+
+            .lightbox img {
+                max-width: 92%;
+                max-height: 88vh;
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+            }
+
+            /* Full Screen Theatre Modal for Power BI Demo */
+            .video-modal {
+                position: fixed;
+                inset: 0;
+                background: rgba(4, 7, 13, 0.94);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                display: none;
+                justify-content: center;
+                align-items: center;
+                padding: 1.25rem;
+                z-index: 2100;
+            }
+
+            .video-modal.open {
+                display: flex;
+            }
+
+            .video-modal-content {
+                position: relative;
+                width: min(94vw, 1280px);
+                background: var(--bg-surface);
+                border: 1px solid rgba(56, 189, 248, 0.4);
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.92), 0 0 40px rgba(56, 189, 248, 0.15);
+                animation: fadeInScale 0.25s ease-out both;
+            }
+
+            .video-modal-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.9rem 1.25rem;
+                background: rgba(9, 13, 22, 0.9);
+                border-bottom: 1px solid var(--card-border);
+            }
+
+            .video-modal-title {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 0.98rem;
+                font-weight: 700;
+                color: var(--text-main);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .video-modal-title svg {
+                width: 18px;
+                height: 18px;
+                color: var(--powerbi-gold);
+            }
+
+            .video-modal-close {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                border: 1px solid var(--card-border);
+                background: rgba(255, 255, 255, 0.05);
+                color: var(--text-main);
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            }
+
+            .video-modal-close:hover {
+                background: rgba(239, 68, 68, 0.2);
+                border-color: rgba(239, 68, 68, 0.6);
+                color: #f87171;
+            }
+
+            .video-modal-stage {
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                max-height: 86vh;
+                background: #04070d;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .video-modal-stage video {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                display: block;
+                background: #000;
+            }
+
+            @keyframes slideUp {
+                from { opacity: 0; transform: translateY(18px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            @keyframes fadeInScale {
+                from { opacity: 0; transform: scale(0.94); }
+                to { opacity: 1; transform: scale(1); }
+            }
+            /* Hero role line */
+            .hero-role {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.34rem 0.9rem;
+                margin-bottom: 0.9rem;
+                border-radius: 999px;
+                background: rgba(56, 189, 248, 0.12);
+                border: 1px solid rgba(56, 189, 248, 0.42);
+                color: var(--accent);
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 0.78rem;
+                font-weight: 700;
+                letter-spacing: 0.09em;
+                text-transform: uppercase;
+                animation: slideUp 0.6s ease-out 0.04s both;
+            }
+
+            /* Secondary hero CTA */
+            .btn-secondary {
+                padding: 0.85rem 1.55rem;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                color: var(--text-main);
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 0.96rem;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                            background-color 0.25s ease,
+                            border-color 0.25s ease;
+            }
+
+            .btn-secondary:hover {
+                background: rgba(56, 189, 248, 0.14);
+                border-color: rgba(56, 189, 248, 0.55);
+                transform: translateY(-4px);
+            }
+
+            .btn-secondary svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            /* Poster frame + play badge on the Power BI card */
+            .card-thumb img.fit-contain {
+                object-fit: contain;
+                background: #070b14;
+            }
+
+            .play-badge {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 66px;
+                height: 66px;
+                border-radius: 50%;
+                background: rgba(9, 13, 22, 0.72);
+                border: 2px solid rgba(56, 189, 248, 0.8);
+                color: var(--accent);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 5;
+                pointer-events: none;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+                transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                            background-color 0.25s ease,
+                            color 0.25s ease;
+            }
+
+            .play-badge svg {
+                width: 24px;
+                height: 24px;
+                margin-left: 3px;
+            }
+
+            .project-card:hover .play-badge {
+                transform: translate(-50%, -50%) scale(1.09);
+                background: var(--accent);
+                color: #090d16;
+            }
+
+            /* Closing call to action */
+            .cta-band {
+                border-top: 1px solid var(--card-border);
+                text-align: center;
+                padding-top: 3rem;
+                margin-top: 3rem;
+            }
+
+            .cta-band h2 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: clamp(1.75rem, 3.2vw, 2.2rem);
+                font-weight: 800;
+                letter-spacing: -0.5px;
+                margin-bottom: 0.9rem;
+            }
+
+            .cta-band p {
+                color: var(--text-muted);
+                font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+                line-height: 1.7;
+                max-width: 640px;
+                margin: 0 auto 1.9rem;
+            }
+
+            .cta-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            /* Project cards: problem / what I did / result / proof */
+            .card-points {
+                margin: 0 0 1.35rem;
+            }
+
+            .card-points dt {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 0.7rem;
+                font-weight: 700;
+                letter-spacing: 0.09em;
+                text-transform: uppercase;
+                color: var(--accent);
+                margin-bottom: 0.28rem;
+            }
+
+            .card-points dd {
+                color: var(--text-muted);
+                font-size: 0.92rem;
+                line-height: 1.62;
+                margin: 0 0 0.95rem;
+            }
+
+            .card-points dd:last-of-type {
+                margin-bottom: 0;
+            }
+
+            /* Services */
+            .services-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+                gap: 1.35rem;
+            }
+
+            .service-card {
+                background: var(--card-bg);
+                border: 1px solid var(--card-border);
+                border-radius: 16px;
+                padding: 1.75rem 1.5rem;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .service-card h3 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 1.06rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .service-card p {
+                color: var(--text-muted);
+                font-size: 0.92rem;
+                line-height: 1.62;
+                margin: 0;
+            }
+
+            /* About */
+            .about-text {
+                max-width: 720px;
+                margin: 0 auto;
+                text-align: center;
+                color: var(--text-muted);
+                font-size: clamp(0.98rem, 1.6vw, 1.06rem);
+                line-height: 1.78;
+            }
+
+            .about-text strong {
+                color: var(--text-main);
+                font-weight: 600;
+            }
+
+            /* Sticky contact button */
+            .sticky-cta {
+                position: fixed;
+                right: 1.25rem;
+                bottom: 1.25rem;
+                z-index: 40;
+                padding: 0.8rem 1.35rem;
+                border-radius: 999px;
+                background: var(--accent);
+                color: #090d16;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 0.9rem;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                transform: translateY(14px);
+                pointer-events: none;
+                transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+            }
+
+            .sticky-cta.visible {
+                opacity: 1;
+                transform: none;
+                pointer-events: auto;
+            }
+
+            .sticky-cta:hover {
+                background: var(--accent-hover);
+            }
+
+            @media (max-width: 768px) {
+                .sticky-cta {
+                    right: 1rem;
+                    bottom: 1rem;
+                    padding: 0.7rem 1.1rem;
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <a href="#contact" class="sticky-cta" id="stickyCta">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <polyline points="3 7 12 13 21 7"></polyline>
+            </svg>
+            Talk to me
+        </a>
+
+        <div class="ambient-glow"></div>
+
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-split">
+                <!-- Left Column: Circular Profile Portrait -->
+                <div class="profile-avatar-wrapper">
+                    <img src="d33441cd.jpg" alt="Youssef Ashraf" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                    <div class="avatar-fallback" aria-hidden="true">YA</div>
+                </div>
+
+                <!-- Right Column: Name, Bio & Action Row -->
+                <div class="hero-info">
+                    <p class="hero-role">Data Analyst</p>
+                    <h1>Youssef <span>Ashraf</span></h1>
+                    <p class="hero-bio">
+                        I'm a data analyst who turns complex datasets into clean pipelines, exploratory insights and interactive Power BI dashboards, using Python, Pandas, DAX and Excel.
+                    </p>
+
+                    <!-- Action Row: Explore Projects + 4 Sleek Social Icons -->
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn-primary">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                <polyline points="3 7 12 13 21 7"></polyline>
+                            </svg>
+                            Talk to me
+                        </a>
+
+                        <a href="#projects" class="btn-secondary">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                            Explore Projects
+                        </a>
+
+                        <div class="hero-socials">
+                            <!-- LinkedIn -->
+                            <a href="https://www.linkedin.com/in/youssef-ashraf-data/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn">
+                                <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            </a>
+
+                            <!-- Gmail -->
+                            <a href="mailto:youssef.ashraaf1@gmail.com" class="social-icon-btn" title="Gmail" aria-label="Gmail">
+                                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            </a>
+
+                            <!-- WhatsApp -->
+                            <a href="https://wa.me/201093693837" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="WhatsApp" aria-label="WhatsApp">
+                                <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+                            </a>
+
+                            <!-- GitHub -->
+                            <a href="https://github.com/datawithyoussef" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Tools Pills Strip -->
+            <div class="tools-bar">
+                <div class="tool-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    Python &amp; Pandas
+                </div>
+                <div class="tool-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    Power BI &amp; DAX
+                </div>
+                <div class="tool-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                    Power Query
+                </div>
+                <div class="tool-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="9" x2="9" y2="21"></line></svg>
+                    Excel
+                </div>
+                <div class="tool-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    Jupyter Notebook
+                </div>
+            </div>
+        </header>
+
+        <!-- Featured Projects Section (No Filter Buttons) -->
+        <section id="projects">
+            <div class="section-title">
+                <h2>Featured Projects</h2>
+                <p>Explore my interactive Power BI dashboard walkthrough and Python data analysis repositories on GitHub.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1: Power BI Dashboard (Original Video + Click-to-Enlarge) -->
+                <article class="project-card">
+                    <div class="card-thumb media-thumb" onclick="openVideoModal()" title="Play the walkthrough">
+                        <span class="type-tag pbi">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            Power BI Dashboard
+                        </span>
+
+                        <!-- Floating Click to Enlarge Pill -->
+                        <span class="enlarge-pill">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                            Play walkthrough · 1:21
+                        </span>
+
+                        <!-- Poster frame from the walkthrough itself (overview page, ~0:24) -->
+                        <img class="fit-contain" src="churn-overview-poster.jpg" alt="Churn overview page of the Power BI dashboard: 6,687 customers, 1,796 churned, 26.86% churn rate, $66,094 monthly lost revenue">
+
+                        <span class="play-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                        </span>
+                    </div>
+
+                    <div class="card-body">
+                        <h3>Telecom Churn Dashboard — Databel case study</h3>
+                        <dl class="card-points">
+                            <dt>Problem</dt>
+                            <dd>Databel, a fictional telecom provider from DataCamp's case study, is losing customers and has no single view of who is leaving or why.</dd>
+                            <dt>What I did</dt>
+                            <dd>Built a 5-page Power BI dashboard over 6,687 customer records with Power Query and DAX: churn by contract, payment method, age group, data plan and extra charges.</dd>
+                            <dt>Result</dt>
+                            <dd>26.86% churn rate pinned down: 1,796 churned customers, $66,094 of monthly revenue lost, and the customer segments behind both numbers.</dd>
+                            <dt>Proof</dt>
+                            <dd>Training case study, not client work. The walkthrough below is the dashboard itself, page by page.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>Power BI</span>
+                            <span>DAX</span>
+                            <span>Power Query</span>
+                            <span>Data Modeling</span>
+                        </div>
+                        <button type="button" class="card-btn btn-theater" onclick="openVideoModal()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                            Watch the walkthrough
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 2: Jupyter Notebook 1 -->
+                <article class="project-card">
+                    <div class="card-thumb" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="thumb-bestbuy.jpg" alt="Result of the catalog cleaning: 1,303 raw records reduced to 1,243 clean rows, 16 standardized fields, 0 missing values, 29 duplicate rows removed">
+                        <span class="type-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Jupyter Notebook
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Best Buy Laptop Catalog — Data Cleaning</h3>
+                        <dl class="card-points">
+                            <dt>Problem</dt>
+                            <dd>A scraped laptop catalog of 1,303 rows that disagreed with itself: duplicate listings, inconsistent fields, mixed price formats.</dd>
+                            <dt>What I did</dt>
+                            <dd>Cleaned and standardised it in Python and Pandas, documented every decision, and wrote the technical report alongside the notebook.</dd>
+                            <dt>Result</dt>
+                            <dd>1,243 analysis-ready rows across 16 standardised fields, no missing values, 29 duplicate rows removed, prices in EGP.</dd>
+                            <dt>Proof</dt>
+                            <dd>Notebook, charts and the written report are in the repo.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>Data Cleaning</span>
+                            <span>Jupyter</span>
+                        </div>
+                        <a href="https://github.com/datawithyoussef/Best-Buy-Laptop-Catalog-Data-Cleaning" target="_blank" rel="noopener noreferrer" class="card-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                            Open the repo on GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3: Jupyter Notebook 2 -->
+                <article class="project-card">
+                    <div class="card-thumb" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="thumb-gett.jpg" alt="Chart of failed orders by failure reason: 7,307 orders cancelled by the customer and 3,409 rejected by the system">
+                        <span class="type-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Jupyter Notebook
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Gett — Failed Orders Analysis</h3>
+                        <dl class="card-points">
+                            <dt>Problem</dt>
+                            <dd>Failed orders were reported as one number, which hid whether customers were cancelling or the platform was rejecting them.</dd>
+                            <dt>What I did</dt>
+                            <dd>Split 10,716 failed orders by reason, joined the driver dispatch logs, applied IQR outlier filtering to delivery times and looked at where ETAs break down.</dd>
+                            <dt>Result</dt>
+                            <dd>7,307 customer cancellations against 3,409 system rejections, and the ETA bottlenecks behind the late orders.</dd>
+                            <dt>Proof</dt>
+                            <dd>Every chart and cell in the notebook is reproducible from the repo.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>EDA</span>
+                            <span>Visualization</span>
+                        </div>
+                        <a href="https://github.com/datawithyoussef/Gett-Failed-Orders-Analysis" target="_blank" rel="noopener noreferrer" class="card-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                            Open the repo on GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4: Jupyter Notebook 3 -->
+                <article class="project-card">
+                    <div class="card-thumb" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="thumb-coursera.jpg" alt="Chart of memory usage per column before and after optimization, cutting the dataset from 10.5 MB to 0.43 MB">
+                        <span class="type-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Jupyter Notebook
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Coursera Learner Career Insights</h3>
+                        <dl class="card-points">
+                            <dt>Problem</dt>
+                            <dd>A survey of 19,158 learners that was heavy to work with and hard to compare across columns.</dd>
+                            <dt>What I did</dt>
+                            <dd>Explored career-transition and completion patterns, then downcast each column's data type to shrink the frame without losing information.</dd>
+                            <dt>Result</dt>
+                            <dd>Memory cut from 10.5 MB to 0.43 MB, about 96% less, with the completion drivers and career-change patterns still intact.</dd>
+                            <dt>Proof</dt>
+                            <dd>The before/after memory table and every chart are in the notebook.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>Memory Optimization</span>
+                            <span>Jupyter</span>
+                        </div>
+                        <a href="https://github.com/datawithyoussef/Coursera-Learner-Career_Insights" target="_blank" rel="noopener noreferrer" class="card-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                            Open the repo on GitHub
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services">
+            <div class="section-title">
+                <h2>What I can do for you</h2>
+                <p>Three ways I usually get hired. Each one starts from a file or an export you already have.</p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card">
+                    <h3>Dashboard build</h3>
+                    <p>Your spreadsheets or database turned into a Power BI dashboard: modelled, cleaned, with the measures you actually ask questions about.</p>
+                </article>
+
+                <article class="service-card">
+                    <h3>Data cleaning</h3>
+                    <p>One messy file or a folder of exports turned into a consistent table: duplicates, formats, missing values, and a note on every decision.</p>
+                </article>
+
+                <article class="service-card">
+                    <h3>EDA report</h3>
+                    <p>A written analysis of one dataset: the questions you want answered, the charts that answer them, and what the data does and does not support.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <div class="section-title">
+                <h2>About</h2>
+            </div>
+            <p class="about-text">
+                I'm <strong>Youssef Ashraf</strong>, a data analyst in Cairo. I trained through <strong>DataCamp</strong>'s data analyst track and work in <strong>Python, Pandas, Power BI, DAX, Power Query and Excel</strong>. Most projects start with a messy export: I clean it, then build the dashboard or the analysis that answers the question behind it.
+            </p>
+        </section>
+
+        <!-- Contact and closing call to action -->
+        <section id="contact" class="contact-wrapper">
+            <div class="section-title">
+                <h2>Let's talk about your data</h2>
+                <p>Available for freelance data analysis projects, consulting, and full-time opportunities.</p>
+            </div>
+
+            <div class="contact-grid">
+                <a href="https://www.linkedin.com/in/youssef-ashraf-data/" target="_blank" rel="noopener noreferrer" class="contact-box">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </div>
+                    <h4>LinkedIn</h4>
+                    <span>linkedin.com/in/<wbr>youssef-ashraf-data</span>
+                </a>
+
+                <a href="https://github.com/datawithyoussef" target="_blank" rel="noopener noreferrer" class="contact-box">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                    </div>
+                    <h4>GitHub</h4>
+                    <span>@datawithyoussef</span>
+                </a>
+
+                <a href="mailto:youssef.ashraaf1@gmail.com" class="contact-box">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <h4>Email</h4>
+                    <span>youssef.ashraaf1<wbr>@gmail.com</span>
+                </a>
+
+                <a href="https://wa.me/201093693837" target="_blank" rel="noopener noreferrer" class="contact-box">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+                    </div>
+                    <h4>WhatsApp</h4>
+                    <span>Chat on WhatsApp</span>
+                </a>
+
+                <div class="contact-box">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                    </div>
+                    <h4>Location</h4>
+                    <span>Cairo, Egypt</span>
+                </div>
+            </div>
+            <div id="work-with-me" class="cta-band">
+                <p>
+                    If your data is spread across spreadsheets, exports and half-finished reports, and you want answers out of it that actually help your business, talk to me. Tell me what you are trying to find out, and I'll tell you what it takes.
+                </p>
+                <div class="cta-actions">
+                    <a href="mailto:youssef.ashraaf1@gmail.com" class="btn-primary">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                            <polyline points="3 7 12 13 21 7"></polyline>
+                        </svg>
+                        Email me
+                    </a>
+                    <a href="https://wa.me/201093693837" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+                        Message me on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Youssef Ashraf — Data Analyst Portfolio</p>
+        </footer>
+
+        <!-- Image Lightbox Modal -->
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+            <img id="lightbox-img" src="" alt="Project Preview">
+        </div>
+
+        <!-- Full Screen Theatre Lightbox Modal -->
+        <div class="video-modal" id="videoLightbox" onclick="handleVideoModalBackdrop(event)">
+            <div class="video-modal-content">
+                <div class="video-modal-header">
+                    <div class="video-modal-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        Telecom Customer Churn Analysis — Power BI Dashboard Walkthrough
+                    </div>
+                    <button type="button" class="video-modal-close" onclick="closeVideoModal()" aria-label="Close">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                <div class="video-modal-stage" id="video-modal-stage">
+                    <video id="modalVideo" src="churn-walkthrough.mp4" poster="churn-overview-poster.jpg" controls playsinline preload="none"></video>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Sticky contact button: shows once the hero is behind you, hides at the closing CTA
+            (function initStickyCta() {
+                const sticky = document.getElementById('stickyCta');
+                const closing = document.getElementById('work-with-me');
+                if (!sticky) return;
+
+                function update() {
+                    const pastHero = window.scrollY > 480;
+                    let atEnd = false;
+                    if (closing) {
+                        atEnd = closing.getBoundingClientRect().top < window.innerHeight - 80;
+                    }
+                    sticky.classList.toggle('visible', pastHero && !atEnd);
+                }
+
+                window.addEventListener('scroll', update, { passive: true });
+                window.addEventListener('resize', update);
+                update();
+            })();
+
+            // Auto-detect profile image extension on GitHub (jpg, jpeg, png, webp, or extensionless)
+            const avatarCandidates = ['d33441cd.jpeg', 'd33441cd.png', 'd33441cd.webp', 'd33441cd.JPG', 'd33441cd.JPEG', 'd33441cd.PNG', 'd33441cd'];
+            let avatarTryIndex = 0;
+
+            function tryNextAvatarExt(img) {
+                if (avatarTryIndex < avatarCandidates.length) {
+                    img.src = avatarCandidates[avatarTryIndex++];
+                } else {
+                    img.style.display = 'none';
+                    if (img.nextElementSibling) {
+                        img.nextElementSibling.style.display = 'flex';
+                    }
+                }
+            }
+
+            // Lightbox Image Zoom
+            function openLightbox(src) {
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightbox-img');
+                if (lightbox && lightboxImg && src) {
+                    lightboxImg.src = src;
+                    lightbox.classList.add('open');
+                }
+            }
+
+            function closeLightbox() {
+                const lightbox = document.getElementById('lightbox');
+                if (lightbox) {
+                    lightbox.classList.remove('open');
+                }
+            }
+
+            // Full Screen Theatre Modal for the Power BI walkthrough
+            function openVideoModal() {
+                const modal = document.getElementById('videoLightbox');
+                const modalVideo = document.getElementById('modalVideo');
+                if (!modal || !modalVideo) return;
+                modal.classList.add('open');
+                modalVideo.play().catch(() => {});
+            }
+
+            function closeVideoModal() {
+                const modal = document.getElementById('videoLightbox');
+                const modalVideo = document.getElementById('modalVideo');
+                if (modalVideo) {
+                    modalVideo.pause();
+                }
+                if (modal) {
+                    modal.classList.remove('open');
+                }
+            }
+
+            function handleVideoModalBackdrop(event) {
+                if (event.target.id === 'videoLightbox') {
+                    closeVideoModal();
+                }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                    closeVideoModal();
+                }
+            });
+        </script>
+    </body>
+    </html>
