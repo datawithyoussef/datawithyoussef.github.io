@@ -1074,6 +1074,19 @@
                 margin: 0;
             }
 
+            .service-meta {
+                margin-top: 0.9rem;
+                padding-top: 0.85rem;
+                border-top: 1px solid var(--card-border);
+                font-size: 0.86rem;
+                color: var(--text-muted);
+            }
+
+            .service-meta strong {
+                color: var(--text-main);
+                font-weight: 600;
+            }
+
             /* About */
             .about-text {
                 max-width: 720px;
@@ -1156,10 +1169,10 @@
 
                 <!-- Right Column: Name, Bio & Action Row -->
                 <div class="hero-info">
-                    <p class="hero-role">Data Analyst</p>
+                    <p class="hero-role">Data &amp; BI</p>
                     <h1>Youssef <span>Ashraf</span></h1>
                     <p class="hero-bio">
-                        I am a data analyst with 2 years of experience, turning complex datasets into clean pipelines, exploratory insights and interactive Power BI dashboards with Python, Pandas, DAX and Excel.
+                        Data Analyst &amp; BI Specialist with 2 years of experience. I help businesses transform messy spreadsheets and fragmented exports into automated Power BI dashboards and clear, revenue-focused insights using Python, SQL, and DAX.
                     </p>
 
                     <!-- Action Row: Explore Projects + 4 Sleek Social Icons -->
@@ -1299,7 +1312,7 @@
                         <h3>Best Buy Laptop Catalog — Data Cleaning</h3>
                         <dl class="card-points">
                             <dt>Problem</dt>
-                            <dd>A scraped laptop catalog of 1,303 rows that disagreed with itself: duplicate listings, inconsistent fields, mixed price formats.</dd>
+                            <dd>An uncurated e-commerce catalog scrape containing 1,303 SKUs was corrupted by duplicated records, inconsistently formatted EGP prices with no currency label in the file, and unstandardized hardware specifications.</dd>
                             <dt>What I did</dt>
                             <dd>Cleaned and standardised it in Python and Pandas, documented every decision, and wrote the technical report alongside the notebook.</dd>
                             <dt>Result</dt>
@@ -1371,7 +1384,7 @@
                             <dt>What I did</dt>
                             <dd>Explored career-transition and completion patterns, then downcast each column's data type to shrink the frame without losing information.</dd>
                             <dt>Result</dt>
-                            <dd>Memory cut from 10.5 MB to 0.43 MB, about 96% less, with the completion drivers and career-change patterns still intact.</dd>
+                            <dd>Downcasted data structures and optimized categorical columns cut memory from 10.5 MB to 0.43 MB, a 96% reduction, with the data and every pattern intact.</dd>
                             <dt>Proof</dt>
                             <dd>The before/after memory table and every chart are in the notebook.</dd>
                         </dl>
@@ -1395,23 +1408,26 @@
         <section id="services">
             <div class="section-title">
                 <h2>What I can do for you</h2>
-                <p>Three ways I usually get hired. Each one starts from a file or an export you already have.</p>
+                <p>Three tailored data engagements designed to turn raw business exports into executive clarity:</p>
             </div>
 
             <div class="services-grid">
                 <article class="service-card">
                     <h3>Dashboard build</h3>
                     <p>Your spreadsheets or database turned into a Power BI dashboard: modelled, cleaned, with the measures you actually ask questions about.</p>
+                    <p class="service-meta"><strong>Turnaround:</strong> 5–7 days<br><strong>Rate:</strong> from $30/hour</p>
                 </article>
 
                 <article class="service-card">
                     <h3>Data cleaning</h3>
                     <p>One messy file or a folder of exports turned into a consistent table: duplicates, formats, missing values, and a note on every decision.</p>
+                    <p class="service-meta"><strong>Turnaround:</strong> 2–3 days<br><strong>Rate:</strong> from $30/hour</p>
                 </article>
 
                 <article class="service-card">
                     <h3>EDA report</h3>
                     <p>A written analysis of one dataset: the questions you want answered, the charts that answer them, and what the data does and does not support.</p>
+                    <p class="service-meta"><strong>Turnaround:</strong> 3–5 days<br><strong>Rate:</strong> from $30/hour</p>
                 </article>
             </div>
         </section>
