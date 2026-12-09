@@ -80,7 +80,7 @@
 
             html {
                 scroll-behavior: smooth;
-                scroll-padding-top: 24px;
+                scroll-padding-top: 78px;
             }
 
             body {
@@ -102,6 +102,53 @@
                 background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(9, 13, 22, 0) 70%);
                 pointer-events: none;
                 z-index: -1;
+            }
+
+            /* Sticky anchor nav */
+            .site-nav {
+                position: sticky;
+                top: 0;
+                z-index: 60;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                padding: 0.8rem 8%;
+                background: rgba(9, 13, 22, 0.86);
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+                border-bottom: 1px solid var(--card-border);
+            }
+
+            .nav-brand {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 800;
+                font-size: 0.95rem;
+                letter-spacing: -0.2px;
+                color: var(--text-main);
+                text-decoration: none;
+            }
+
+            .nav-brand:hover {
+                color: var(--accent);
+            }
+
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            .nav-links a {
+                color: var(--text-muted);
+                font-size: 0.9rem;
+                font-weight: 500;
+                text-decoration: none;
+                transition: color 0.2s ease;
+            }
+
+            .nav-links a:hover {
+                color: var(--accent);
             }
 
             /* Hero Section (No Top Navbar) */
@@ -329,14 +376,35 @@
             /* Core Tools Pills Strip */
             .tools-bar {
                 margin-top: 3.25rem;
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: flex-start;
-                gap: 0.85rem;
                 width: 100%;
                 padding-top: 1.85rem;
                 border-top: 1px solid var(--card-border);
                 animation: slideUp 0.6s ease-out 0.4s both;
+            }
+
+            .tools-label {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.11em;
+                text-transform: uppercase;
+                color: var(--accent);
+                margin-bottom: 0.85rem;
+            }
+
+            .tools-pills {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                gap: 0.85rem;
+            }
+
+            .tools-domains {
+                color: var(--text-muted);
+                font-size: 0.9rem;
+                line-height: 1.62;
+                max-width: 760px;
+                margin-top: 1.1rem;
             }
 
             .tool-badge {
@@ -389,8 +457,20 @@
                 }
 
                 .hero-actions,
-                .tools-bar {
+                .tools-pills {
                     justify-content: center;
+                }
+
+                .site-nav {
+                    padding: 0.7rem 5%;
+                }
+
+                .nav-links {
+                    gap: 1rem;
+                }
+
+                .nav-links a {
+                    font-size: 0.85rem;
                 }
             }
 
@@ -706,6 +786,19 @@
                 color: #090d16;
             }
 
+            /* Whole card opens its case study page */
+            .project-card {
+                position: relative;
+            }
+
+            .card-btn--stretched::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: 3;
+                border-radius: 18px;
+            }
+
             /* Contact Section */
             .contact-wrapper {
                 border-top: 1px solid var(--card-border);
@@ -900,23 +993,19 @@
                 from { opacity: 0; transform: scale(0.94); }
                 to { opacity: 1; transform: scale(1); }
             }
-            /* Hero role line */
-            .hero-role {
-                display: inline-flex;
-                align-items: center;
-                padding: 0.34rem 0.9rem;
-                margin-bottom: 0.9rem;
-                border-radius: 999px;
-                background: rgba(56, 189, 248, 0.12);
-                border: 1px solid rgba(56, 189, 248, 0.42);
-                color: var(--accent);
+            /* Hero headline */
+            .hero-headline {
                 font-family: 'Plus Jakarta Sans', sans-serif;
-                font-size: 0.78rem;
-                font-weight: 700;
-                letter-spacing: 0.09em;
-                text-transform: uppercase;
+                font-size: clamp(1.35rem, 2.9vw, 1.9rem);
+                font-weight: 800;
+                line-height: 1.3;
+                letter-spacing: -0.5px;
+                color: var(--text-main);
+                max-width: 660px;
+                margin-bottom: 0.95rem;
                 animation: slideUp 0.6s ease-out 0.04s both;
             }
+
 
             /* Secondary hero CTA */
             .btn-secondary {
@@ -1148,6 +1237,15 @@
     </head>
     <body>
 
+        <nav class="site-nav">
+            <a href="#" class="nav-brand">Youssef Ashraf</a>
+            <div class="nav-links">
+                <a href="#projects">Work</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+
         <a href="#contact" class="sticky-cta" id="stickyCta">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="5" width="18" height="14" rx="2"></rect>
@@ -1169,8 +1267,8 @@
 
                 <!-- Right Column: Name, Bio & Action Row -->
                 <div class="hero-info">
-                    <p class="hero-role">Data &amp; BI</p>
                     <h1>Youssef <span>Ashraf</span></h1>
+                    <h2 class="hero-headline">Data analysis and Power BI dashboards for businesses that run on spreadsheets.</h2>
                     <p class="hero-bio">
                         Data Analyst &amp; BI Specialist. I help businesses transform messy spreadsheets and fragmented exports into automated Power BI dashboards and clear, revenue-focused insights using Python, SQL, and DAX.
                     </p>
@@ -1221,28 +1319,60 @@
 
             <!-- Core Tools Pills Strip -->
             <div class="tools-bar">
-                <div class="tool-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                    Python &amp; Pandas
+                <p class="tools-label">Tools I work in</p>
+                <div class="tools-pills">
+                    <div class="tool-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        Python &amp; Pandas
+                    </div>
+                    <div class="tool-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        Power BI &amp; DAX
+                    </div>
+                    <div class="tool-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                        Power Query
+                    </div>
+                    <div class="tool-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="9" x2="9" y2="21"></line></svg>
+                        Excel
+                    </div>
+                    <div class="tool-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        Jupyter Notebook
+                    </div>
                 </div>
-                <div class="tool-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                    Power BI &amp; DAX
-                </div>
-                <div class="tool-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-                    Power Query
-                </div>
-                <div class="tool-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="9" x2="9" y2="21"></line></svg>
-                    Excel
-                </div>
-                <div class="tool-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-                    Jupyter Notebook
-                </div>
+                <p class="tools-domains">So far that has been e-commerce catalog and pricing data, ride-hailing operations and dispatch logs, and learner and HR records. It usually arrives as CSV exports, spreadsheets and database extracts.</p>
             </div>
         </header>
+
+        <!-- Services -->
+        <section id="services">
+            <div class="section-title">
+                <h2>What I can do for you</h2>
+                <p>Three tailored data engagements designed to turn raw business exports into executive clarity:</p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card">
+                    <h3>Dashboard build</h3>
+                    <p>Your spreadsheets or database turned into a Power BI dashboard: modelled, cleaned, with the measures you actually ask questions about.</p>
+                    <p class="service-meta"><strong>Turnaround:</strong> 5–7 days<br>Fixed scopes from $750 / engagement</p>
+                </article>
+
+                <article class="service-card">
+                    <h3>Data cleaning</h3>
+                    <p>One messy file or a folder of exports turned into a consistent table: duplicates, formats, missing values, and a note on every decision.</p>
+                    <p class="service-meta"><strong>Turnaround:</strong> 2–3 days<br>Fixed scopes from $750 / engagement</p>
+                </article>
+
+                <article class="service-card">
+                    <h3>EDA report</h3>
+                    <p>A written analysis of one dataset: the questions you want answered, the charts that answer them, and what the data does and does not support.</p>
+                    <p class="service-meta"><strong>Turnaround:</strong> 3–5 days<br>Fixed scopes from $750 / engagement</p>
+                </article>
+            </div>
+        </section>
 
         <!-- Featured Projects Section (No Filter Buttons) -->
         <section id="projects">
@@ -1301,7 +1431,7 @@
 
                 <!-- Project 2: Jupyter Notebook 1 -->
                 <article class="project-card">
-                    <div class="card-thumb" onclick="openLightbox(this.querySelector('img').src)">
+                    <div class="card-thumb">
                         <img src="thumb-bestbuy.jpg" alt="Result of the catalog cleaning: 1,303 raw records reduced to 1,243 clean rows, 16 standardized fields, 0 missing values, 29 duplicate rows removed">
                         <span class="type-tag">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
@@ -1326,7 +1456,7 @@
                             <span>Data Cleaning</span>
                             <span>Jupyter</span>
                         </div>
-                        <a href="case-best-buy.html" class="card-btn">
+                        <a href="case-best-buy.html" class="card-btn card-btn--stretched">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
                             View Case Study &amp; Analysis Breakdown
                         </a>
@@ -1335,7 +1465,7 @@
 
                 <!-- Project 3: Jupyter Notebook 2 -->
                 <article class="project-card">
-                    <div class="card-thumb" onclick="openLightbox(this.querySelector('img').src)">
+                    <div class="card-thumb">
                         <img src="thumb-gett.jpg" alt="Chart of failed orders by failure reason: 7,307 orders cancelled by the customer and 3,409 rejected by the system">
                         <span class="type-tag">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
@@ -1360,7 +1490,7 @@
                             <span>EDA</span>
                             <span>Visualization</span>
                         </div>
-                        <a href="case-gett.html" class="card-btn">
+                        <a href="case-gett.html" class="card-btn card-btn--stretched">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
                             View Case Study &amp; Analysis Breakdown
                         </a>
@@ -1369,7 +1499,7 @@
 
                 <!-- Project 4: Jupyter Notebook 3 -->
                 <article class="project-card">
-                    <div class="card-thumb" onclick="openLightbox(this.querySelector('img').src)">
+                    <div class="card-thumb">
                         <img src="thumb-coursera.jpg" alt="Chart of memory usage per column before and after optimization, cutting the dataset from 10.5 MB to 0.43 MB">
                         <span class="type-tag">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
@@ -1394,41 +1524,13 @@
                             <span>Memory Optimization</span>
                             <span>Jupyter</span>
                         </div>
-                        <a href="case-coursera.html" class="card-btn">
+                        <a href="case-coursera.html" class="card-btn card-btn--stretched">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
                             View Case Study &amp; Analysis Breakdown
                         </a>
                     </div>
                 </article>
 
-            </div>
-        </section>
-
-        <!-- Services -->
-        <section id="services">
-            <div class="section-title">
-                <h2>What I can do for you</h2>
-                <p>Three tailored data engagements designed to turn raw business exports into executive clarity:</p>
-            </div>
-
-            <div class="services-grid">
-                <article class="service-card">
-                    <h3>Dashboard build</h3>
-                    <p>Your spreadsheets or database turned into a Power BI dashboard: modelled, cleaned, with the measures you actually ask questions about.</p>
-                    <p class="service-meta"><strong>Turnaround:</strong> 5–7 days<br>Fixed scopes from $750 / engagement</p>
-                </article>
-
-                <article class="service-card">
-                    <h3>Data cleaning</h3>
-                    <p>One messy file or a folder of exports turned into a consistent table: duplicates, formats, missing values, and a note on every decision.</p>
-                    <p class="service-meta"><strong>Turnaround:</strong> 2–3 days<br>Fixed scopes from $750 / engagement</p>
-                </article>
-
-                <article class="service-card">
-                    <h3>EDA report</h3>
-                    <p>A written analysis of one dataset: the questions you want answered, the charts that answer them, and what the data does and does not support.</p>
-                    <p class="service-meta"><strong>Turnaround:</strong> 3–5 days<br>Fixed scopes from $750 / engagement</p>
-                </article>
             </div>
         </section>
 
