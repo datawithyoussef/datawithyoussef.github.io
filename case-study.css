@@ -155,7 +155,7 @@ h1 {
   margin-bottom: 3.2rem;
 }
 
-.btn-primary, .btn-secondary {
+.btn-primary, .btn-secondary, .btn-report {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -180,6 +180,31 @@ h1 {
 }
 .btn-secondary:hover { border-color: rgba(56, 189, 248, 0.55); color: var(--accent); }
 
+.btn-report {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: var(--accent);
+}
+.btn-report:hover { background: var(--accent); border-color: var(--accent); color: #090d16; }
+
+/* Closing report block */
+.cs-report {
+  margin-top: 2.8rem;
+  padding: 1.9rem 1.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  text-align: center;
+}
+.cs-report p {
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin-bottom: 1rem;
+}
+.cs-report p + p { margin-top: 0; }
+.cs-report a { margin-left: auto; margin-right: auto; }
+.cs-report .btn-report { margin-bottom: 1.9rem; }
 .cs-section {
   padding-top: 2.4rem;
   margin-top: 2.4rem;
