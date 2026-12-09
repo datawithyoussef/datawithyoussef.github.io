@@ -1144,8 +1144,20 @@
             /* Services */
             .services-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+                grid-template-columns: repeat(4, 1fr);
                 gap: 1.35rem;
+            }
+
+            @media (max-width: 1180px) {
+                .services-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @media (max-width: 640px) {
+                .services-grid {
+                    grid-template-columns: 1fr;
+                }
             }
 
             .service-card {
@@ -1357,26 +1369,32 @@
         <section id="services">
             <div class="section-title">
                 <h2>What I can do for you</h2>
-                <p>Three tailored data engagements designed to turn raw business exports into executive clarity:</p>
+                <p>Four tailored data engagements designed to turn raw business exports into executive clarity:</p>
             </div>
 
             <div class="services-grid">
                 <article class="service-card">
                     <h3>Dashboard build</h3>
                     <p>Your spreadsheets or database turned into a Power BI dashboard: modelled, cleaned, with the measures you actually ask questions about.</p>
-                    <p class="service-meta"><strong>Turnaround:</strong> 5–7 days<br>Fixed scopes from $750 / engagement</p>
+                    <p class="service-meta"><strong>Turnaround:</strong> 5–7 days<br>Fixed scopes from $300 / engagement</p>
                 </article>
 
                 <article class="service-card">
                     <h3>Data cleaning</h3>
                     <p>One messy file or a folder of exports turned into a consistent table: duplicates, formats, missing values, and a note on every decision.</p>
-                    <p class="service-meta"><strong>Turnaround:</strong> 2–3 days<br>Fixed scopes from $750 / engagement</p>
+                    <p class="service-meta"><strong>Turnaround:</strong> 2–3 days<br>Fixed scopes from $80 / engagement</p>
                 </article>
 
                 <article class="service-card">
                     <h3>EDA report</h3>
                     <p>A written analysis of one dataset: the questions you want answered, the charts that answer them, and what the data does and does not support.</p>
-                    <p class="service-meta"><strong>Turnaround:</strong> 3–5 days<br>Fixed scopes from $750 / engagement</p>
+                    <p class="service-meta"><strong>Turnaround:</strong> 3–5 days<br>Fixed scopes from $150 / engagement</p>
+                </article>
+
+                <article class="service-card">
+                    <h3>Full project</h3>
+                    <p>Cleaning, the analysis and the dashboard together: one dataset carried from raw export to a finished Power BI report, with the reasoning written down at every step.</p>
+                    <p class="service-meta"><strong>Turnaround:</strong> 9–12 days<br>Fixed scopes from $500 / engagement</p>
                 </article>
             </div>
         </section>
