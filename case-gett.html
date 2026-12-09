@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Do Orders Fail? Gett UK Failed Orders | Youssef Ashraf</title>
+    <meta name="description" content="An analysis of 10,716 failed ride orders and 334,363 driver offers at Gett UK: where failures happen, when, and what operations could change.">
+    <meta name="author" content="Youssef Ashraf">
+    <meta name="theme-color" content="#090d16">
+    <link rel="canonical" href="https://datawithyoussef.github.io/case-gett.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Youssef Ashraf">
+    <meta property="og:title" content="Why Do Orders Fail? Gett UK Failed Orders">
+    <meta property="og:description" content="An analysis of 10,716 failed ride orders and 334,363 driver offers at Gett UK: where failures happen, when, and what operations could change.">
+    <meta property="og:url" content="https://datawithyoussef.github.io/case-gett.html">
+    <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why Do Orders Fail? Gett UK Failed Orders">
+    <meta name="twitter:description" content="An analysis of 10,716 failed ride orders and 334,363 driver offers at Gett UK: where failures happen, when, and what operations could change.">
+    <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">Youssef Ashraf</a>
+        <a class="back-link" href="index.html">&larr; Back to portfolio</a>
+    </header>
+
+    <main>
+        <p class="eyebrow">Case study &middot; Exploratory analysis</p>
+        <h1>Why Do Orders Fail? A Look at Failed Orders at Gett (UK)</h1>
+        <p class="lede">10,716 failed ride orders and 334,363 driver offers. Failed orders were being reported as a single number, which hid the difference between a customer giving up and the system refusing the order. This project separates the two and finds where operations can act.</p>
+
+        <ul class="chips">
+            <li>Python</li>
+            <li>Pandas</li>
+            <li>Matplotlib</li>
+            <li>Seaborn</li>
+            <li>Jupyter Notebook</li>
+        </ul>
+
+        <div class="stats">
+            <div class="stat"><b>10,716</b><span>failed orders</span></div>
+            <div class="stat"><b>334,363</b><span>driver offers</span></div>
+            <div class="stat"><b>74%</b><span>died before a driver was assigned</span></div>
+            <div class="stat"><b>85 s</b><span>median wait before cancelling</span></div>
+        </div>
+
+        <div class="actions">
+            <a class="btn-primary" href="https://github.com/datawithyoussef/Gett-Failed-Orders-Analysis" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                Open the notebook on GitHub
+            </a>
+            <a class="btn-secondary" href="index.html">Back to portfolio</a>
+        </div>
+
+        <section class="cs-section">
+            <h2>The brief</h2>
+            <p>When someone opens a ride hailing app and asks for a car, most of the time it works. This project is about the times it does not: why the order fails, when it fails, and where the operations team could step in to recover some of that demand.</p>
+            <p>The short answer is that the trouble starts before a driver is ever matched. The trip itself is rarely what goes wrong.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>The data</h2>
+            <p><strong>data_orders.csv</strong> holds 10,716 failed orders and nothing else. There is no row for a completed trip, which means a true failure rate cannot be measured from this file alone.</p>
+            <p><strong>data_offers.csv</strong> is the dispatch log: 334,363 rows, one per order and driver offer, covering 97,967 distinct orders. That table is what makes it possible to talk about what happened before an order died.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>What I did</h2>
+            <ol class="steps">
+                <li><h3>Audited the raw data</h3><p>Missing counts per column showed that 73.7% of rows have no ETA. The audit established that this is structural, not random: an ETA exists only when a driver was assigned, and none of the 7,902 orders without a driver has one.</p></li>
+                <li><h3>Split failures by reason and driver state</h3><p>A crosstab of failure reason against driver assignment showed which failures happen before matching and which happen after.</p></li>
+                <li><h3>Profiled failures by hour</h3><p>Failure volume by hour of day, plus the share of system rejections by hour, to separate a demand story from a supply story.</p></li>
+                <li><h3>Measured time to cancellation</h3><p>Cancellation times were compared between orders with and without a driver, with outliers removed by the IQR rule inside each group so one extreme wait could not move the average.</p></li>
+                <li><h3>Analysed the offer log</h3><p>Counted failed orders that never received a single driver offer, and how many drivers saw an order that was eventually rejected.</p></li>
+            </ol>
+        </section>
+
+        <section class="cs-section">
+            <h2>What the data shows</h2>
+            <ul class="findings">
+                <li><b>7,307 of 10,716 failures (68%) were customer cancellations</b> and 3,409 (32%) were system rejections. Two different problems were being counted as one.</li>
+                <li><b>74% of all failures (7,902) died before a driver was assigned.</b> System rejections are no-driver almost by definition: 3,406 of 3,409. Client cancellations split the other way, with 61.5% happening before a match.</li>
+                <li>People do not wait long when nothing is happening. With no driver matched, <b>the median customer cancels after 85 seconds</b>. Once a driver is on the way the median rises to 110 seconds, because there is a concrete promise to wait for.</li>
+                <li>Failures cluster at <b>08:00 and again between 21:00 and midnight</b>. At night the system rejection share climbs from 27.6% to 38.1%, which points to thinner driver supply rather than more demand.</li>
+                <li><b>3,106 failed orders (29%) never received a single driver offer</b>, and rejected orders that did get offers were shown to around five drivers each, with nobody accepting.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>What it can't tell you</h2>
+            <ul class="limits">
+                <li>The orders file holds only failed orders, so the 7.8% failure figure is an estimate built from the overlap with the dispatch log, not a measured rate.</li>
+                <li>There are times of day but no dates, so no weekday comparison and no seasonality.</li>
+                <li>Busy hours naturally have more failures. Without total orders per hour, the analysis can say when failures are most numerous, not when they are most likely.</li>
+                <li>There is no driver level or pickup location data, so the recommendations are well supported ideas to test, not guaranteed fixes.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>What I'd do next</h2>
+            <p>The analysis closes with six practical recommendations. Two carry most of the weight: aim for a confirmed match within about 90 seconds, since that is where customers give up, and test a night shift incentive, since the rejection share at night is the clearest supply signal in the data.</p>
+            <p>Both are experiments to run against a control group, not conclusions to announce. The data shows where to look, and the next step is to measure whether acting there moves the number.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Youssef Ashraf &middot; <a href="index.html">Portfolio</a> &middot; <a href="mailto:youssef.ashraaf1@gmail.com">youssef.ashraaf1@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>

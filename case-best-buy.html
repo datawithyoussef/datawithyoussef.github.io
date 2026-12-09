@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Catalog Data Cleaning | Youssef Ashraf</title>
+    <meta name="description" content="Turning a 1,303 row laptop catalog scrape into 1,243 analysis-ready listings across 16 fields, with every cleaning decision documented.">
+    <meta name="author" content="Youssef Ashraf">
+    <meta name="theme-color" content="#090d16">
+    <link rel="canonical" href="https://datawithyoussef.github.io/case-best-buy.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Youssef Ashraf">
+    <meta property="og:title" content="Laptop Catalog Data Cleaning">
+    <meta property="og:description" content="Turning a 1,303 row laptop catalog scrape into 1,243 analysis-ready listings across 16 fields, with every cleaning decision documented.">
+    <meta property="og:url" content="https://datawithyoussef.github.io/case-best-buy.html">
+    <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Laptop Catalog Data Cleaning">
+    <meta name="twitter:description" content="Turning a 1,303 row laptop catalog scrape into 1,243 analysis-ready listings across 16 fields, with every cleaning decision documented.">
+    <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">Youssef Ashraf</a>
+        <a class="back-link" href="index.html">&larr; Back to portfolio</a>
+    </header>
+
+    <main>
+        <p class="eyebrow">Case study &middot; Data cleaning</p>
+        <h1>Laptop Catalog Data Cleaning</h1>
+        <p class="lede">A raw laptop catalog scrape arrived as 1,303 listings with empty rows, duplicate records and specs typed as free text. The job was to turn it into a table someone can price and assort from, and to write down every decision so the result can be audited.</p>
+
+        <ul class="chips">
+            <li>Python</li>
+            <li>Pandas</li>
+            <li>Jupyter Notebook</li>
+            <li>Data cleaning</li>
+            <li>EGP pricing</li>
+        </ul>
+
+        <div class="stats">
+            <div class="stat"><b>1,303</b><span>raw listings</span></div>
+            <div class="stat"><b>1,243</b><span>clean rows</span></div>
+            <div class="stat"><b>16</b><span>analysis fields</span></div>
+            <div class="stat"><b>0</b><span>missing values</span></div>
+        </div>
+
+        <div class="actions">
+            <a class="btn-primary" href="https://github.com/datawithyoussef/Best-Buy-Laptop-Catalog-Data-Cleaning" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                Open the notebook on GitHub
+            </a>
+            <a class="btn-secondary" href="index.html">Back to portfolio</a>
+        </div>
+
+        <section class="cs-section">
+            <h2>The brief</h2>
+            <p>The input was one CSV exported from a laptop retailer's catalog: 12 columns including a row index, prices in Egyptian Pounds with no currency label anywhere in the file, and screen, CPU, memory and resolution stored as free text.</p>
+            <p>The ask was not only a clean table. A cleaned dataset nobody can audit is worth less than the mess it came from, so every fix had to be traceable to a reason: a count in the raw file, a published spec, or a rule written into the notebook.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>The data</h2>
+            <p>1,303 rows and 12 columns, of which one was an index column that carries no information. <strong>30 rows were completely empty</strong>, 29 exact duplicates sat in the file, and 30 price cells were blank. Prices ranged from EGP 9,271 to EGP 324,955.</p>
+            <p>Screen resolution held strings like <strong>IPS Panel Retina Display 2560x1600</strong>, memory held <strong>128GB SSD</strong>, and the CPU column mixed brand, model and clock speed in one cell. None of those can be aggregated or filtered as they stand.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>What I did</h2>
+            <ol class="steps">
+                <li><h3>Audit before editing</h3><p>Types, missing counts, duplicate counts, numeric ranges and the valid values of every category were profiled on the raw file, so each later fix had a number behind it.</p></li>
+                <li><h3>Completeness</h3><p>The 30 fully empty rows and 29 duplicate records were removed, taking the file from 1,303 rows to 1,244.</p></li>
+                <li><h3>Structure</h3><p>Screen resolution was split into a resolution and a display type (HD, Full HD, Quad HD, 4K). CPU was split into speed, brand and type. Memory was split into SSD, HDD, flash and hybrid storage.</p></li>
+                <li><h3>Validity and accuracy</h3><p>A missing screen size was set to 15.6 inches after a spec check. A weight of 0.0002 kg and five weights far above the real specification were replaced with verified values, and one missing weight was filled with the median weight of the same screen size. RAM values that contradicted the model were corrected after a manual check.</p></li>
+                <li><h3>Consistency</h3><p>Vero was relabelled Acer because it is an Acer model line, Netbook was merged into Notebook, screen sizes entered in centimetres were converted to inches, OS versions were reduced to the OS family, and one Android listing on a Lenovo 2 in 1 was removed as a record error.</p></li>
+            </ol>
+        </section>
+
+        <section class="cs-section">
+            <h2>What the data shows</h2>
+            <ul class="findings">
+                <li>The cleaned catalog holds <b>1,243 listings across 16 fields with no missing values</b>. The median laptop price is <b>EGP 52,694</b>, and no price was changed at any point.</li>
+                <li>Entry level dominates the range: <b>711 of the 1,243 listings (57%) are notebooks</b>, with a median price of EGP 36,763, against EGP 79,920 for Ultrabooks.</li>
+                <li>Memory is the strongest price signal. Price correlates <b>0.74 with RAM and 0.67 with SSD capacity</b>: 8 GB laptops have a median of EGP 59,275 and 16 GB laptops EGP 100,726.</li>
+                <li>Display quality moves price sharply, from a median of <b>EGP 26,102 on HD to EGP 59,567 on Full HD and EGP 121,203 on 4K</b>.</li>
+                <li>The catalog is concentrated: four brands (Lenovo, Dell, HP, Asus) make up <b>78% of the range</b>, 86% of laptops ship with Windows and 95% use Intel processors.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>What it can't tell you</h2>
+            <ul class="limits">
+                <li>Three laptops are still listed at 5.8 kg, 6.2 kg and 11.1 kg. The 11.1 kg row is an Asus Ultrabook and is probably 1.11 kg, but the source does not confirm it, so it was left as recorded.</li>
+                <li>Four screen sizes convert to 9.4 to 10.7 inches and look like typos in the source. They were flagged rather than guessed at.</li>
+                <li>One duplicate pair survived the automated check, and one RAM correction still needs confirming against the model's published spec.</li>
+                <li>GPU was explored during the analysis but is not part of the 16 output fields, so the clean table cannot answer graphics questions.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>What I'd do next</h2>
+            <p>Re-run the duplicate check at the end of the cleaning steps, after all corrections are applied, so a correction cannot create a new duplicate.</p>
+            <p>Use the clean file for a price baseline. RAM, SSD size and display type already explain a large share of the price, which makes them the right first features for a prediction model.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Youssef Ashraf &middot; <a href="index.html">Portfolio</a> &middot; <a href="mailto:youssef.ashraaf1@gmail.com">youssef.ashraaf1@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>
