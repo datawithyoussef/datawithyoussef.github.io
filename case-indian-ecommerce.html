@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where the Sales Go: 250,000 Orders in Indian E-Commerce | Youssef Ashraf</title>
+    <meta name="description" content="A SQL Server and Power BI analysis of 250,000 Indian e-commerce orders: ₹5.93bn gross sales, ₹4.74bn delivered, Electronics at 72.6%, and Platinum customers holding 93.96% of delivered spend.">
+    <meta name="author" content="Youssef Ashraf">
+    <meta name="theme-color" content="#090d16">
+    <link rel="canonical" href="https://datawithyoussef.github.io/case-indian-ecommerce.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Youssef Ashraf">
+    <meta property="og:title" content="Where the Sales Go: 250,000 Orders in Indian E-Commerce">
+    <meta property="og:description" content="A SQL Server and Power BI analysis of 250,000 Indian e-commerce orders: ₹5.93bn gross sales, ₹4.74bn delivered, Electronics at 72.6%, and Platinum customers holding 93.96% of delivered spend.">
+    <meta property="og:url" content="https://datawithyoussef.github.io/case-indian-ecommerce.html">
+    <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Where the Sales Go: 250,000 Orders in Indian E-Commerce">
+    <meta name="twitter:description" content="A SQL Server and Power BI analysis of 250,000 Indian e-commerce orders: ₹5.93bn gross sales, ₹4.74bn delivered, Electronics at 72.6%, and Platinum customers holding 93.96% of delivered spend.">
+    <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">Youssef Ashraf</a>
+        <a class="back-link" href="index.html">&larr; Back to portfolio</a>
+    </header>
+
+    <main>
+        <p class="eyebrow">Case study &middot; SQL Server and Power BI</p>
+        <h1>Where the Sales Go: 250,000 Orders in Indian E-Commerce</h1>
+        <p class="lede">250,000 orders, 40,000 customers and 2,000 products across two years, handed over as three raw tables. The work started with making those tables trustworthy in SQL Server and ended in a three-page Power BI dashboard: which category carries the revenue, which customers the business depends on, and what is sitting unsold.</p>
+
+        <ul class="chips">
+            <li>SQL Server</li>
+            <li>T-SQL</li>
+            <li>Power BI</li>
+            <li>Star schema</li>
+            <li>Drill-down</li>
+        </ul>
+
+        <div class="stats">
+            <div class="stat"><b>₹5.93bn</b><span>gross sales</span></div>
+            <div class="stat"><b>79.95%</b><span>delivered (₹4.74bn)</span></div>
+            <div class="stat"><b>72.6%</b><span>of gross sales from Electronics</span></div>
+            <div class="stat"><b>93.96%</b><span>of delivered spend from Platinum customers</span></div>
+        </div>
+
+        <div class="actions">
+            <a class="btn-secondary" href="index.html">Back to portfolio</a>
+        </div>
+
+        <section class="cs-section">
+            <h2>The brief</h2>
+            <p>Two years of an Indian online store's trading sits in three tables: the orders, the customers who placed them, and the products they bought. Each table is readable on its own. The problem is the questions that cross them, like which category carries the revenue, or how much of the business rests on one loyalty tier, because answering any of them means rebuilding the same joins by hand every time.</p>
+            <p>The ask was a dashboard that answers those questions at a glance, built on data that has been checked first. A chart drawn over an unclean table is a confident answer to the wrong question, so the cleaning and the reporting were one job, not two.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>The data</h2>
+            <p><strong>sales</strong> holds 250,000 orders with dates, amounts, coupons, payment mode, order status and rating. <strong>customers</strong> holds 40,000 records with demographics, location, loyalty tier, total orders and total spend. <strong>products</strong> holds 2,000 items with category, brand, prices, stock, rating and reviews. The window runs from June 2024 to June 2026.</p>
+            <p>The three tables are modelled as a star schema: one fact table for sales, two dimensions for customers and products. Power BI reads it through three views, <strong>vw_Fact_Sales</strong>, <strong>vw_Dim_Customers</strong> and <strong>vw_Dim_Products</strong>, so the cleaning rules stay in SQL where they can be read and re-run, rather than buried inside the report file.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>What I did</h2>
+            <ol class="steps">
+                <li><h3>Audited integrity before anything else</h3><p>Primary key uniqueness, repeated order lines, and sales rows pointing at a customer or a product that does not exist. Anything that failed was fixed at the source instead of being filtered out downstream.</p></li>
+                <li><h3>Validated the values column by column</h3><p>Nulls, delivery dates earlier than the order date, and invalid quantities or amounts were checked one field at a time, so every rule that follows sits on a count rather than a hunch.</p></li>
+                <li><h3>Fixed the money columns</h3><p>Amounts were stored as FLOAT, which invites rounding drift on money. They were converted to DECIMAL, and the 296 rows where Total_Amount did not match its own components were recalculated from those components.</p></li>
+                <li><h3>Floored negative totals at zero</h3><p>Where a coupon was worth more than the order value plus shipping, the total went negative. Those rows were set to 0 rather than dropped, because the order still happened and removing it would inflate every average left behind.</p></li>
+                <li><h3>Tidied the coupons</h3><p>Blank coupon codes became No Coupon and missing discounts became 0, so undiscounted orders can be counted instead of being guessed at from blanks.</p></li>
+                <li><h3>Built the star schema and the views</h3><p>One fact and two dimensions, exposed to Power BI through three views with the cleaning already applied.</p></li>
+                <li><h3>Built the three-page dashboard</h3><p>A sales overview, customer analytics, and product performance, filterable by month and order status, with drill-down from age group and from state.</p></li>
+            </ol>
+        </section>
+
+        <section class="cs-section">
+            <h2>What the data shows</h2>
+            <ul class="findings">
+                <li>Of <b>₹5.93bn in gross sales, ₹4.74bn (79.95%) was delivered</b>. About ₹602.5M was cancelled or returned, and the rest is still processing or shipped.</li>
+                <li>Electronics carries the business: <b>₹4.31bn, about 72.6% of gross sales</b>, against ₹716M for Home, ₹476M for Sports and ₹334M for Fashion.</li>
+                <li>Returns are <b>not an Electronics-only problem</b>. Return rates sit between <b>4.9% and 5.1%</b> of orders in every category, so the issue is spread across the catalog, though Electronics returns carry by far the most value.</li>
+                <li>Loyalty is where the business is concentrated: <b>Platinum customers are about 68% of the customer base and 93.96% of delivered spend</b>. Their average order value is near <b>₹28K</b>, against ₹11K for Gold and ₹7K for Silver.</li>
+                <li>The <b>26–35 group is the largest segment at about 14K customers</b>, which is the audience most of the catalog is really speaking to.</li>
+                <li>Rating is not a sales signal: there is <b>almost no relationship between a product's average rating and its units sold</b>.</li>
+                <li>Stock risk is small and specific: <b>several individual SKUs sit under 15 units</b>, which a product-level view would hide.</li>
+            </ul>
+
+        </section>
+
+        <section class="cs-section">
+            <h2>What it can't tell you</h2>
+            <ul class="limits">
+                <li>Gross sales are orders taken, not money kept. The ₹5.93bn includes the ₹602.5M that was cancelled or returned, so the delivered figure is the one to plan against.</li>
+                <li>Every comparison here is descriptive, not causal. Platinum customers spend more; the data does not say whether the tier created that behaviour or rewarded it.</li>
+                <li>Stock is counted per SKU rather than per product name, so a low-stock flag on one SKU can sit next to the same product being well stocked. The alert is a prompt to look, not a shortage count.</li>
+                <li>The figures describe one snapshot of 250,000 orders, so the rates on this page are this dataset's rates, not a statement about Indian e-commerce as a whole.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>What I'd do next</h2>
+            <p>Start with returns, and start with the highest-value Electronics orders. A <strong>2% reduction in returned value would retain about ₹6M</strong>, which is the largest number within reach of a single operational change.</p>
+            <p>Then test campaigns that get Gold customers ordering more often. They already buy, at about ₹11K an order, so frequency is the lever the dashboard points at rather than basket size.</p>
+            <p>Finally, track restocking per SKU instead of per product name, so a low-stock flag on one SKU stops hiding behind its better-stocked siblings.</p>
+        </section>
+
+        <section class="cs-report">
+            <p>The full report, with every table and chart</p>
+            <a class="btn-report" href="reports/indian-ecommerce-sales-customer-analytics-report.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Open the full report (PDF)
+            </a>
+            <p>Or, if you want to look at the code</p>
+            <a class="btn-secondary" href="https://github.com/datawithyoussef/Indian-E-Commerce-Sales-Customer-Analytics" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                Open the code on GitHub
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Youssef Ashraf &middot; <a href="index.html">Portfolio</a> &middot; <a href="mailto:youssef.ashraaf1@gmail.com">youssef.ashraaf1@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>

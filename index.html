@@ -6,7 +6,7 @@
         <title>Youssef Ashraf | Data Analyst Portfolio</title>
 
         <!-- Search / link preview -->
-        <meta name="description" content="Data analyst in Cairo working in Python, Pandas and Power BI: catalog data cleaning, failed-order analysis, and an interactive churn dashboard with a full walkthrough.">
+        <meta name="description" content="Data analyst in Cairo working in Python, Pandas, SQL and Power BI: catalog data cleaning, failed-order analysis, an e-commerce analysis and a churn dashboard, each written up as a case study.">
         <meta name="author" content="Youssef Ashraf">
         <meta name="theme-color" content="#090d16">
         <link rel="canonical" href="https://datawithyoussef.github.io/">
@@ -15,7 +15,7 @@
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="Youssef Ashraf">
         <meta property="og:title" content="Youssef Ashraf | Data Analyst">
-        <meta property="og:description" content="Python, Pandas and Power BI work: catalog data cleaning, failed-order EDA, and a 5-page churn dashboard walkthrough.">
+        <meta property="og:description" content="Python, Pandas, SQL and Power BI work: catalog data cleaning, failed-order EDA, an e-commerce analysis and a 5-page churn dashboard.">
         <meta property="og:url" content="https://datawithyoussef.github.io/">
         <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
         <meta property="og:image:type" content="image/jpeg">
@@ -27,7 +27,7 @@
         <!-- Twitter / X -->
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Youssef Ashraf | Data Analyst">
-        <meta name="twitter:description" content="Python, Pandas and Power BI work: catalog data cleaning, failed-order EDA, and a 5-page churn dashboard walkthrough.">
+        <meta name="twitter:description" content="Python, Pandas, SQL and Power BI work: catalog data cleaning, failed-order EDA, an e-commerce analysis and a 5-page churn dashboard.">
         <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
         <meta name="twitter:image:alt" content="Youssef Ashraf, Data Analyst">
 
@@ -508,16 +508,50 @@
                 font-size: 0.98rem;
             }
 
-            /* 2-Column Projects Grid (No Filter Buttons) */
+            /* Projects Grid: the featured card runs the full row, the rest pair up */
             .projects-grid {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 2rem;
             }
 
+            /* Featured card (the dashboard walkthrough) spans both columns, thumb beside the copy */
+            .projects-grid > .project-card:first-child {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: 1.02fr 1fr;
+                align-items: stretch;
+            }
+
+            .projects-grid > .project-card:first-child .card-thumb {
+                aspect-ratio: auto;
+                height: 100%;
+                min-height: 320px;
+                border-bottom: 0;
+                border-right: 1px solid var(--card-border);
+            }
+
+            /* The featured thumb keeps the whole dashboard visible instead of cropping it */
+            .projects-grid > .project-card:first-child .card-thumb img {
+                object-fit: contain;
+            }
+
             @media (max-width: 860px) {
                 .projects-grid {
                     grid-template-columns: 1fr;
+                }
+
+                .projects-grid > .project-card:first-child {
+                    display: flex;
+                    flex-direction: column;
+                }
+
+                .projects-grid > .project-card:first-child .card-thumb {
+                    aspect-ratio: 16 / 9;
+                    height: auto;
+                    min-height: 0;
+                    border-right: 0;
+                    border-bottom: 1px solid var(--card-border);
                 }
             }
 
@@ -897,98 +931,6 @@
                 border-radius: 12px;
                 border: 1px solid rgba(255, 255, 255, 0.15);
                 box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
-            }
-
-            /* Full Screen Theatre Modal for Power BI Demo */
-            .video-modal {
-                position: fixed;
-                inset: 0;
-                background: rgba(4, 7, 13, 0.94);
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-                display: none;
-                justify-content: center;
-                align-items: center;
-                padding: 1.25rem;
-                z-index: 2100;
-            }
-
-            .video-modal.open {
-                display: flex;
-            }
-
-            .video-modal-content {
-                position: relative;
-                width: min(94vw, 1280px);
-                background: var(--bg-surface);
-                border: 1px solid rgba(56, 189, 248, 0.4);
-                border-radius: 16px;
-                overflow: hidden;
-                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.92), 0 0 40px rgba(56, 189, 248, 0.15);
-                animation: fadeInScale 0.25s ease-out both;
-            }
-
-            .video-modal-header {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 0.9rem 1.25rem;
-                background: rgba(9, 13, 22, 0.9);
-                border-bottom: 1px solid var(--card-border);
-            }
-
-            .video-modal-title {
-                font-family: 'Plus Jakarta Sans', sans-serif;
-                font-size: 0.98rem;
-                font-weight: 700;
-                color: var(--text-main);
-                display: flex;
-                align-items: center;
-                gap: 8px;
-            }
-
-            .video-modal-title svg {
-                width: 18px;
-                height: 18px;
-                color: var(--powerbi-gold);
-            }
-
-            .video-modal-close {
-                width: 36px;
-                height: 36px;
-                border-radius: 8px;
-                border: 1px solid var(--card-border);
-                background: rgba(255, 255, 255, 0.05);
-                color: var(--text-main);
-                cursor: pointer;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-            }
-
-            .video-modal-close:hover {
-                background: rgba(239, 68, 68, 0.2);
-                border-color: rgba(239, 68, 68, 0.6);
-                color: #f87171;
-            }
-
-            .video-modal-stage {
-                width: 100%;
-                aspect-ratio: 16 / 9;
-                max-height: 86vh;
-                background: #04070d;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .video-modal-stage video {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-                display: block;
-                background: #000;
             }
 
             @keyframes slideUp {
@@ -1403,54 +1345,41 @@
         <section id="projects">
             <div class="section-title">
                 <h2>Featured Projects</h2>
-                <p>Explore my interactive Power BI dashboard walkthrough and three Python analyses, each written up as a case study with the code on GitHub.</p>
+                <p>Explore a SQL Server to Power BI analytics project, three Python analyses and a Power BI churn dashboard, each written up as a case study with the code on GitHub.</p>
             </div>
 
             <div class="projects-grid">
-                <!-- Project 1: Power BI Dashboard (Original Video + Click-to-Enlarge) -->
+                <!-- Project 1: SQL Server + Power BI (featured) -->
                 <article class="project-card">
-                    <div class="card-thumb media-thumb" onclick="openVideoModal()" title="Play the walkthrough">
+                    <div class="card-thumb">
+                        <img src="thumb-indian.jpg" alt="Sales overview page of the Power BI dashboard: 250K orders, ₹5.93bn total sales, and ₹4.31bn of that from Electronics">
                         <span class="type-tag pbi">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                            Power BI Dashboard
-                        </span>
-
-                        <!-- Floating Click to Enlarge Pill -->
-                        <span class="enlarge-pill">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                            Play walkthrough · 1:21
-                        </span>
-
-                        <!-- Poster frame from the walkthrough itself (overview page, ~0:24) -->
-                        <img class="fit-contain" src="churn-overview-poster.jpg" alt="Churn overview page of the Power BI dashboard: 6,687 customers, 1,796 churned, 26.86% churn rate, $66,094 monthly lost revenue">
-
-                        <span class="play-badge" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                            SQL Server + Power BI
                         </span>
                     </div>
-
                     <div class="card-body">
-                        <h3>Telecom Churn Dashboard — Databel case study</h3>
+                        <h3>Indian E-Commerce Sales &amp; Customer Analytics</h3>
                         <dl class="card-points">
                             <dt>Problem</dt>
-                            <dd>Databel, a fictional telecom provider from DataCamp's case study, is losing customers and has no single view of who is leaving or why.</dd>
+                            <dd>250,000 orders spread over three raw SQL tables, with no single view of which categories, customers and products the sales depend on.</dd>
                             <dt>What I did</dt>
-                            <dd>Built a 5-page Power BI dashboard over 6,687 customer records with Power Query and DAX: churn by contract, payment method, age group, data plan and extra charges.</dd>
+                            <dd>Cleaned and validated the tables in SQL Server, exposed a star schema through three views, and built a three-page Power BI dashboard over it.</dd>
                             <dt>Result</dt>
-                            <dd>26.86% churn rate pinned down: 1,796 churned customers, $66,094 of monthly revenue lost, and the customer segments behind both numbers.</dd>
+                            <dd>₹5.93bn gross sales and ₹4.74bn delivered (79.95%). Electronics is about 72.6% of it, and Platinum customers are 68% of customers but 93.96% of delivered spend.</dd>
                             <dt>Proof</dt>
-                            <dd>Training case study, not client work. The walkthrough below is the dashboard itself, page by page.</dd>
+                            <dd>The cleaning script, the dashboard pages and the code are in the repo.</dd>
                         </dl>
                         <div class="tech-tags">
+                            <span>SQL Server</span>
+                            <span>T-SQL</span>
                             <span>Power BI</span>
-                            <span>DAX</span>
-                            <span>Power Query</span>
-                            <span>Data Modeling</span>
+                            <span>Star Schema</span>
                         </div>
-                        <button type="button" class="card-btn btn-theater" onclick="openVideoModal()">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                            Watch the walkthrough
-                        </button>
+                        <a href="case-indian-ecommerce.html" class="card-btn card-btn--stretched">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+                            View Case Study &amp; Analysis Breakdown
+                        </a>
                     </div>
                 </article>
 
@@ -1556,6 +1485,40 @@
                     </div>
                 </article>
 
+                <!-- Project 5: Power BI churn dashboard -->
+                <article class="project-card">
+                    <div class="card-thumb">
+                        <img src="thumb-churn.jpg" alt="Key insights page of the churn dashboard: 6,687 customers, 1,796 churned, a 26.86% churn rate and $66,094 of monthly revenue lost">
+                        <span class="type-tag pbi">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            Power BI Dashboard
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Customer Churn Analysis &mdash; Power BI</h3>
+                        <dl class="card-points">
+                            <dt>Problem</dt>
+                            <dd>6,687 customers of Databel, a fictitious telecom company, with no single view of who is leaving, why, or what it costs.</dd>
+                            <dt>What I did</dt>
+                            <dd>Built a five-page Power BI dashboard over the cleaned DataCamp case-study data: key insights, churn overview, who churns, contract and service, usage and plans.</dd>
+                            <dt>Result</dt>
+                            <dd>26.86% churn: 1,796 customers gone and $66,094 of monthly revenue lost. Competitors are the top reason at 45.51%, and month-to-month customers churn at 46.29% against 2.78% on two-year contracts.</dd>
+                            <dt>Proof</dt>
+                            <dd>Training case study, not client work. All five pages and the report are in the repo.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>Power BI</span>
+                            <span>DAX</span>
+                            <span>Churn Analysis</span>
+                            <span>Segmentation</span>
+                        </div>
+                        <a href="case-churn.html" class="card-btn card-btn--stretched">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+                            View Case Study &amp; Analysis Breakdown
+                        </a>
+                    </div>
+                </article>
+
             </div>
         </section>
 
@@ -1636,24 +1599,6 @@
             <img id="lightbox-img" src="" alt="Project Preview">
         </div>
 
-        <!-- Full Screen Theatre Lightbox Modal -->
-        <div class="video-modal" id="videoLightbox" onclick="handleVideoModalBackdrop(event)">
-            <div class="video-modal-content">
-                <div class="video-modal-header">
-                    <div class="video-modal-title">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                        Telecom Customer Churn Analysis — Power BI Dashboard Walkthrough
-                    </div>
-                    <button type="button" class="video-modal-close" onclick="closeVideoModal()" aria-label="Close">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    </button>
-                </div>
-                <div class="video-modal-stage" id="video-modal-stage">
-                    <video id="modalVideo" src="churn-walkthrough.mp4" poster="churn-overview-poster.jpg" controls playsinline preload="none"></video>
-                </div>
-            </div>
-        </div>
-
         <script>
             // Sticky contact button: shows once the hero is behind you, hides at the closing CTA
             (function initStickyCta() {
@@ -1707,36 +1652,9 @@
                 }
             }
 
-            // Full Screen Theatre Modal for the Power BI walkthrough
-            function openVideoModal() {
-                const modal = document.getElementById('videoLightbox');
-                const modalVideo = document.getElementById('modalVideo');
-                if (!modal || !modalVideo) return;
-                modal.classList.add('open');
-                modalVideo.play().catch(() => {});
-            }
-
-            function closeVideoModal() {
-                const modal = document.getElementById('videoLightbox');
-                const modalVideo = document.getElementById('modalVideo');
-                if (modalVideo) {
-                    modalVideo.pause();
-                }
-                if (modal) {
-                    modal.classList.remove('open');
-                }
-            }
-
-            function handleVideoModalBackdrop(event) {
-                if (event.target.id === 'videoLightbox') {
-                    closeVideoModal();
-                }
-            }
-
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closeLightbox();
-                    closeVideoModal();
                 }
             });
         </script>
