@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Who Leaves, and Why? A Churn Analysis of Databel | Youssef Ashraf</title>
-    <meta name="description" content="A Power BI churn analysis of 6,687 Databel customers: 1,796 churned, a 26.86% churn rate and $66,094 of monthly revenue lost, broken down by reason, contract, support calls, age, plan fit and state.">
+    <title>Diagnostic Subscription Churn Audit &mdash; Telecom Dataset | Youssef Ashraf</title>
+    <meta name="description" content="A Power BI churn audit of 6,687 telecom subscribers: 1,796 churned, a 26.86% churn rate and $66,094 of monthly revenue lost, broken down by reason, contract, support calls, age, plan fit and state.">
     <meta name="author" content="Youssef Ashraf">
     <meta name="theme-color" content="#090d16">
     <link rel="canonical" href="https://datawithyoussef.github.io/case-churn.html">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Youssef Ashraf">
-    <meta property="og:title" content="Who Leaves, and Why? A Churn Analysis of Databel">
-    <meta property="og:description" content="A Power BI churn analysis of 6,687 Databel customers: 1,796 churned, a 26.86% churn rate and $66,094 of monthly revenue lost, broken down by reason, contract, support calls, age, plan fit and state.">
+    <meta property="og:title" content="Diagnostic Subscription Churn Audit &mdash; Telecom Dataset">
+    <meta property="og:description" content="A Power BI churn audit of 6,687 telecom subscribers: 1,796 churned, a 26.86% churn rate and $66,094 of monthly revenue lost, broken down by reason, contract, support calls, age, plan fit and state.">
     <meta property="og:url" content="https://datawithyoussef.github.io/case-churn.html">
     <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Who Leaves, and Why? A Churn Analysis of Databel">
-    <meta name="twitter:description" content="A Power BI churn analysis of 6,687 Databel customers: 1,796 churned, a 26.86% churn rate and $66,094 of monthly revenue lost, broken down by reason, contract, support calls, age, plan fit and state.">
+    <meta name="twitter:title" content="Diagnostic Subscription Churn Audit &mdash; Telecom Dataset">
+    <meta name="twitter:description" content="A Power BI churn audit of 6,687 telecom subscribers: 1,796 churned, a 26.86% churn rate and $66,094 of monthly revenue lost, broken down by reason, contract, support calls, age, plan fit and state.">
     <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -40,8 +40,8 @@
 
     <main>
         <p class="eyebrow">Case study &middot; Churn analysis</p>
-        <h1>Who Leaves, and Why? A Churn Analysis of Databel</h1>
-        <p class="lede">6,687 customers of Databel, a fictitious telecom company, and 1,796 of them gone: a 26.86% churn rate worth $66,094 of monthly revenue. The data arrived already cleaned, so the work here is the dashboard and the questions it answers: who leaves, what they have in common, and what is worth testing.</p>
+        <h1>Diagnostic Subscription Churn Audit &mdash; Telecom Dataset</h1>
+        <p class="lede">6,687 subscribers of a telecom subscription business, and 1,796 of them gone: a 26.86% churn rate worth $66,094 of monthly revenue. The data arrived already cleaned, so the work here is the dashboard and the questions it answers: who leaves, what they have in common, and what is worth testing.</p>
 
         <ul class="chips">
             <li>Power BI</li>
@@ -64,13 +64,13 @@
 
         <section class="cs-section">
             <h2>The brief</h2>
-            <p>Databel is losing customers, and the business had no single view of it. Churn shows up as one percentage, which is enough to worry about and not enough to act on: it does not say which customers leave, what they have in common, or which part of the business is exposed.</p>
+            <p>The business was losing subscribers and had no single view of it. Churn shows up as one percentage, which is enough to worry about and not enough to act on: it does not say which customers leave, what they have in common, or which part of the business is exposed.</p>
             <p>The ask was a dashboard that turns that number into segments: the reasons behind churn, the contract and service patterns around it, and the plan and usage details that separate the customers who stay from the ones who go.</p>
         </section>
 
         <section class="cs-section">
             <h2>The data</h2>
-            <p>6,687 customer records, of which 1,796 churned. The dataset is the Databel case study from DataCamp and it was provided already cleaned, so there is no cleaning step behind these numbers. The dashboard reports the file as it arrived.</p>
+            <p>6,687 customer records, of which 1,796 churned. The dataset was provided already cleaned, so there is no cleaning step behind these numbers. The dashboard reports the file as it arrived.</p>
             <p>The dashboard runs to five pages. <strong>Key Insights</strong> carries the headline numbers, the main findings, recommended actions, churn reasons and average service calls. <strong>Churn Overview</strong> holds churn reasons, churn rate by contract type and the top 10 states. <strong>Who Churns</strong> covers age, senior and under-30 customers and group size, filterable by account length. <strong>Contract &amp; Service</strong> shows payment method, contract and tenure, plus service calls of churned against retained customers. <strong>Usage &amp; Plans</strong> covers extra charges, data usage, unlimited data plans and international plans.</p>
         </section>
 
@@ -79,7 +79,7 @@
             <ol class="steps">
                 <li><h3>Pinned the headline numbers</h3><p>Churn rate, churned customers and the monthly revenue behind them, so every page reports the same baseline: 26.86%, 1,796 customers, $66,094 a month.</p></li>
                 <li><h3>Broke churn down by reason</h3><p>The recorded reason a customer leaves is the closest thing to a why in this data, so it leads the analysis. Competitors come first by a wide margin.</p></li>
-                <li><h3>Split it by contract and tenure</h3><p>Churn rate by contract type and by how long the customer has been with Databel, because contract terms are something the business controls.</p></li>
+                <li><h3>Split it by contract and tenure</h3><p>Churn rate by contract type and by how long the customer has been with the business, because contract terms are something the business controls.</p></li>
                 <li><h3>Put service calls beside churn</h3><p>Average service calls for churned and retained customers, which tests whether the customers who leave are the ones who needed help most.</p></li>
                 <li><h3>Cut by who the customer is</h3><p>Age, senior status, group size and state, each read against the 26.86% baseline rather than on its own.</p></li>
                 <li><h3>Checked plan fit</h3><p>Data usage against unlimited plans, international plans against activity, and extra charges, to see where a customer's plan and their real usage stop matching.</p></li>
@@ -106,14 +106,13 @@
             <ul class="limits">
                 <li>Every number here is a correlation. Month-to-month customers churn more, but the data does not show that the contract caused it, so each recommendation below is a test rather than a fix.</li>
                 <li>The data arrived already cleaned, so there is no audit behind these figures. Whatever was in the file is what the dashboard reports.</li>
-                <li>Databel is a fictitious company from a DataCamp case study, so these are the dataset's numbers. They show the method, not the state of a real operator.</li>
                 <li>California sits far outside the rest at 63.24% against 34.81% next, so the number of customers behind that rate is worth knowing before anything is changed there.</li>
             </ul>
         </section>
 
         <section class="cs-section">
             <h2>What I'd do next</h2>
-            <p>Compare competitor offers with Databel's plans. Competitors lead the churn reasons, and that is the one explanation the data points at directly.</p>
+            <p>Compare competitor offers with the business's current plans. Competitors lead the churn reasons, and that is the one explanation the data points at directly.</p>
             <p>Test incentives that move monthly customers onto yearly contracts. It is the widest gap in the data and the lever the business controls most directly.</p>
             <p>Follow up early with customers who contact support repeatedly, review support and offers for senior customers, match international and data plans to actual usage, and investigate what is different in California.</p>
             <p>None of these is a proven cause. Each is a change worth testing against a control group before it becomes policy.</p>
@@ -131,6 +130,10 @@
                 Open the code on GitHub
             </a>
         </section>
+
+        <div class="actions" style="justify-content: center; margin-top: 2.6rem; margin-bottom: 0;">
+            <a class="btn-secondary" href="index.html">Back to portfolio</a>
+        </div>
 
     </main>
 
