@@ -1,0 +1,34 @@
+name: rebuild-churn-report
+on:
+  push:
+    paths:
+      - '.github/workflows/rebuild-churn-report.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install reportlab
+        run: pip install reportlab
+      - name: Fetch dashboard screenshots
+        run: |
+          mkdir -p assets
+          base="https://raw.githubusercontent.com/datawithyoussef/Customer-Churn-Analysis-Power-BI/main/images"
+          curl -sSL -o assets/1.png "$base/1-key-insights.png"
+          curl -sSL -o assets/2.png "$base/2-overview.png"
+          curl -sSL -o assets/3.png "$base/3-who-churns.png"
+          curl -sSL -o assets/4.png "$base/4-contract-service.png"
+      - name: Build the report
+        run: python scripts/build_report.py
+      - name: Commit it
+        run: |
+          git config user.name "datawithyoussef"
+          git config user.email "yousefashraaf1@gmail.com"
+          git add reports/customer-churn-analysis-report.pdf
+          git commit -m "Replace the churn report with the retitled version"
+          git push
