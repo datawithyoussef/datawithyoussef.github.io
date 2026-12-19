@@ -1194,6 +1194,15 @@
                     font-size: 0.85rem;
                 }
             }
+        
+            .hero-split { flex-direction: row; }
+            .hero-info { order: 1; }
+            .profile-avatar-wrapper { order: 2; }
+            @media (max-width: 900px) {
+                .hero-split { flex-direction: column; }
+                .hero-info { order: 1; }
+                .profile-avatar-wrapper { order: 2; }
+            }
         </style>
     </head>
     <body>
@@ -1229,9 +1238,9 @@
                 <!-- Right Column: Name, Bio & Action Row -->
                 <div class="hero-info">
                     <h1>Youssef <span>Ashraf</span></h1>
-                    <h2 class="hero-headline">Data analysis and Power BI dashboards for businesses that run on spreadsheets.</h2>
+                    <h2 class="hero-headline">Data analysis, Excel and Power BI dashboards for businesses that run on spreadsheets.</h2>
                     <p class="hero-bio">
-                        Data Analyst &amp; BI Specialist. I help businesses transform messy spreadsheets and fragmented exports into automated Power BI dashboards and clear, revenue-focused insights using Python, SQL, and DAX.
+                        I am a data analyst with 3 years of experience. I take a messy export and carry it to a dashboard and a written report that explains what happened, why, and what to do next. Every project follows the same order: the question, the causes the data actually supports, the fix, and what changed. Most of that work has been e-commerce catalog and pricing data, ride-hailing operations, and learner and HR records.
                     </p>
 
                     <!-- Action Row: Explore Projects + 4 Sleek Social Icons -->
@@ -1283,27 +1292,22 @@
                 <p class="tools-label">Tools I work in</p>
                 <div class="tools-pills">
                     <div class="tool-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                        Python &amp; Pandas
-                    </div>
-                    <div class="tool-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                        Power BI &amp; DAX
-                    </div>
-                    <div class="tool-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-                        Power Query
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                        Microsoft SQL Server
                     </div>
                     <div class="tool-badge">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="9" x2="9" y2="21"></line></svg>
                         Excel
                     </div>
                     <div class="tool-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-                        Jupyter Notebook
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        Power BI
+                    </div>
+                    <div class="tool-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        VS Code
                     </div>
                 </div>
-                <p class="tools-domains">So far that has been e-commerce catalog and pricing data, ride-hailing operations and dispatch logs, and learner and HR records. It usually arrives as CSV exports, spreadsheets and database extracts.</p>
             </div>
         </header>
 
@@ -1521,7 +1525,7 @@
         <!-- Contact and closing call to action -->
         <section id="contact" class="contact-wrapper">
             <div class="section-title">
-                <h2>Let's talk about your data</h2>
+                <h2>Let's work together</h2>
                 <p>Available for freelance data analysis projects, consulting, and full-time opportunities.</p>
             </div>
 
