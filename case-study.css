@@ -344,3 +344,89 @@ footer a:hover { color: var(--accent); }
   .topbar { padding: 1.1rem 5%; }
   .stat b { font-size: 1.24rem; }
 }
+
+/* Finding cards: Indian e-commerce case page */
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.btn-sm {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.84rem;
+  border-radius: 9px;
+  gap: 6px;
+}
+
+.finding-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.4rem 1.4rem 1.5rem;
+  margin-bottom: 1.4rem;
+}
+.finding-card:last-child { margin-bottom: 0; }
+.finding-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.4;
+  color: var(--text-main);
+  margin-bottom: 0.7rem;
+}
+.finding-card h3 .finding-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.5rem;
+  border-radius: 7px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: var(--accent);
+  font-size: 0.78rem;
+  vertical-align: 0.1rem;
+}
+.finding-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.85rem;
+}
+.finding-card p strong { color: var(--text-main); font-weight: 600; }
+
+.finding-figure { margin: 0 0 0.9rem; }
+.finding-figure a {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0b1220;
+  transition: border-color 0.2s ease;
+}
+.finding-figure a:hover, .finding-figure a:focus-visible { border-color: rgba(56, 189, 248, 0.6); }
+.finding-figure img { display: block; width: 100%; height: auto; }
+.finding-figure.is-portrait a { max-width: 430px; }
+.finding-figure figcaption {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+.finding-card p.finding-rec {
+  margin-bottom: 0;
+  padding: 0.75rem 0.95rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: rgba(56, 189, 248, 0.07);
+  font-size: 0.93rem;
+}
+
+@media (max-width: 640px) {
+  .finding-card { padding: 1.1rem 1rem 1.25rem; border-radius: 14px; }
+  .finding-card h3 { font-size: 1rem; }
+  .finding-card p, .finding-card p.finding-rec { font-size: 0.9rem; }
+}

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Where the Sales Go: 250,000 Orders in Indian E-Commerce | Youssef Ashraf</title>
-    <meta name="description" content="A SQL Server and Power BI analysis of 250,000 Indian e-commerce orders: ₹5.93bn gross sales, ₹4.74bn delivered, Electronics at 72.6%, and Platinum customers holding 93.96% of delivered spend.">
+    <meta name="description" content="A SQL Server and Power BI analysis of 250,000 Indian e-commerce orders: ₹5.93bn gross sales, ₹4.74bn delivered, Electronics at 72.6%, and what the loyalty tiers actually measure.">
     <meta name="author" content="Youssef Ashraf">
     <meta name="theme-color" content="#090d16">
     <link rel="canonical" href="https://datawithyoussef.github.io/case-indian-ecommerce.html">
@@ -12,7 +12,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Youssef Ashraf">
     <meta property="og:title" content="Where the Sales Go: 250,000 Orders in Indian E-Commerce">
-    <meta property="og:description" content="A SQL Server and Power BI analysis of 250,000 Indian e-commerce orders: ₹5.93bn gross sales, ₹4.74bn delivered, Electronics at 72.6%, and Platinum customers holding 93.96% of delivered spend.">
+    <meta property="og:description" content="A SQL Server and Power BI analysis of 250,000 Indian e-commerce orders: ₹5.93bn gross sales, ₹4.74bn delivered, Electronics at 72.6%, and what the loyalty tiers actually measure.">
     <meta property="og:url" content="https://datawithyoussef.github.io/case-indian-ecommerce.html">
     <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -20,7 +20,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Where the Sales Go: 250,000 Orders in Indian E-Commerce">
-    <meta name="twitter:description" content="A SQL Server and Power BI analysis of 250,000 Indian e-commerce orders: ₹5.93bn gross sales, ₹4.74bn delivered, Electronics at 72.6%, and Platinum customers holding 93.96% of delivered spend.">
+    <meta name="twitter:description" content="A SQL Server and Power BI analysis of 250,000 Indian e-commerce orders: ₹5.93bn gross sales, ₹4.74bn delivered, Electronics at 72.6%, and what the loyalty tiers actually measure.">
     <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -35,7 +35,13 @@
 
     <header class="topbar">
         <a class="brand" href="index.html">Youssef Ashraf</a>
-        <a class="back-link" href="index.html">&larr; Back to portfolio</a>
+        <div class="topbar-actions">
+            <a class="btn-report btn-sm" href="reports/indian-ecommerce-sales-customer-analytics-report.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Report (PDF)
+            </a>
+            <a class="back-link" href="index.html">&larr; Back to portfolio</a>
+        </div>
     </header>
 
     <main>
@@ -55,50 +61,49 @@
             <div class="stat"><b>₹5.93bn</b><span>gross sales</span></div>
             <div class="stat"><b>79.95%</b><span>delivered (₹4.74bn)</span></div>
             <div class="stat"><b>72.6%</b><span>of gross sales from Electronics</span></div>
-            <div class="stat"><b>93.96%</b><span>of delivered spend from Platinum customers</span></div>
+            <div class="stat"><b>68%</b><span>of customers have spent over ₹50,000</span></div>
         </div>
 
-        <div class="actions">
-            <a class="btn-secondary" href="index.html">Back to portfolio</a>
-        </div>
-
-        <section class="cs-section">
-            <h2>The brief</h2>
-            <p>Two years of an Indian online store's trading sits in three tables: the orders, the customers who placed them, and the products they bought. Each table is readable on its own. The problem is the questions that cross them, like which category carries the revenue, or how much of the business rests on one loyalty tier, because answering any of them means rebuilding the same joins by hand every time.</p>
-            <p>The ask was a dashboard that answers those questions at a glance, built on data that has been checked first. A chart drawn over an unclean table is a confident answer to the wrong question, so the cleaning and the reporting were one job, not two.</p>
-        </section>
-
-        <section class="cs-section">
-            <h2>The data</h2>
-            <p><strong>sales</strong> holds 250,000 orders with dates, amounts, coupons, payment mode, order status and rating. <strong>customers</strong> holds 40,000 records with demographics, location, loyalty tier, total orders and total spend. <strong>products</strong> holds 2,000 items with category, brand, prices, stock, rating and reviews. The window runs from June 2024 to June 2026.</p>
-            <p>The three tables are modelled as a star schema: one fact table for sales, two dimensions for customers and products. Power BI reads it through three views, <strong>vw_Fact_Sales</strong>, <strong>vw_Dim_Customers</strong> and <strong>vw_Dim_Products</strong>, so the cleaning rules stay in SQL where they can be read and re-run, rather than buried inside the report file.</p>
-        </section>
-
-        <section class="cs-section">
-            <h2>What I did</h2>
-            <ol class="steps">
-                <li><h3>Audited integrity before anything else</h3><p>Primary key uniqueness, repeated order lines, and sales rows pointing at a customer or a product that does not exist. Anything that failed was fixed at the source instead of being filtered out downstream.</p></li>
-                <li><h3>Validated the values column by column</h3><p>Nulls, delivery dates earlier than the order date, and invalid quantities or amounts were checked one field at a time, so every rule that follows sits on a count rather than a hunch.</p></li>
-                <li><h3>Fixed the money columns</h3><p>Amounts were stored as FLOAT, which invites rounding drift on money. They were converted to DECIMAL, and the 296 rows where Total_Amount did not match its own components were recalculated from those components.</p></li>
-                <li><h3>Floored negative totals at zero</h3><p>Where a coupon was worth more than the order value plus shipping, the total went negative. Those rows were set to 0 rather than dropped, because the order still happened and removing it would inflate every average left behind.</p></li>
-                <li><h3>Tidied the coupons</h3><p>Blank coupon codes became No Coupon and missing discounts became 0, so undiscounted orders can be counted instead of being guessed at from blanks.</p></li>
-                <li><h3>Built the star schema and the views</h3><p>One fact and two dimensions, exposed to Power BI through three views with the cleaning already applied.</p></li>
-                <li><h3>Built the three-page dashboard</h3><p>A sales overview, customer analytics, and product performance, filterable by month and order status, with drill-down from age group and from state.</p></li>
-            </ol>
-        </section>
-
-        <section class="cs-section">
+        <section class="cs-section" id="findings">
             <h2>What the data shows</h2>
-            <ul class="findings">
-                <li>Of <b>₹5.93bn in gross sales, ₹4.74bn (79.95%) was delivered</b>. About ₹602.5M was cancelled or returned, and the rest is still processing or shipped.</li>
-                <li>Electronics carries the business: <b>₹4.31bn, about 72.6% of gross sales</b>, against ₹716M for Home, ₹476M for Sports and ₹334M for Fashion.</li>
-                <li>Returns are <b>not an Electronics-only problem</b>. Return rates sit between <b>4.9% and 5.1%</b> of orders in every category, so the issue is spread across the catalog, though Electronics returns carry by far the most value.</li>
-                <li>Loyalty is where the business is concentrated: <b>Platinum customers are about 68% of the customer base and 93.96% of delivered spend</b>. Their average order value is near <b>₹28K</b>, against ₹11K for Gold and ₹7K for Silver.</li>
-                <li>The <b>26–35 group is the largest segment at about 14K customers</b>, which is the audience most of the catalog is really speaking to.</li>
-                <li>Rating is not a sales signal: there is <b>almost no relationship between a product's average rating and its units sold</b>.</li>
-                <li>Stock risk is small and specific: <b>several individual SKUs sit under 15 units</b>, which a product-level view would hide.</li>
-            </ul>
+            <p>Three results worth acting on. The dashboard they come from, and the work behind it, are further down.</p>
 
+            <article class="finding-card">
+                <h3><span class="finding-num">1</span>Electronics carries 72.6% of gross sales</h3>
+                <p>Of ₹5.93bn in gross sales, <strong>₹4.31bn came from Electronics</strong>. The next category, Home, is ₹716M. That is where the revenue is, and it is also the exposure: one category carries the business, and the same category's returns carry the most value.</p>
+                <figure class="finding-figure">
+                    <a href="images/sales_overview.png" target="_blank" rel="noopener">
+                        <img src="images/crop-sales-by-category.png" width="870" height="252" loading="lazy" decoding="async" alt="Sales by category bar chart: Electronics ₹4,306.4M, Home ₹716.1M, Sports ₹475.8M, Fashion ₹333.7M, Grocery ₹41.8M, Beauty ₹38.3M, Books ₹18.7M.">
+                    </a>
+                    <figcaption>Sales by category &middot; tap the chart to open the full sales page</figcaption>
+                </figure>
+                <p class="finding-rec"><strong>What to do:</strong> test cross-selling Home, Sports and Fashion into Electronics orders, so the revenue base stops resting on one category.</p>
+            </article>
+
+            <article class="finding-card">
+                <h3><span class="finding-num">2</span>Platinum is a spend band, so its spend share is the definition</h3>
+                <p>Platinum is the band for customers who have spent <strong>₹50,000 or more</strong> with the store; Gold is ₹20,000 to ₹50,000, Silver is under ₹20,000. Nothing in the data documents that rule, but the bands do not overlap: every customer above ₹50,000 is Platinum, and none below it is. So the figure the dashboard puts on screen, <strong>Platinum holding 93.96% of delivered spend</strong>, is the top band's own share of the measure that defines it: expected, not discovered.</p>
+                <p>What the tiers do describe is the shape of the customer base: <strong>27,349 customers (68%)</strong> have spent over ₹50,000, 6,692 (17%) sit between ₹20,000 and ₹50,000, and 5,959 (15%) are under ₹20,000.</p>
+                <figure class="finding-figure is-portrait">
+                    <a href="images/customers.png" target="_blank" rel="noopener">
+                        <img src="images/crop-spend-by-tier.png" width="324" height="320" loading="lazy" decoding="async" alt="Donut chart of delivered spend by customer tier: Platinum ₹4.46bn (93.96%), Gold ₹0.23bn, Silver the remaining sliver.">
+                    </a>
+                    <figcaption>Delivered spend by tier &middot; ₹4.46bn of ₹4.74bn sits in the band that is defined by that spend</figcaption>
+                </figure>
+                <p class="finding-rec"><strong>What to do:</strong> use the bands as a targeting list rather than a behavioural finding. The ₹20,000 to ₹50,000 group is the one with room to move, so a bundle or offer test belongs there, against a control group.</p>
+            </article>
+
+            <article class="finding-card">
+                <h3><span class="finding-num">3</span>The catalog is built for 26 to 35</h3>
+                <p>The <strong>26–35 group is the largest segment at about 14,000 customers</strong>, followed by 18–25 at about 10,000. Those two groups are close to 60% of the base, and they are the audience the product mix is really speaking to.</p>
+                <figure class="finding-figure is-portrait">
+                    <a href="images/customers.png" target="_blank" rel="noopener">
+                        <img src="images/crop-customers-by-age.png" width="377" height="335" loading="lazy" decoding="async" alt="Bar chart of customers by age group: 18-25 about 10,000, 26-35 about 14,000, 36-45 about 8,000, 46-55 about 5,000, 56-65 about 2,400, 65+ under 1,000.">
+                    </a>
+                    <figcaption>Customers by age group &middot; tap the chart to open the full customer page</figcaption>
+                </figure>
+                <p class="finding-rec"><strong>What to do:</strong> put the next acquisition offer in front of 18–25, the second-largest group, instead of the audience the catalog already serves best.</p>
+            </article>
         </section>
 
         <section class="cs-section cs-gallery">
@@ -129,10 +134,44 @@
         </section>
 
         <section class="cs-section">
+            <h2>The brief</h2>
+            <p>Two years of an Indian online store's trading sits in three tables: the orders, the customers who placed them, and the products they bought. Each table is readable on its own. The problem is the questions that cross them, like which category carries the revenue, or how much of the business rests on one loyalty tier, because answering any of them means rebuilding the same joins by hand every time.</p>
+            <p>The ask was a dashboard that answers those questions at a glance, built on data that has been checked first. A chart drawn over an unclean table is a confident answer to the wrong question, so the cleaning and the reporting were one job, not two.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>The data</h2>
+            <p><strong>sales</strong> holds 250,000 orders with dates, amounts, coupons, payment mode, order status and rating. <strong>customers</strong> holds 40,000 records with demographics, location, loyalty tier, total orders and total spend. <strong>products</strong> holds 2,000 items with category, brand, prices, stock, rating and reviews. The window runs from June 2024 to June 2026.</p>
+            <p>The three tables are modelled as a star schema: one fact table for sales, two dimensions for customers and products. Power BI reads it through three views, <strong>vw_Fact_Sales</strong>, <strong>vw_Dim_Customers</strong> and <strong>vw_Dim_Products</strong>, so the cleaning rules stay in SQL where they can be read and re-run, rather than buried inside the report file.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>What I did to the data</h2>
+            <ol class="steps">
+                <li><h3>Audited integrity and validated the values</h3><p>Primary key uniqueness, repeated order lines, and sales rows pointing at a customer or a product that does not exist. Then nulls, delivery dates earlier than the order date, and invalid quantities or amounts, checked one field at a time. Anything that failed was fixed at the source instead of being filtered out downstream.</p></li>
+                <li><h3>Fixed the money columns</h3><p>Amounts were stored as FLOAT, which invites rounding drift on money, so they were converted to DECIMAL. The 296 rows where Total_Amount did not match its own components were recalculated, and the five orders where a coupon was worth more than the order plus shipping were floored at 0 rather than dropped.</p></li>
+                <li><h3>Tidied the coupons</h3><p>Blank coupon codes became No Coupon and missing discounts became 0, so undiscounted orders can be counted instead of being guessed at from blanks.</p></li>
+                <li><h3>Built the star schema and the views</h3><p>One fact and two dimensions, exposed to Power BI through three views with the cleaning already applied.</p></li>
+            </ol>
+            <p>The rest of the checking, every count and its result, is in <strong>data_cleaning.sql</strong> on GitHub and in the PDF report.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>The rest of what the data shows</h2>
+            <ul class="findings">
+                <li>Of <b>₹5.93bn in gross sales, ₹4.74bn (79.95%) was delivered</b>. About ₹602.5M was cancelled or returned, and the rest is still processing or shipped.</li>
+                <li>Returns are <b>not an Electronics-only problem</b>. Return rates sit between <b>4.9% and 5.1%</b> of orders in every category, so the issue is spread across the catalog, though Electronics returns carry by far the most value.</li>
+                <li>Average order value also rises with the band: about <b>₹28K for Platinum, ₹11K for Gold and ₹7K for Silver</b>. That is what a spend-defined band looks like, so read it as description rather than as a tier effect.</li>
+                <li>Rating is not a sales signal: there is <b>almost no relationship between a product's average rating and its units sold</b>, so the best sellers sit right across the rating range.</li>
+                <li>Stock risk is small and specific: <b>several individual SKUs sit under 15 units</b>, which a product-level view would hide.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
             <h2>What it can't tell you</h2>
             <ul class="limits">
                 <li>Gross sales are orders taken, not money kept. The ₹5.93bn includes the ₹602.5M that was cancelled or returned, so the delivered figure is the one to plan against.</li>
-                <li>Every comparison here is descriptive, not causal. Platinum customers spend more; the data does not say whether the tier created that behaviour or rewarded it.</li>
+                <li>The loyalty tier is a spend band, so no comparison between tiers on spend can be read as behaviour. The tier is a label for what a customer has already spent, not a cause of it.</li>
                 <li>Stock is counted per SKU rather than per product name, so a low-stock flag on one SKU can sit next to the same product being well stocked. The alert is a prompt to look, not a shortage count.</li>
                 <li>The figures describe one snapshot of 250,000 orders, so the rates on this page are this dataset's rates, not a statement about Indian e-commerce as a whole.</li>
             </ul>
@@ -141,7 +180,7 @@
         <section class="cs-section">
             <h2>What I'd do next</h2>
             <p>Start with returns, and start with the highest-value Electronics orders. A <strong>2% reduction in returned value would retain about ₹6M</strong>, which is the largest number within reach of a single operational change.</p>
-            <p>Then test campaigns that get Gold customers ordering more often. They already buy, at about ₹11K an order, so frequency is the lever the dashboard points at rather than basket size.</p>
+            <p>Then run a frequency test on the ₹20,000 to ₹50,000 band, against a control group. Those customers already buy, at about ₹11K an order, so a bundle or a repeat-purchase offer is the thing to test rather than a bigger basket.</p>
             <p>Finally, track restocking per SKU instead of per product name, so a low-stock flag on one SKU stops hiding behind its better-stocked siblings.</p>
         </section>
 
