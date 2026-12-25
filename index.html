@@ -508,50 +508,28 @@
                 font-size: 0.98rem;
             }
 
-            /* Projects Grid: the featured card runs the full row, the rest pair up */
+            /* Projects Grid: six cards, two per row, every card the same size */
             .projects-grid {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 2rem;
             }
 
-            /* Featured card (the dashboard walkthrough) spans both columns, thumb beside the copy */
-            .projects-grid > .project-card:first-child {
-                grid-column: 1 / -1;
-                display: grid;
-                grid-template-columns: 1.02fr 1fr;
-                align-items: stretch;
+            /* Two cards per row, and all six the same height */
+            @media (min-width: 861px) {
+                .projects-grid {
+                    grid-auto-rows: 1fr;
+                }
             }
 
-            .projects-grid > .project-card:first-child .card-thumb {
-                aspect-ratio: auto;
-                height: 100%;
-                min-height: 320px;
-                border-bottom: 0;
-                border-right: 1px solid var(--card-border);
-            }
-
-            /* The featured thumb keeps the whole dashboard visible instead of cropping it */
-            .projects-grid > .project-card:first-child .card-thumb img {
-                object-fit: contain;
+            /* Button pinned to the bottom so a shorter card reads the same as a longer one */
+            .project-card .card-btn {
+                margin-top: auto;
             }
 
             @media (max-width: 860px) {
                 .projects-grid {
                     grid-template-columns: 1fr;
-                }
-
-                .projects-grid > .project-card:first-child {
-                    display: flex;
-                    flex-direction: column;
-                }
-
-                .projects-grid > .project-card:first-child .card-thumb {
-                    aspect-ratio: 16 / 9;
-                    height: auto;
-                    min-height: 0;
-                    border-right: 0;
-                    border-bottom: 1px solid var(--card-border);
                 }
             }
 
@@ -1347,7 +1325,7 @@
         <section id="projects">
             <div class="section-title">
                 <h2>Featured Projects</h2>
-                <p>Explore a SQL Server to Power BI analytics project, three Python analyses and a Power BI churn dashboard, each written up as a case study with the code on GitHub.</p>
+                <p>Explore a SQL Server to Power BI analytics project, three Python analyses, a Power BI churn dashboard and an Excel + VBA automation project, each written up as a case study with the code on GitHub.</p>
             </div>
 
             <div class="projects-grid">
@@ -1477,7 +1455,7 @@
                         <div class="tech-tags">
                             <span>Python</span>
                             <span>Pandas</span>
-                            <span>Memory Optimization</span>
+                            <span>EDA</span>
                             <span>Jupyter</span>
                         </div>
                         <a href="case-coursera.html" class="card-btn card-btn--stretched">
@@ -1515,6 +1493,39 @@
                             <span>Segmentation</span>
                         </div>
                         <a href="case-churn.html" class="card-btn card-btn--stretched">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+                            View Case Study &amp; Analysis Breakdown
+                        </a>
+                    </div>
+                </article>
+
+
+                <!-- Project 6: Excel + VBA automation -->
+                <article class="project-card">
+                    <div class="card-thumb">
+                        <img src="thumb-bahrain.jpg" alt="Summary sheet built by the workbook: 10 files imported, 228,832 rows processed, 4,004,723,010 BHD of imports year to date and 0.3380 BHD per kg">
+                        <span class="type-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Excel + VBA
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Bahrain Imports 2026 &mdash; Excel + VBA Automation</h3>
+                        <dl class="card-points">
+                            <dt>Problem</dt>
+                            <dd>Ten monthly CSV files from the Bahrain Open Data Portal, consolidated by hand every month: copy and paste, a column check that is easy to skip, and a summary rebuilt from scratch.</dd>
+                            <dt>What I did</dt>
+                            <dd>Wrote a VBA module that reads every CSV in a chosen folder, checks each header against the expected 15 columns, splits the files itself so a quoted comma stays one field, then cleans, rebuilds the summary, exports a PDF and logs each file.</dd>
+                            <dt>Result</dt>
+                            <dd>228,832 records from ten months in one run: 4,004,723,010 BHD of imports at 0.3380 BHD per kg. The 87,455 records (38%) with a comma in the commodity name break a plain comma split, which totals 2,626,485,860 BHD instead of the full year.</dd>
+                            <dt>Proof</dt>
+                            <dd>Workbook template, VBA module and data dictionary are in the repo.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>Excel</span>
+                            <span>VBA</span>
+                        </div>
+                        <a href="case-bahrain.html" class="card-btn card-btn--stretched">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
                             View Case Study &amp; Analysis Breakdown
                         </a>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahrain Imports 2026 &mdash; Excel + VBA Automation | Youssef Ashraf</title>
+    <meta name="description" content="An Excel workbook with a VBA module that turns ten monthly Bahrain Open Data Portal CSVs into one consolidated table and a summary: 228,832 records and 4,004,723,010 BHD of imports in one run.">
+    <meta name="author" content="Youssef Ashraf">
+    <meta name="theme-color" content="#090d16">
+    <link rel="canonical" href="https://datawithyoussef.github.io/case-bahrain.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Youssef Ashraf">
+    <meta property="og:title" content="Bahrain Imports 2026 &mdash; Excel + VBA Automation">
+    <meta property="og:description" content="One button on the Summary sheet imports ten monthly CSVs, validates and cleans them, rebuilds the summary and exports a PDF: 228,832 records and 4,004,723,010 BHD of imports in one run.">
+    <meta property="og:url" content="https://datawithyoussef.github.io/case-bahrain.html">
+    <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bahrain Imports 2026 &mdash; Excel + VBA Automation">
+    <meta name="twitter:description" content="One button on the Summary sheet imports ten monthly CSVs, validates and cleans them, rebuilds the summary and exports a PDF: 228,832 records and 4,004,723,010 BHD of imports in one run.">
+    <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="case-study.css">
+    <script data-goatcounter="https://datawithyoussef.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">Youssef Ashraf</a>
+        <a class="back-link" href="index.html">&larr; Back to portfolio</a>
+    </header>
+
+    <main>
+        <p class="eyebrow">Case study &middot; Excel automation</p>
+        <h1>Bahrain Imports 2026 &mdash; Excel + VBA Automation</h1>
+        <p class="lede">Ten monthly CSV files from the Bahrain Open Data Portal, 228,832 records and 4,004,723,010.460 BHD of imports, consolidated by one button on the Summary sheet. The workbook reads the folder, checks every header, cleans and de-duplicates the rows, rebuilds the summary, exports a PDF and logs what it read.</p>
+
+        <ul class="chips">
+            <li>Excel</li>
+            <li>VBA</li>
+            <li>CSV parsing</li>
+            <li>Automation</li>
+            <li>Reporting</li>
+        </ul>
+
+        <div class="stats">
+            <div class="stat"><b>228,832</b><span>records consolidated</span></div>
+            <div class="stat"><b>4,004,723,010</b><span>BHD of imports, January to October 2026</span></div>
+            <div class="stat"><b>10</b><span>monthly files in one run</span></div>
+            <div class="stat"><b>0.3380</b><span>BHD average value per kg</span></div>
+        </div>
+
+        <div class="actions">
+            <a class="btn-secondary" href="index.html">Back to portfolio</a>
+        </div>
+
+        <section class="cs-section">
+            <h2>The brief</h2>
+            <p>The Bahrain Open Data Portal publishes the country's imports one month at a time, as a CSV. Ten files in, the monthly routine was the same every time: open each file, copy the rows into one table, check that the columns still line up, then rebuild the summary and the charts from scratch and export a PDF.</p>
+            <p>Done by hand that is ten rounds of copy and paste, a column check that is easy to skip when the month is busy, and no record afterwards of which file contributed what. The ask was one button: point it at the folder, and let the workbook do the import, the validation, the cleaning, the summary and the export, and leave a log behind so the run can be checked.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>The data</h2>
+            <p>Dataset <strong>import-2026</strong> from the Bahrain Open Data Portal, published by the Information &amp; eGovernment Authority: monthly non-oil imports classified by commodity and country for 2026. The ten files used here are the releases for January to October 2026, <code>imports_2026_01_January.csv</code> through <code>imports_2026_10_October.csv</code>, 15 columns each, used as delivered. No figure was edited by hand and no row was dropped.</p>
+            <p>Across the ten months that is 228,832 records, 6,060 commodity codes, 215 country codes and 8 units of measure.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>What I did</h2>
+            <ol class="steps">
+                <li><h3>One button, one folder</h3><p>An Import button on the Summary sheet asks for a folder and reads every CSV in it, so next month's file goes into the same folder and the run still works.</p></li>
+                <li><h3>A header check before any rows</h3><p>Each file's header is compared with the expected 15 columns before a single row is read, so a changed export stops the run instead of filling the table with shifted columns.</p></li>
+                <li><h3>A CSV reader that honours quotes</h3><p>The module reads and splits each file itself, treating a quoted field as one field. Commodity names contain commas, and a reader that splits on every comma moves the value into the wrong column without raising an error.</p></li>
+                <li><h3>Clean, then de-duplicate</h3><p>Rows are cleaned and duplicate records removed before anything is written to the Data sheet.</p></li>
+                <li><h3>Rebuild the summary</h3><p>The consolidated rows land in the Data sheet as an Excel table, and the Summary sheet is rebuilt on every run: five key figures, two top 10 lists and four charts.</p></li>
+                <li><h3>Export and log</h3><p>The Summary is exported to PDF, and the Log sheet gets one line per file: the file name, what was read from it, and the result, so the row counts can be matched against the files that were expected.</p></li>
+            </ol>
+        </section>
+
+        <section class="cs-section">
+            <h2>What the data shows</h2>
+            <ul class="findings">
+                <li><b>Ten months, one pass: 228,832 records, 15 columns, 4,004,723,010.460 BHD of imports and 11,847,889,680.087 kg</b>, an average of 0.3380 BHD per kg.</li>
+                <li><b>The ten files hold exactly the portal's own record count of 228,832</b>, so no month is missing. Record number <i>n</i> runs 1 to 228,832 with no gaps, and there are no duplicate rows.</li>
+                <li><b>87,455 records (38%) carry a quoted field</b>, almost all because the commodity name contains a comma. A plain comma split puts a non-numeric value in the value column on 86,461 records and totals 2,626,485,860 BHD instead of 4,004,723,010.460, about 1.38 billion short.</li>
+                <li><b>186 records also hold a line break inside the quoted commodity name</b>, so the ten files carry 229,075 physical lines for 228,832 records; a reader that works line by line breaks those records in two.</li>
+                <li><b>January is the largest month at 527,826,332.017 BHD (13.2% of the year) and March the smallest at 221,062,413.707 (5.5%)</b>.</li>
+                <li><b>OTHER ALUMINIUM OXIDE is the top commodity at 283,171,250 BHD</b>, ahead of GOLD INGOTS at 191,483,987 and JEWELLERY OF GOLD at 124,816,118.</li>
+                <li><b>CHINA is the largest source at 615,911,780 BHD</b>, followed by the UNITED ARAB EMIRATES at 552,776,871 and SAUDI ARABIA at 378,376,058.</li>
+                <li><b>One record has a blank country</b> (record 183693, September, WHITE PORTLAND CEMENT, country code <code>FF</code>) and <b>two records have zero value</b> (paper from Poland, printing machinery from Germany); all three still carry their weight, so the shipments exist and the rows are kept.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section cs-gallery">
+            <h2>The summary sheet</h2>
+            <p>Rebuilt on every run: five key figures, the run details beside them, two top 10 lists and four charts. Click the image to open it full size.</p>
+
+            <figure class="shot">
+                <a href="bahrain-summary.png" target="_blank" rel="noopener">
+                    <img src="bahrain-summary.png" width="1210" height="935" loading="lazy" decoding="async" alt="Summary sheet: latest month October 2026, 474,664,165 BHD for the month, 4,004,723,010 BHD year to date, 10 files and 228,832 rows processed with 0 duplicates, top 10 commodities and top 10 source countries, and four charts.">
+                </a>
+                <figcaption>Summary sheet &middot; key figures, run details, top 10 commodities and countries, and the four charts</figcaption>
+            </figure>
+        </section>
+
+        <section class="cs-section">
+            <h2>What it can't tell you</h2>
+            <ul class="limits">
+                <li>Figures are as published by the portal. Month, commodity and country totals are summed from the record-level file, so they may differ in the last fils from the portal's own published totals.</li>
+                <li>The workbook has to stay in a macro-enabled format, in a trusted folder, on Windows with Excel 2010 or later. That is a constraint of the tool, not of the analysis.</li>
+                <li>The run reads every CSV in the folder you pick, so the folder has to hold only the monthly files.</li>
+                <li>The data-quality checks are the ones written into the module: record count, gaps, duplicates, negatives and the converted dollar column. They do not audit the portal itself.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>What I'd do next</h2>
+            <p>Next month's file goes into the same folder and the run repeats: the Data sheet, the Summary, the PDF and the Log rebuild themselves, and the Log's row count is the check that the new month landed whole.</p>
+            <p>The next step worth adding is a count comparison in the Log against the portal's published record count for the month, so a partial release is caught on the run rather than in the totals later.</p>
+        </section>
+
+        <section class="cs-report">
+            <p>The workbook template, the VBA module and the data dictionary</p>
+            <a class="btn-secondary" href="https://github.com/datawithyoussef/Bahrain-Imports-Automation" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                Open the code on GitHub
+            </a>
+        </section>
+
+        <div class="actions" style="justify-content: center; margin-top: 2.6rem; margin-bottom: 0;">
+            <a class="btn-secondary" href="index.html">Back to portfolio</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Youssef Ashraf &middot; <a href="index.html">Portfolio</a> &middot; <a href="mailto:youssef.ashraaf1@gmail.com">youssef.ashraaf1@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>
