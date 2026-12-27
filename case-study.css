@@ -92,6 +92,14 @@ h1 {
   margin-bottom: 1rem;
 }
 
+.project-note {
+  color: var(--accent);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin: -0.35rem 0 1rem;
+}
+
 .lede {
   color: var(--text-muted);
   font-size: clamp(1rem, 1.7vw, 1.1rem);
