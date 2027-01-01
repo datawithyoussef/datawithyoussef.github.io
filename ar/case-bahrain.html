@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واردات البحرين 2026 — أتمتة على Excel وVBA | يوسف أشرف</title>
+    <meta name="description" content="أتمتة تجميع عشرة ملفات CSV شهرية من بوابة البحرين للبيانات المفتوحة في زر واحد: 228,832 سجلًا، وفحص ترويسة الأعمدة، وتنظيف، وملخص، وتصدير PDF، وسجل لكل ملف.">
+    <meta name="author" content="Youssef Ashraf">
+    <meta name="theme-color" content="#090d16">
+    <link rel="canonical" href="https://datawithyoussef.github.io/ar/case-bahrain.html">
+    <link rel="alternate" hreflang="ar" href="https://datawithyoussef.github.io/ar/case-bahrain.html">
+    <link rel="alternate" hreflang="en" href="https://datawithyoussef.github.io/case-bahrain.html">
+    <link rel="alternate" hreflang="x-default" href="https://datawithyoussef.github.io/case-bahrain.html">
+                        
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Youssef Ashraf">
+    <meta property="og:title" content="واردات البحرين 2026 — أتمتة على Excel وVBA">
+    <meta property="og:description" content="أتمتة تجميع عشرة ملفات CSV شهرية من بوابة البحرين للبيانات المفتوحة في زر واحد: 228,832 سجلًا، وفحص ترويسة الأعمدة، وتنظيف، وملخص، وتصدير PDF، وسجل لكل ملف.">
+    <meta property="og:url" content="https://datawithyoussef.github.io/ar/case-bahrain.html">
+    <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="واردات البحرين 2026 — أتمتة على Excel وVBA">
+    <meta name="twitter:description" content="أتمتة تجميع عشرة ملفات CSV شهرية من بوابة البحرين للبيانات المفتوحة في زر واحد: 228,832 سجلًا، وفحص ترويسة الأعمدة، وتنظيف، وملخص، وتصدير PDF، وسجل لكل ملف.">
+    <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../case-study.css">
+    <link rel="stylesheet" href="../rtl.css">
+    <script data-goatcounter="https://datawithyoussef.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+    <script src="../lang.js"></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="../index.html">يوسف أشرف</a>
+        <div class="topbar-actions"><a class="lang-switch" href="../case-bahrain.html" hreflang="en" lang="en">English</a><a class="back-link" href="../index.html">العودة إلى البورتفوليو</a></div>
+    </header>
+
+    <main>
+        <p class="eyebrow">دراسة حالة &middot; أتمتة على Excel</p>
+        <h1>واردات البحرين 2026 — أتمتة على Excel وVBA</h1>
+        <p class="lede">عشرة ملفات CSV شهرية من بوابة البحرين للبيانات المفتوحة، و228,832 سجلًا، و4,004,723,010.460 دينار بحريني من الواردات، تُجمَّع بزر واحد في ورقة الملخص. المصنّف يقرأ المجلد، ويفحص كل ترويسة، وينظّف الصفوف ويحذف تكرارها، ويعيد بناء الملخص، ويصدّر PDF ويسجّل ما قرأه.</p>
+
+        <ul class="chips">
+            <li>Excel</li>
+            <li>VBA</li>
+            <li>قراءة ملفات CSV</li>
+            <li>أتمتة</li>
+            <li>تقارير</li>
+        </ul>
+
+        <div class="stats">
+            <div class="stat"><b>228,832</b><span>سجلًا تم تجميعه</span></div>
+            <div class="stat"><b>4,004,723,010</b><span>دينار بحريني واردات، من يناير إلى أكتوبر 2026</span></div>
+            <div class="stat"><b>10</b><span>ملفات شهرية في تشغيل واحد</span></div>
+            <div class="stat"><b>0.3380</b><span>دينار متوسط القيمة للكيلو</span></div>
+        </div>
+
+        <div class="actions">
+            <a class="btn-secondary" href="../index.html">العودة إلى البورتفوليو</a>
+        </div>
+
+        <section class="cs-section">
+            <h2>الطلب</h2>
+            <p>تنشر بوابة البحرين للبيانات المفتوحة واردات البلد شهرًا بشهر في ملف CSV. وبعد عشرة ملفات، صار الروتين الشهري هو نفسه كل مرة: افتح كل ملف، وانقل الصفوف إلى جدول واحد، وتأكد أن الأعمدة ما زالت متوافقة، ثم أعد بناء الملخص والرسوم من الصفر وصدّر PDF.</p>
+            <p>هذا باليد يعني عشر جولات من النسخ واللصق، وفحص أعمدة يسهل تخطيه في شهر مزدحم، وبلا سجل بعدها يقول أي ملف أضاف ماذا. المطلوب كان زرًا واحدًا: وجّهه إلى المجلد، وليتولّى المصنّف الاستيراد والتحقق والتنظيف والملخص والتصدير، ويترك سجلًا يمكن مراجعة التشغيل منه.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>البيانات</h2>
+            <p>مجموعة البيانات <strong>import-2026</strong> من بوابة البحرين للبيانات المفتوحة، تنشرها هيئة المعلومات والحكومة الإلكترونية: واردات غير نفطية شهرية مصنّفة حسب السلعة والبلد لعام 2026. الملفات العشرة المستخدمة هنا هي إصدارات يناير إلى أكتوبر 2026، من <code>imports_2026_01_January.csv</code> إلى <code>imports_2026_10_October.csv</code>، و15 عمودًا لكل ملف، كما وصلت. لم يُعدَّل أي رقم باليد ولم يُحذف أي صف.</p>
+            <p>على مدى الأشهر العشرة هذا يعني 228,832 سجلًا، و6,060 رمز سلعة، و215 رمز بلد، و8 وحدات قياس.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما فعلته</h2>
+            <ol class="steps">
+                <li><h3>زر واحد ومجلد واحد</h3><p>زر Import في ورقة الملخص يطلب اختيار مجلد ويقرأ كل ملفات CSV فيه، فملف الشهر القادم يوضع في المجلد نفسه ويعمل التشغيل كما هو.</p></li>
+                <li><h3>فحص الترويسة قبل أي صف</h3><p>تُقارَن ترويسة كل ملف بالأعمدة الخمسة عشر المتوقعة قبل قراءة صف واحد، فتوقف التصدير المتغيّر التشغيل بدل أن يملأ الجدول بأعمدة منزاحة.</p></li>
+                <li><h3>قارئ CSV يحترم علامات التنصيص</h3><p>الوحدة تقرأ كل ملف وتفصله بنفسها، وتعتبر الحقل المنصّص حقلًا واحدًا. أسماء السلع فيها فواصل، والقارئ الذي يفصل عند كل فاصلة ينقل القيمة إلى العمود الخطأ دون أن يُظهر خطأ.</p></li>
+                <li><h3>تنظيف ثم حذف التكرار</h3><p>تُنظَّف الصفوف وتُحذف السجلات المكررة قبل كتابة أي شيء في ورقة البيانات.</p></li>
+                <li><h3>إعادة بناء الملخص</h3><p>الصفوف المجمّعة تصل إلى ورقة البيانات كجدول Excel، وتُعاد ورقة الملخص بناءً في كل تشغيل: خمسة أرقام رئيسية، وقائمتا أفضل عشر، وأربعة رسوم.</p></li>
+                <li><h3>التصدير والتسجيل</h3><p>يُصدَّر الملخص إلى PDF، وتأخذ ورقة السجل سطرًا لكل ملف: اسم الملف، وما قرأه منه، والنتيجة، حتى تُطابق أعداد الصفوف مع الملفات المتوقعة.</p></li>
+            </ol>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما تقوله البيانات</h2>
+            <ul class="findings">
+                <li><b>عشرة أشهر في مرور واحد: 228,832 سجلًا، و15 عمودًا، و4,004,723,010.460 دينار بحريني واردات، و11,847,889,680.087 كجم</b>، بمتوسط 0.3380 دينار للكيلو.</li>
+                <li><b>الملفات العشرة تحتوي عدد السجلات نفسه الذي تعلنه البوابة، 228,832</b>، فليس هناك شهر ناقص. رقم السجل <i>n</i> يمتد من 1 إلى 228,832 بلا فجوات، ولا صفوف مكررة.</li>
+                <li><b>87,455 سجلًا (38%) فيها حقل منصّص</b>، والسبب في معظمها فاصلة داخل اسم السلعة. والتقسيم عند كل فاصلة يضع قيمة غير رقمية في عمود القيمة لدى 86,461 سجلًا ويجمع 2,626,485,860 دينارًا بدل 4,004,723,010.460، أي أقل بنحو 1.38 مليار.</li>
+                <li><b>186 سجلًا فيها أيضًا فاصل سطر داخل اسم السلعة المنصّص</b>، فالملفات العشرة تحمل 229,075 سطرًا فعليًا مقابل 228,832 سجلًا؛ والقارئ الذي يعمل سطرًا بسطر يقسم هذه السجلات إلى اثنين.</li>
+                <li><b>يناير أكبر شهر بـ527,826,332.017 دينارًا (13.2% من السنة) ومارس الأصغر بـ221,062,413.707 (5.5%)</b>.</li>
+                <li><b>OTHER ALUMINIUM OXIDE أعلى سلعة بـ283,171,250 دينارًا</b>، تليها GOLD INGOTS بـ191,483,987 ثم JEWELLERY OF GOLD بـ124,816,118.</li>
+                <li><b>CHINA أكبر مصدر بـ615,911,780 دينارًا</b>، ثم الإمارات العربية المتحدة بـ552,776,871 والسعودية بـ378,376,058.</li>
+                <li><b>سجل واحد بلا بلد</b> (السجل 183693، سبتمبر، WHITE PORTLAND CEMENT، رمز البلد <code>FF</code>) و<b>سجلان بقيمة صفر</b> (ورق من بولندا، وآلات طباعة من ألمانيا)؛ الثلاثة تحمل وزنها، فالشحنات موجودة والصفوف محفوظة.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section cs-gallery">
+            <h2>ورقة الملخص</h2>
+            <p>تُعاد بناؤها في كل تشغيل: خمسة أرقام رئيسية، وتفاصيل التشغيل بجانبها، وقائمتا أفضل عشر، وأربعة رسوم. اضغط الصورة لفتحها بالحجم الكامل.</p>
+
+            <figure class="shot">
+                <a href="../bahrain-summary.png" target="_blank" rel="noopener">
+                    <img src="../bahrain-summary.png" width="1210" height="935" loading="lazy" decoding="async" alt="ورقة الملخص: آخر شهر أكتوبر 2026، و474,664,165 دينارًا للشهر، و4,004,723,010 دينارًا من بداية العام، وعشرة ملفات و228,832 صفًا تمت معالجتها بلا تكرارات، وأفضل عشر سلع وأفضل عشر دول مصدر، وأربعة رسوم.">
+                </a>
+                <figcaption>ورقة الملخص &middot; الأرقام الرئيسية وتفاصيل التشغيل وأفضل عشر سلع ودول والرسوم الأربعة</figcaption>
+            </figure>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما لا تستطيع أن تقوله</h2>
+            <ul class="limits">
+                <li>الأرقام كما نشرتها البوابة. مجاميع الشهر والسلعة والبلد محسوبة من الملف على مستوى السجل، فقد تختلف في الفلوس الأخيرة عن مجاميع البوابة المنشورة.</li>
+                <li>المصنّف لازم يبقى بصيغة تدعم الماكرو، وفي مجلد موثوق، على Windows مع Excel 2010 أو أحدث. هذا قيد في الأداة لا في التحليل.</li>
+                <li>التشغيل يقرأ كل ملف CSV في المجلد الذي تختاره، فالمجلد يجب أن يحتوي الملفات الشهرية فقط.</li>
+                <li>فحوص جودة البيانات هي المكتوبة في الوحدة: عدد السجلات، والفجوات، والتكرارات، والقيم السالبة، وعمود الدولار المحوّل. وهي لا تدقّق البوابة نفسها.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما سأفعله بعد ذلك</h2>
+            <p>ملف الشهر القادم يوضع في المجلد نفسه ويتكرر التشغيل: ورقة البيانات والملخص وPDF والسجل تُبنى نفسها، وعدد صفوف السجل هو الفحص الذي يقول إن الشهر الجديد وصل كاملًا.</p>
+            <p>الخطوة التالية المفيدة هي مقارنة عدد الصفوف في السجل بعدد السجلات الذي تنشره البوابة للشهر، فيُكتشف الإصدار الناقص وقت التشغيل لا في المجاميع لاحقًا.</p>
+        </section>
+
+        <section class="cs-report">
+            <p>قالب المصنّف ووحدة VBA ومعجم البيانات</p>
+            <a class="btn-secondary" href="https://github.com/datawithyoussef/Bahrain-Imports-Automation" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                افتح الكود على GitHub
+            </a>
+        </section>
+
+        <div class="actions" style="justify-content: center; margin-top: 2.6rem; margin-bottom: 0;">
+            <a class="btn-secondary" href="../index.html">العودة إلى البورتفوليو</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p><span dir="ltr">&copy; 2026</span> يوسف أشرف &middot; <a href="../index.html">البورتفوليو</a> &middot; <a href="mailto:youssef.ashraaf1@gmail.com">youssef.ashraaf1@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>

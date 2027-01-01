@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدقيق تشخيصي لفقدان المشتركين — بيانات اتصالات | يوسف أشرف</title>
+    <meta name="description" content="لوحة معلومات Power BI من خمس صفحات على 6,687 عميلًا: 26.86% نسبة فقدان، و66,094 دولارًا إيرادًا شهريًا مفقودًا، ولماذا يغادر العملاء.">
+    <meta name="author" content="Youssef Ashraf">
+    <meta name="theme-color" content="#090d16">
+    <link rel="canonical" href="https://datawithyoussef.github.io/ar/case-churn.html">
+    <link rel="alternate" hreflang="ar" href="https://datawithyoussef.github.io/ar/case-churn.html">
+    <link rel="alternate" hreflang="en" href="https://datawithyoussef.github.io/case-churn.html">
+    <link rel="alternate" hreflang="x-default" href="https://datawithyoussef.github.io/case-churn.html">
+                        
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Youssef Ashraf">
+    <meta property="og:title" content="تدقيق تشخيصي لفقدان المشتركين — بيانات اتصالات">
+    <meta property="og:description" content="لوحة معلومات Power BI من خمس صفحات على 6,687 عميلًا: 26.86% نسبة فقدان، و66,094 دولارًا إيرادًا شهريًا مفقودًا، ولماذا يغادر العملاء.">
+    <meta property="og:url" content="https://datawithyoussef.github.io/ar/case-churn.html">
+    <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="تدقيق تشخيصي لفقدان المشتركين — بيانات اتصالات">
+    <meta name="twitter:description" content="لوحة معلومات Power BI من خمس صفحات على 6,687 عميلًا: 26.86% نسبة فقدان، و66,094 دولارًا إيرادًا شهريًا مفقودًا، ولماذا يغادر العملاء.">
+    <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../case-study.css">
+    <link rel="stylesheet" href="../rtl.css">
+    <script data-goatcounter="https://datawithyoussef.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+    <script src="../lang.js"></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="../index.html">يوسف أشرف</a>
+        <div class="topbar-actions"><a class="lang-switch" href="../case-churn.html" hreflang="en" lang="en">English</a><a class="back-link" href="../index.html">العودة إلى البورتفوليو</a></div>
+    </header>
+
+    <main>
+        <p class="eyebrow">دراسة حالة &middot; تحليل فقدان المشتركين</p>
+        <h1>تدقيق تشخيصي لفقدان المشتركين — بيانات اتصالات</h1>
+        <p class="lede">6,687 مشتركًا في خدمة اشتراك اتصالات، و1,796 منهم غادروا: نسبة فقدان 26.86% تكلف 66,094 دولارًا من الإيراد الشهري. البيانات وصلت منظّفة، فالعمل هنا هو اللوحة والأسئلة التي تجيب عنها: من يغادر، وما الذي يجمعه، وما الذي يستحق الاختبار.</p>
+
+        <ul class="chips">
+            <li>Power BI</li>
+            <li>DAX</li>
+            <li>تحليل فقدان المشتركين</li>
+            <li>تقسيم الشرائح</li>
+            <li>تصميم لوحات المعلومات</li>
+        </ul>
+
+        <div class="stats">
+            <div class="stat"><b>6,687</b><span>عميلًا في التحليل</span></div>
+            <div class="stat"><b>26.86%</b><span>نسبة الفقدان (1,796 عميلًا)</span></div>
+            <div class="stat"><b>66,094 دولارًا</b><span>إيراد شهري مفقود</span></div>
+            <div class="stat"><b>45.51%</b><span>من الفقدان: المنافسون</span></div>
+        </div>
+
+        <div class="actions">
+            <a class="btn-secondary" href="../index.html">العودة إلى البورتفوليو</a>
+        </div>
+
+        <section class="cs-section">
+            <h2>الطلب</h2>
+            <p>كانت الشركة تفقد مشتركين وبلا رؤية واحدة للأمر. الفقدان يظهر كنسبة واحدة، وهي كافية للقلق وغير كافية للتصرف: لا تقول أي العملاء يغادرون، ولا ما يجمعهم، ولا أي جزء من العمل هو المعرّض.</p>
+            <p>المطلوب لوحة معلومات تحوّل هذا الرقم إلى شرائح: الأسباب وراء الفقدان، وأنماط العقد والخدمة حوله، وتفاصيل الباقات والاستخدام التي تفرّق بين من يبقى ومن يذهب.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>البيانات</h2>
+            <p>6,687 سجل عميل، غادر منهم 1,796. البيانات وصلت منظّفة، فليس خلف هذه الأرقام خطوة تنظيف. اللوحة تعرض الملف كما وصل.</p>
+            <p>اللوحة من خمس صفحات. <strong>النتائج الرئيسية</strong> تحمل الأرقام الكبيرة والنتائج الأساسية والإجراءات الموصى بها وأسباب الفقدان ومتوسط الاتصالات بالدعم. <strong>نظرة عامة على الفقدان</strong> فيها أسباب الفقدان ونسبته حسب نوع العقد وأعلى عشر ولايات. <strong>من يغادر</strong> يغطي العمر وكبار السن ومن هم دون الثلاثين وحجم المجموعة، مع تصفية بمدة الحساب. <strong>العقد والخدمة</strong> يعرض طريقة الدفع والعقد والمدة، واتصالات الدعم لدى من غادروا مقابل من بقوا. <strong>الاستخدام والباقات</strong> يغطي الرسوم الإضافية واستهلاك البيانات وباقات البيانات غير المحدودة والباقات الدولية.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما فعلته</h2>
+            <ol class="steps">
+                <li><h3>ثبّتت الأرقام الرئيسية</h3><p>نسبة الفقدان وعدد من غادروا والإيراد الشهري خلفهم، حتى تعرض كل صفحة خط الأساس نفسه: 26.86%، و1,796 عميلًا، و66,094 دولارًا شهريًا.</p></li>
+                <li><h3>قسّمت الفقدان حسب السبب</h3><p>السبب المسجّل لمغادرة العميل هو أقرب شيء إلى «لماذا» في هذه البيانات، فبدأت به. المنافسون في المقدمة بفارق كبير.</p></li>
+                <li><h3>فصلته حسب العقد والمدة</h3><p>نسبة الفقدان حسب نوع العقد وحسب مدة بقاء العميل مع الشركة، لأن شروط العقد شيء تتحكم فيه الشركة.</p></li>
+                <li><h3>وضعت اتصالات الدعم بجانب الفقدان</h3><p>متوسط اتصالات الدعم لمن غادر ولمن بقي، وهذا يختبر ما إذا كان من يغادرون هم من احتاجوا المساعدة أكثر.</p></li>
+                <li><h3>قطّعته حسب من هو العميل</h3><p>العمر وحالة كبار السن وحجم المجموعة والولاية، كل واحدة مقابل خط الأساس 26.86% لا بمفردها.</p></li>
+                <li><h3>فحصت ملاءمة الباقة</h3><p>استهلاك البيانات مقابل الباقات غير المحدودة، والباقات الدولية مقابل النشاط، والرسوم الإضافية، لمعرفة أين يتوقف تطابق باقة العميل مع استخدامه الحقيقي.</p></li>
+            </ol>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما تقوله البيانات</h2>
+            <ul class="findings">
+                <li><b>المنافسون السبب الأول للفقدان، بنسبة 45.51% من العملاء المغادرين</b>، وهذا يضع مقارنة الأسعار والعروض في قلب المشكلة.</li>
+                <li><b>مدة العقد هي أوسع فجوة في البيانات: عملاء الشهر بشهر يفقدون بنسبة 46.29%</b>، مقابل 11.29% لعقد سنة و2.78% لعقد سنتين.</li>
+                <li><b>من غادروا كان متوسط اتصالاتهم بالدعم 2.40، مقابل 0.37 لمن بقوا</b>.</li>
+                <li><b>كبار السن يفقدون بنسبة 38.46%</b>، وهي أعلى بكثير من المتوسط 26.86%.</li>
+                <li><b>الفقدان 71.19% بين العملاء غير النشطين الذين يحملون الباقة الدولية</b>، و40.34% بين العملاء النشطين الذين لا يحملونها.</li>
+                <li><b>من يستهلك أقل من 5 جيجابايت على باقة غير محدودة يفقد بنسبة 34.71%</b>، مقابل 12.31% لمن ليس على باقة غير محدودة.</li>
+                <li><b>من هم خارج أي مجموعة يفقدون بنسبة 32.85%</b>، بينما المجموعات من 2 إلى 6 تتراوح بين نحو 6% و8%.</li>
+                <li><b>كاليفورنيا تفقد بنسبة 63.24%</b>، والولاية التالية في القائمة عند 34.81%.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section cs-gallery">
+            <h2>اللوحة</h2>
+            <p>خمس صفحات، قابلة للتصفية حسب العقد وطريقة الدفع ومدة الاشتراك. اضغط أي صورة لفتحها بالحجم الكامل.</p>
+
+            <figure class="shot">
+                <a href="../images/1-key-insights.png" target="_blank" rel="noopener">
+                    <img src="../images/1-key-insights.png" width="1277" height="717" loading="lazy" decoding="async" alt="صفحة النتائج الرئيسية في اللوحة: 6,687 عميلًا، و1,796 غادروا، ونسبة فقدان 26.86%، و66,094 دولارًا إيرادًا شهريًا مفقودًا، مع النتائج الأساسية والإجراءات الموصى بها وأسباب الفقدان ومتوسط اتصالات الدعم.">
+                </a>
+                <figcaption>النتائج الرئيسية &middot; الأرقام الكبيرة والنتائج والإجراءات الموصى بها</figcaption>
+            </figure>
+
+            <div class="shot-grid">
+                <figure class="shot">
+                    <a href="../images/2-overview.png" target="_blank" rel="noopener">
+                        <img src="../images/2-overview.png" width="1277" height="721" loading="lazy" decoding="async" alt="صفحة نظرة عامة على الفقدان: أسباب الفقدان، ونسبته حسب نوع العقد، وأعلى عشر ولايات.">
+                    </a>
+                    <figcaption>نظرة عامة &middot; الأسباب ونوع العقد والولايات</figcaption>
+                </figure>
+                <figure class="shot">
+                    <a href="../images/3-who-churns.png" target="_blank" rel="noopener">
+                        <img src="../images/3-who-churns.png" width="1277" height="721" loading="lazy" decoding="async" alt="صفحة من يغادر: الفقدان حسب الفئة العمرية وكبار السن ومن هم دون الثلاثين وحجم المجموعة، مع تصفية بمدة الحساب.">
+                    </a>
+                    <figcaption>من يغادر &middot; العمر وكبار السن وحجم المجموعة</figcaption>
+                </figure>
+                <figure class="shot">
+                    <a href="../images/4-contract-service.png" target="_blank" rel="noopener">
+                        <img src="../images/4-contract-service.png" width="1277" height="720" loading="lazy" decoding="async" alt="صفحة العقد والخدمة: الفقدان حسب طريقة الدفع ونوع العقد ومدة الاشتراك، مع متوسط اتصالات الدعم لمن غادر مقابل من بقي.">
+                    </a>
+                    <figcaption>العقد والخدمة &middot; طريقة الدفع والمدة واتصالات الدعم</figcaption>
+                </figure>
+                <figure class="shot">
+                    <a href="../images/5-usage-plans.png" target="_blank" rel="noopener">
+                        <img src="../images/5-usage-plans.png" width="1282" height="722" loading="lazy" decoding="async" alt="صفحة الاستخدام والباقات: الرسوم الإضافية واستهلاك البيانات وباقات البيانات غير المحدودة والباقات الدولية مقابل الفقدان.">
+                    </a>
+                    <figcaption>الاستخدام والباقات &middot; البيانات والباقات غير المحدودة والدولية</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما لا تستطيع أن تقوله</h2>
+            <ul class="limits">
+                <li>كل رقم هنا ارتباط. عملاء الشهر بشهر يفقدون أكثر، لكن البيانات لا تُظهر أن العقد هو السبب، فكل توصية أدناه اختبار لا حل.</li>
+                <li>البيانات وصلت منظّفة، فليس خلف هذه الأرقام تدقيق. ما كان في الملف هو ما تعرضه اللوحة.</li>
+                <li>كاليفورنيا بعيدة عن الباقي عند 63.24% مقابل 34.81% للتالية، فعدد العملاء خلف هذه النسبة يستحق المعرفة قبل تغيير أي شيء هناك.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما سأفعله بعد ذلك</h2>
+            <p>مقارنة عروض المنافسين بباقات الشركة الحالية. المنافسون في مقدمة أسباب الفقدان، وهذا التفسير الوحيد الذي تشير إليه البيانات مباشرة.</p>
+            <p>اختبار حوافز تنقل عملاء الشهر بشهر إلى عقود سنوية. إنها أوسع فجوة في البيانات وأقرب رافعة تتحكم فيها الشركة.</p>
+            <p>متابعة مبكرة لمن يتصل بالدعم مرارًا، ومراجعة الدعم والعروض لكبار السن، ومطابقة الباقات الدولية وباقات البيانات مع الاستخدام الفعلي، والبحث في ما يختلف في كاليفورنيا.</p>
+            <p>لا شيء من هذا سبب مُثبت. كل واحد تغيير يستحق الاختبار مقابل مجموعة ضابطة قبل أن يصبح سياسة.</p>
+        </section>
+
+        <section class="cs-report">
+            <p>التقرير الكامل، بكل جدول ورسم</p>
+            <a class="btn-report" href="../reports/customer-churn-analysis-report-ar.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                افتح التقرير العربي الكامل (PDF)
+            </a>
+            <p>أو، إذا أردت النظر في الكود</p>
+            <a class="btn-secondary" href="https://github.com/datawithyoussef/Customer-Churn-Analysis-Power-BI" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                افتح الكود على GitHub
+            </a>
+        </section>
+
+        <div class="actions" style="justify-content: center; margin-top: 2.6rem; margin-bottom: 0;">
+            <a class="btn-secondary" href="../index.html">العودة إلى البورتفوليو</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p><span dir="ltr">&copy; 2026</span> يوسف أشرف &middot; <a href="../index.html">البورتفوليو</a> &middot; <a href="mailto:youssef.ashraaf1@gmail.com">youssef.ashraaf1@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>

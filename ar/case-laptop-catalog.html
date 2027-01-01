@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتالوج لابتوبات — تنظيف البيانات | يوسف أشرف</title>
+    <meta name="description" content="تنظيف كتالوج لابتوبات خام من 1,303 سجلات إلى 1,243 صفًا نظيفًا على 16 حقلًا، بلا قيم ناقصة، مع سبب مكتوب لكل قرار اتُّخذ في البيانات.">
+    <meta name="author" content="Youssef Ashraf">
+    <meta name="theme-color" content="#090d16">
+    <link rel="canonical" href="https://datawithyoussef.github.io/ar/case-laptop-catalog.html">
+    <link rel="alternate" hreflang="ar" href="https://datawithyoussef.github.io/ar/case-laptop-catalog.html">
+    <link rel="alternate" hreflang="en" href="https://datawithyoussef.github.io/case-laptop-catalog.html">
+    <link rel="alternate" hreflang="x-default" href="https://datawithyoussef.github.io/case-laptop-catalog.html">
+                        
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Youssef Ashraf">
+    <meta property="og:title" content="كتالوج لابتوبات — تنظيف البيانات">
+    <meta property="og:description" content="تنظيف كتالوج لابتوبات خام من 1,303 سجلات إلى 1,243 صفًا نظيفًا على 16 حقلًا، بلا قيم ناقصة، مع سبب مكتوب لكل قرار اتُّخذ في البيانات.">
+    <meta property="og:url" content="https://datawithyoussef.github.io/ar/case-laptop-catalog.html">
+    <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="كتالوج لابتوبات — تنظيف البيانات">
+    <meta name="twitter:description" content="تنظيف كتالوج لابتوبات خام من 1,303 سجلات إلى 1,243 صفًا نظيفًا على 16 حقلًا، بلا قيم ناقصة، مع سبب مكتوب لكل قرار اتُّخذ في البيانات.">
+    <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../case-study.css">
+    <link rel="stylesheet" href="../rtl.css">
+    <script data-goatcounter="https://datawithyoussef.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+    <script src="../lang.js"></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="../index.html">يوسف أشرف</a>
+        <div class="topbar-actions"><a class="lang-switch" href="../case-laptop-catalog.html" hreflang="en" lang="en">English</a><a class="back-link" href="../index.html">العودة إلى البورتفوليو</a></div>
+    </header>
+
+    <main>
+        <p class="eyebrow">دراسة حالة &middot; تنظيف بيانات</p>
+        <h1>كتالوج لابتوبات — تنظيف البيانات</h1>
+        <p class="project-note">مشروع تدريبي على مجموعة بيانات عامة من Kaggle.</p>
+        <p class="lede">كتالوج لابتوبات خام وصل في 1,303 إعلانًا، فيه صفوف فارغة وسجلات مكررة ومواصفات مكتوبة كنص حر. المطلوب تحويله إلى جدول يمكن التسعير والتشكيل منه، مع كتابة كل قرار حتى يمكن تدقيق النتيجة.</p>
+
+        <ul class="chips">
+            <li>Python</li>
+            <li>Pandas</li>
+            <li>Jupyter Notebook</li>
+            <li>تنظيف البيانات</li>
+            <li>تسعير بالروبية</li>
+        </ul>
+
+        <div class="stats">
+            <div class="stat"><b>1,303</b><span>إعلانًا خامًا</span></div>
+            <div class="stat"><b>1,243</b><span>صفًا نظيفًا</span></div>
+            <div class="stat"><b>16</b><span>حقلًا للتحليل</span></div>
+            <div class="stat"><b>0</b><span>قيمة ناقصة</span></div>
+        </div>
+
+        <div class="actions">
+            <a class="btn-secondary" href="../index.html">العودة إلى البورتفوليو</a>
+        </div>
+
+        <section class="cs-section">
+            <h2>الطلب</h2>
+            <p><strong>المشكلة:</strong> 1,303 سجل لابتوب خام فيها تكرارات وصيغ مختلطة ومواصفات غير موحّدة.</p>
+            <p>المدخل كان ملف CSV واحد من مجموعة بيانات عامة على Kaggle: 12 عمودًا فيها عمود فهرس، وأسعار بالروبية الهندية بلا أي ذكر للعملة في الملف، والشاشة والمعالج والذاكرة ودقة العرض مخزّنة كنص حر.</p>
+            <p>الهدف لم يكن جدولًا نظيفًا فقط. مجموعة بيانات نظيفة لا يستطيع أحد تدقيقها أقل قيمة من الفوضى التي جاءت منها، فكان لا بد لكل تصحيح أن يعود إلى سبب: عدد في الملف الخام، أو مواصفة منشورة، أو قاعدة مكتوبة في الـnotebook.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>البيانات</h2>
+            <p>1,303 صفًا و12 عمودًا، أحدها عمود فهرس لا يحمل أي معلومة. <strong>30 صفًا كان فارغًا تمامًا</strong> و29 تكرارًا مطابقًا كان في الملف. الأسعار تراوحت بين 9,271 و324,955 روبية.</p>
+            <p>دقة العرض كانت نصوصًا مثل <strong>IPS Panel Retina Display 2560x1600</strong>، والذاكرة <strong>128GB SSD</strong>، وعمود المعالج كان يخلط الماركة والطراز وسرعة النواة في خلية واحدة. لا شيء من هذا يمكن تجميعه أو تصفيته كما هو.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما فعلته</h2>
+            <ol class="steps">
+                <li><h3>تدقيق قبل أي تعديل</h3><p>فحصت الأنواع وعدد القيم الناقصة والتكرارات والنطاقات الرقمية والقيم الصحيحة في كل فئة على الملف الخام، فصار خلف كل تصحيح لاحق رقم يستنده.</p></li>
+                <li><h3>الاكتمال</h3><p>حذفت الصفوف الثلاثين الفارغة تمامًا والسجلات المكررة التسعة والعشرين، فانتقل الملف من 1,303 صفًا إلى 1,244.</p></li>
+                <li><h3>البنية</h3><p>فصلت دقة العرض إلى دقة ونوع شاشة (HD وFull HD وQuad HD و4K)، وفصلت المعالج إلى سرعة وماركة ونوع، وفصلت الذاكرة إلى SSD وHDD وفلاش وتخزين هجين.</p></li>
+                <li><h3>الصحة والدقة</h3><p>ضبطت مقاس شاشة ناقص على 15.6 بوصة بعد مراجعة المواصفات. واستبدلت وزنًا مقداره 0.0002 كجم وخمسة أوزان أعلى بكثير من المواصفة الحقيقية بقيم مؤكدة، وملأت وزنًا ناقصًا بوسيط أوزان المقاس نفسه. وصحّحت قيم ذاكرة تخالف الطراز بعد فحص يدوي.</p></li>
+                <li><h3>التوافق</h3><p>أعدت تسمية Vero إلى Acer لأنها خط طرازات لدى Acer، ودمجت Netbook داخل Notebook، وحوّلت مقاسات الشاشات المكتوبة بالسنتيمتر إلى بوصة، واختصرت إصدارات نظام التشغيل إلى عائلة النظام، وحذفت إعلان أندرويد واحد على جهاز Lenovo 2 in 1 باعتباره خطأ في السجل.</p></li>
+            </ol>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما تقوله البيانات</h2>
+            <ul class="findings">
+                <li>الكتالوج النظيف فيه <b>1,243 إعلانًا على 16 حقلًا بلا قيم ناقصة</b>. ووسيط سعر اللابتوب <b>52,694 روبية</b>، ولم يُغيَّر أي سعر في أي خطوة.</li>
+                <li>الفئة الاقتصادية تسيطر على النطاق: <b>711 من 1,243 إعلانًا (57%) حواسب دفترية</b> بوسيط 36,763 روبية، مقابل 79,920 روبية للألترابوك.</li>
+                <li>الذاكرة أقوى إشارة على السعر: الارتباط <b>0.74 مع الرام و0.67 مع سعة SSD</b>. أجهزة 8 جيجابايت بوسيط 59,275 روبية، وأجهزة 16 جيجابايت بـ100,726 روبية.</li>
+                <li>جودة الشاشة تحرّك السعر بقوة، من وسيط <b>26,102 روبية على HD إلى 59,567 روبية على Full HD و121,203 روبية على 4K</b>.</li>
+                <li>الكتالوج مركّز: أربع ماركات (Lenovo وDell وHP وAsus) تشكّل <b>78% من النطاق</b>، و86% من الأجهزة تأتي بنظام Windows و95% بمعالجات Intel.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما لا تستطيع أن تقوله</h2>
+            <ul class="limits">
+                <li>ثلاثة أجهزة ما زالت مسجّلة بأوزان 5.8 و6.2 و11.1 كجم. صف 11.1 كجم هو Asus Ultrabook والأرجح أن وزنه 1.11 كجم، لكن المصدر لا يؤكد ذلك، فبقي كما هو مسجّل.</li>
+                <li>أربعة مقاسات شاشة تتحول إلى 9.4 حتى 10.7 بوصة وتشبه أخطاء كتابة في المصدر. أُشير إليها ولم تُخمَّن.</li>
+                <li>زوج تكرار واحد نجا من الفحص الآلي، وتصحيح ذاكرة واحد ما زال يحتاج تأكيدًا مقابل مواصفة الطراز المنشورة.</li>
+                <li>كارت الرسوميات استُكشف في التحليل لكنه ليس ضمن الحقول الستة عشر النهائية، فالجدول النظيف لا يجيب أسئلة الرسوميات.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما سأفعله بعد ذلك</h2>
+            <p>إعادة تشغيل فحص التكرارات في نهاية خطوات التنظيف، بعد تطبيق كل التصحيحات، حتى لا يُنشئ تصحيح تكرارًا جديدًا.</p>
+            <p>استخدام الملف النظيف كخط أساس للتسعير. الرام وسعة SSD ونوع الشاشة تشرح بالفعل جزءًا كبيرًا من السعر، وهذا يجعلها أول ما يُدخل في أي نموذج تنبؤ.</p>
+        </section>
+
+        <section class="cs-report">
+            <p>التقرير الكامل، بكل جدول ورسم</p>
+            <a class="btn-report" href="../reports/laptop-catalog-data-cleaning-report-ar.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                افتح التقرير العربي الكامل (PDF)
+            </a>
+            <p>أو، إذا أردت النظر في الكود</p>
+            <a class="btn-secondary" href="https://github.com/datawithyoussef/Laptop-Catalog-Data-Cleaning" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                افتح الكود على GitHub
+            </a>
+        </section>
+
+        <div class="actions" style="justify-content: center; margin-top: 2.6rem; margin-bottom: 0;">
+            <a class="btn-secondary" href="../index.html">العودة إلى البورتفوليو</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p><span dir="ltr">&copy; 2026</span> يوسف أشرف &middot; <a href="../index.html">البورتفوليو</a> &middot; <a href="mailto:youssef.ashraaf1@gmail.com">youssef.ashraaf1@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>

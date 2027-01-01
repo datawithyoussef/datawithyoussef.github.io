@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+    <html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>يوسف أشرف | محلل بيانات — بورتفوليو</title>
+
+        <!-- Search / link preview -->
+        <meta name="description" content="محلل بيانات في القاهرة يعمل بـPython وPandas وSQL وPower BI: تنظيف بيانات كتالوجات، وتحليل طلبات فاشلة، وتحليل تجارة إلكترونية، ولوحة معلومات لفقدان المشتركين، كل مشروع مكتوب كدراسة حالة.">
+        <meta name="author" content="Youssef Ashraf">
+        <meta name="theme-color" content="#090d16">
+        <link rel="canonical" href="https://datawithyoussef.github.io/ar/">
+        <link rel="alternate" hreflang="ar" href="https://datawithyoussef.github.io/ar/">
+        <link rel="alternate" hreflang="en" href="https://datawithyoussef.github.io/">
+        <link rel="alternate" hreflang="x-default" href="https://datawithyoussef.github.io/">
+
+
+        <!-- Open Graph (LinkedIn, Facebook, WhatsApp) -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Youssef Ashraf">
+        <meta property="og:title" content="يوسف أشرف | محلل بيانات">
+        <meta property="og:description" content="أعمال بـPython وPandas وSQL وPower BI: تنظيف بيانات كتالوجات، وتحليل استكشافي لطلبات فاشلة، وتحليل تجارة إلكترونية، ولوحة معلومات من خمس صفحات لفقدان المشتركين.">
+        <meta property="og:url" content="https://datawithyoussef.github.io/ar/">
+        <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Youssef Ashraf, Data Analyst">
+        <meta property="og:locale" content="ar_EG">
+        <meta property="og:locale:alternate" content="en_US">
+
+        <!-- Twitter / X -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="يوسف أشرف | محلل بيانات">
+        <meta name="twitter:description" content="أعمال بـPython وPandas وSQL وPower BI: تنظيف بيانات كتالوجات، وتحليل استكشافي لطلبات فاشلة، وتحليل تجارة إلكترونية، ولوحة معلومات من خمس صفحات لفقدان المشتركين.">
+        <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+        <meta name="twitter:image:alt" content="Youssef Ashraf, Data Analyst">
+
+        <!-- Icons -->
+        <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Youssef Ashraf",
+          "jobTitle": "Data Analyst",
+          "url": "https://datawithyoussef.github.io/",
+          "image": "https://datawithyoussef.github.io/d33441cd.jpg",
+          "email": "mailto:youssef.ashraaf1@gmail.com",
+          "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+          "sameAs": [
+            "https://www.linkedin.com/in/youssef-ashraf-data/",
+            "https://github.com/datawithyoussef"
+          ],
+          "knowsAbout": ["Python", "Pandas", "Power BI", "DAX", "Power Query", "Excel", "Data Cleaning", "Exploratory Data Analysis"]
+        }
+        </script>
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+        <style>
+            :root {
+                --bg-dark: #090d16;
+                --bg-surface: #111827;
+                --card-bg: #151e30;
+                --card-border: rgba(255, 255, 255, 0.09);
+                --accent: #38bdf8;
+                --accent-hover: #0ea5e9;
+                --accent-glow: rgba(56, 189, 248, 0.25);
+                --powerbi-gold: #facc15;
+                --text-main: #f8fafc;
+                --text-muted: #94a3b8;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 95px;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                background-color: var(--bg-dark);
+                color: var(--text-main);
+                line-height: 1.65;
+                overflow-x: hidden;
+            }
+
+            /* Subtle Ambient Glow */
+            .ambient-glow {
+                position: fixed;
+                top: -180px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 850px;
+                height: 520px;
+                background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(9, 13, 22, 0) 70%);
+                pointer-events: none;
+                z-index: -1;
+            }
+
+            /* Sticky anchor nav */
+            .site-nav {
+                position: sticky;
+                top: 0;
+                z-index: 60;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                padding: 0.8rem 8%;
+                background: rgba(9, 13, 22, 0.86);
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+                border-bottom: 1px solid var(--card-border);
+            }
+
+            .nav-brand {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 800;
+                font-size: 0.95rem;
+                letter-spacing: -0.2px;
+                color: var(--text-main);
+                text-decoration: none;
+            }
+
+            .nav-brand:hover {
+                color: var(--accent);
+            }
+
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 0.55rem;
+            }
+
+            .nav-links a {
+                color: var(--accent);
+                background: rgba(56, 189, 248, 0.13);
+                border: 1px solid rgba(56, 189, 248, 0.45);
+                border-radius: 12px;
+                padding: 0.45rem 0.95rem;
+                font-size: 0.95rem;
+                font-weight: 700;
+                text-decoration: none;
+                transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+            }
+
+            .nav-links a:hover {
+                color: #090d16;
+                background: var(--accent);
+                border-color: var(--accent);
+            }
+
+            /* Hero Section (No Top Navbar) */
+            .hero {
+                min-height: 80vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                text-align: left;
+                padding: 2.25rem 8% 3.5rem;
+                max-width: 1240px;
+                margin: 0 auto;
+            }
+
+            .hero-split {
+                display: flex;
+                align-items: center;
+                gap: 2.5rem;
+                width: 100%;
+            }
+
+            /* Circular Profile Portrait */
+            .profile-avatar-wrapper {
+                position: relative;
+                width: 320px;
+                height: 320px;
+                flex-shrink: 0;
+                border-radius: 50%;
+                overflow: hidden;
+                border: 3px solid var(--accent);
+                box-shadow: 0 0 48px rgba(56, 189, 248, 0.42);
+                background: linear-gradient(135deg, #151e30 0%, #0f172a 100%);
+                animation: fadeInScale 0.6s ease-out both;
+                transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            box-shadow 0.35s ease;
+            }
+
+            .profile-avatar-wrapper:hover {
+                transform: translateY(-6px) scale(1.03);
+                box-shadow: 0 14px 42px rgba(56, 189, 248, 0.5);
+            }
+
+            .profile-avatar-wrapper img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 20%;
+                display: block;
+                transform: scale(0.88);
+                border-radius: 50%;
+            }
+
+            .avatar-fallback {
+                display: none;
+                width: 100%;
+                height: 100%;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 5.5rem;
+                font-weight: 800;
+                letter-spacing: -1px;
+                background: linear-gradient(135deg, #162238 0%, #0c1322 100%);
+                color: var(--accent);
+            }
+
+            /* Hero Right Column */
+            .hero-info {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero h1 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: clamp(2.5rem, 4.8vw, 3.85rem);
+                font-weight: 800;
+                line-height: 1.12;
+                letter-spacing: -1px;
+                margin-bottom: 0.75rem;
+                animation: slideUp 0.6s ease-out 0.08s both;
+            }
+
+            .hero h1 span {
+                background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .hero-bio {
+                color: var(--text-muted);
+                font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+                max-width: 670px;
+                margin-bottom: 1.85rem;
+                animation: slideUp 0.6s ease-out 0.2s both;
+            }
+
+            .hero-gradient-sub {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+                font-weight: 800;
+                background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                margin-bottom: 1rem;
+                letter-spacing: -0.3px;
+                animation: slideUp 0.6s ease-out 0.16s both;
+            }
+
+            .hero-bio {
+                color: var(--text-muted);
+                font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+                max-width: 670px;
+                margin-bottom: 1.85rem;
+                animation: slideUp 0.6s ease-out 0.24s both;
+            }
+
+            /* Action Row: Explore Projects Button + 4 Glassmorphic Social Icons */
+            .hero-actions {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                animation: slideUp 0.6s ease-out 0.32s both;
+            }
+
+            .btn-primary {
+                padding: 0.85rem 1.75rem;
+                border-radius: 12px;
+                background: var(--accent);
+                color: #090d16;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 0.96rem;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                box-shadow: 0 6px 22px var(--accent-glow);
+                transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                            background-color 0.25s ease,
+                            box-shadow 0.3s ease;
+            }
+
+            .btn-primary:hover {
+                background: var(--accent-hover);
+                transform: translateY(-4px);
+                box-shadow: 0 12px 28px rgba(56, 189, 248, 0.42);
+            }
+
+            .hero-socials {
+                display: flex;
+                align-items: center;
+                gap: 0.7rem;
+            }
+
+            .social-icon-btn {
+                position: relative;
+                width: 46px;
+                height: 46px;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                color: var(--text-main);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                            border-color 0.3s ease,
+                            background-color 0.3s ease,
+                            color 0.3s ease,
+                            box-shadow 0.3s ease;
+            }
+
+            .social-icon-btn svg {
+                width: 20px;
+                height: 20px;
+                fill: currentColor;
+                transition: transform 0.25s ease;
+            }
+
+            .social-icon-btn:hover {
+                transform: translateY(-4px);
+                border-color: var(--accent);
+                background: rgba(56, 189, 248, 0.14);
+                color: var(--accent);
+                box-shadow: 0 10px 24px -6px rgba(56, 189, 248, 0.45);
+            }
+
+            .social-icon-btn:hover svg {
+                transform: scale(1.08);
+            }
+
+            .social-icon-btn::after {
+                content: attr(title);
+                position: absolute;
+                bottom: -32px;
+                left: 50%;
+                transform: translateX(-50%) translateY(4px);
+                background: var(--bg-surface);
+                color: var(--text-main);
+                border: 1px solid var(--card-border);
+                font-size: 0.73rem;
+                font-weight: 600;
+                padding: 0.22rem 0.58rem;
+                border-radius: 6px;
+                white-space: nowrap;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s ease, transform 0.2s ease;
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+            }
+
+            .social-icon-btn:hover::after {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            /* Core Tools Pills Strip */
+            .tools-bar {
+                margin-top: 3.25rem;
+                width: 100%;
+                padding-top: 1.85rem;
+                border-top: 1px solid var(--card-border);
+                animation: slideUp 0.6s ease-out 0.4s both;
+            }
+
+            .tools-label {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.11em;
+                text-transform: uppercase;
+                color: var(--accent);
+                margin-bottom: 0.85rem;
+            }
+
+            .tools-pills {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                gap: 0.85rem;
+            }
+
+            .tools-domains {
+                color: var(--text-muted);
+                font-size: 0.9rem;
+                line-height: 1.62;
+                max-width: 760px;
+                margin-top: 1.1rem;
+            }
+
+            .tool-badge {
+                background: var(--bg-surface);
+                border: 1px solid var(--card-border);
+                padding: 0.52rem 1rem;
+                border-radius: 10px;
+                font-size: 0.85rem;
+                font-weight: 500;
+                color: var(--text-muted);
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+            }
+
+            .tool-badge:hover {
+                border-color: rgba(56, 189, 248, 0.4);
+                color: var(--text-main);
+                transform: translateY(-2px);
+            }
+
+            .tool-badge svg {
+                width: 16px;
+                height: 16px;
+                color: var(--accent);
+                flex-shrink: 0;
+            }
+
+            @media (max-width: 768px) {
+                .hero {
+                    align-items: center;
+                    text-align: center;
+                    padding-top: 1.6rem;
+                }
+
+                .hero-split {
+                    flex-direction: column;
+                    gap: 1.75rem;
+                    text-align: center;
+                }
+
+                .profile-avatar-wrapper {
+                    width: 250px;
+                    height: 250px;
+                }
+
+                .hero-info {
+                    align-items: center;
+                }
+
+                .hero-actions,
+                .tools-pills {
+                    justify-content: center;
+                }
+
+                .site-nav {
+                    padding: 0.7rem 5%;
+                }
+
+                .nav-links {
+                    gap: 0.3rem;
+                }
+
+                .nav-links a {
+                    font-size: 0.84rem;
+                    padding: 0.32rem 0.58rem;
+                }
+            }
+
+            /* Sections Layout */
+            section {
+                padding: 4.5rem 8%;
+                max-width: 1240px;
+                margin: 0 auto;
+            }
+
+            .section-title {
+                text-align: center;
+                margin-bottom: 2.75rem;
+            }
+
+            .section-title h2 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: clamp(1.9rem, 3.5vw, 2.35rem);
+                font-weight: 800;
+                margin-bottom: 0.55rem;
+                letter-spacing: -0.5px;
+            }
+
+            .section-title p {
+                color: var(--text-muted);
+                max-width: 600px;
+                margin: 0 auto;
+                font-size: 0.98rem;
+            }
+
+            /* Projects Grid: six cards, two per row, every card the same size */
+            .projects-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 2rem;
+            }
+
+            /* Two cards per row, and all six the same height */
+            @media (min-width: 861px) {
+                .projects-grid {
+                    grid-auto-rows: 1fr;
+                }
+            }
+
+            /* Button pinned to the bottom so a shorter card reads the same as a longer one */
+            .project-card .card-btn {
+                margin-top: auto;
+            }
+
+            @media (max-width: 860px) {
+                .projects-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* Project Card with Smooth Lift & Cyan Glow */
+            .project-card {
+                background: var(--card-bg);
+                border: 1px solid var(--card-border);
+                border-radius: 18px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            border-color 0.35s ease,
+                            box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .project-card:hover {
+                transform: translateY(-10px);
+                border-color: rgba(56, 189, 248, 0.65);
+                box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.78),
+                            0 0 30px rgba(56, 189, 248, 0.22);
+            }
+
+            .card-thumb {
+                position: relative;
+                aspect-ratio: 16 / 9;
+                width: 100%;
+                overflow: hidden;
+                background: #0d1322;
+                border-bottom: 1px solid var(--card-border);
+                cursor: zoom-in;
+            }
+
+            .card-thumb.media-thumb {
+                cursor: zoom-in;
+                background: #070b14;
+            }
+
+            .card-thumb img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .project-card:hover .card-thumb img {
+                transform: scale(1.05);
+            }
+
+            .card-thumb video {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                display: block;
+                background: #070b14;
+                transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .project-card:hover .card-thumb video {
+                transform: scale(1.02);
+            }
+
+            /* Fallback loader shown only when local video file is not yet hosted (e.g., Sandbox Preview) */
+            .video-loader-overlay {
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(circle at center, rgba(21, 30, 48, 0.92) 0%, rgba(7, 11, 20, 0.98) 100%);
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0.65rem;
+                padding: 1.25rem;
+                text-align: center;
+                z-index: 6;
+                cursor: default;
+            }
+
+            .video-loader-overlay.active {
+                display: flex;
+            }
+
+            .video-loader-overlay p {
+                color: var(--text-muted);
+                font-size: 0.82rem;
+                max-width: 290px;
+                line-height: 1.45;
+            }
+
+            .video-pick-btn {
+                padding: 0.55rem 1.1rem;
+                border-radius: 999px;
+                background: var(--powerbi-gold);
+                color: #090d16;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 0.8rem;
+                font-weight: 800;
+                border: none;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                box-shadow: 0 6px 20px rgba(250, 204, 21, 0.3);
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            .video-pick-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 24px rgba(250, 204, 21, 0.45);
+            }
+
+            /* Floating Click-to-Enlarge Pill Badge on Video */
+            .enlarge-pill {
+                position: absolute;
+                bottom: 12px;
+                left: 12px;
+                padding: 0.38rem 0.82rem;
+                border-radius: 999px;
+                background: rgba(9, 13, 22, 0.86);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                color: var(--text-main);
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 0.74rem;
+                font-weight: 700;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                z-index: 5;
+                pointer-events: none;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+                transition: background-color 0.25s ease,
+                            border-color 0.25s ease,
+                            color 0.25s ease,
+                            transform 0.25s ease;
+            }
+
+            .enlarge-pill svg {
+                width: 13px;
+                height: 13px;
+                color: var(--accent);
+                transition: color 0.25s ease;
+            }
+
+            .card-thumb.media-thumb:hover .enlarge-pill,
+            .project-card:hover .enlarge-pill {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: #090d16;
+                transform: translateY(-2px);
+            }
+
+            .card-thumb.media-thumb:hover .enlarge-pill svg,
+            .project-card:hover .enlarge-pill svg {
+                color: #090d16;
+            }
+
+            .type-tag {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                padding: 0.35rem 0.85rem;
+                border-radius: 8px;
+                font-size: 0.75rem;
+                font-weight: 700;
+                background: rgba(9, 13, 22, 0.86);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                border: 1px solid rgba(56, 189, 248, 0.45);
+                color: var(--accent);
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                z-index: 4;
+            }
+
+            .type-tag svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            .type-tag.pbi {
+                border-color: rgba(250, 204, 21, 0.55);
+                color: var(--powerbi-gold);
+            }
+
+            .card-body {
+                padding: 1.75rem;
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
+            }
+
+            .card-body h3 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 1.32rem;
+                font-weight: 800;
+                margin-bottom: 0.65rem;
+                color: var(--text-main);
+                transition: color 0.3s ease;
+            }
+
+            .project-card:hover .card-body h3 {
+                color: var(--accent);
+            }
+
+            .card-body p.card-note {
+                color: var(--accent);
+                font-size: 0.8rem;
+                font-weight: 600;
+                letter-spacing: 0.01em;
+                margin: -0.35rem 0 0.95rem;
+                flex-grow: 0;
+            }
+
+            .card-body p {
+                color: var(--text-muted);
+                font-size: 0.93rem;
+                margin-bottom: 1.35rem;
+                flex-grow: 1;
+            }
+
+            .tech-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-bottom: 1.45rem;
+            }
+
+            .tech-tags span {
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                color: #cbd5e1;
+                font-size: 0.78rem;
+                padding: 0.28rem 0.72rem;
+                border-radius: 6px;
+                font-weight: 500;
+            }
+
+            .card-btn {
+                width: 100%;
+                padding: 0.82rem 1.2rem;
+                border-radius: 10px;
+                background: rgba(56, 189, 248, 0.1);
+                border: 1px solid rgba(56, 189, 248, 0.3);
+                color: var(--accent);
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 0.9rem;
+                text-decoration: none;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+                transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+            }
+
+            .card-btn svg {
+                width: 17px;
+                height: 17px;
+                flex-shrink: 0;
+            }
+
+            .card-btn:hover {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: #090d16;
+            }
+
+            .card-btn.btn-theater {
+                background: rgba(250, 204, 21, 0.12);
+                border-color: rgba(250, 204, 21, 0.4);
+                color: var(--powerbi-gold);
+            }
+
+            .card-btn.btn-theater:hover {
+                background: var(--powerbi-gold);
+                border-color: var(--powerbi-gold);
+                color: #090d16;
+            }
+
+            /* Whole card opens its case study page */
+            .project-card {
+                position: relative;
+            }
+
+            .card-btn--stretched::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: 3;
+                border-radius: 18px;
+            }
+
+            /* Contact Section */
+            .contact-wrapper {
+                border-top: 1px solid var(--card-border);
+            }
+
+            .contact-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(172px, 1fr));
+                gap: 1.35rem;
+            }
+
+            .contact-box {
+                background: var(--card-bg);
+                border: 1px solid var(--card-border);
+                border-radius: 16px;
+                padding: 1.75rem 1.25rem;
+                text-align: center;
+                text-decoration: none;
+                color: var(--text-main);
+                transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                            border-color 0.35s ease,
+                            box-shadow 0.35s ease;
+            }
+
+            .contact-box:hover {
+                transform: translateY(-10px);
+                border-color: var(--accent);
+                box-shadow: 0 18px 36px -12px rgba(56, 189, 248, 0.25);
+            }
+
+            .contact-icon {
+                width: 50px;
+                height: 50px;
+                margin: 0 auto 0.95rem;
+                border-radius: 14px;
+                background: rgba(56, 189, 248, 0.1);
+                color: var(--accent);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .contact-icon svg {
+                width: 22px;
+                height: 22px;
+                fill: currentColor;
+            }
+
+            .contact-box h4 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 1.02rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .contact-box span {
+                color: var(--text-muted);
+                font-size: 0.85rem;
+                word-break: break-word;
+            }
+
+            /* Copy-email buttons keep the exact look of the link versions */
+            button.contact-box,
+            button.btn-primary {
+                border: none;
+                line-height: inherit;
+                cursor: pointer;
+                -webkit-appearance: none;
+                appearance: none;
+            }
+
+            button.contact-box {
+                width: 100%;
+                border: 1px solid var(--card-border);
+                font-family: inherit;
+                font-size: inherit;
+            }
+
+            .copy-toast {
+                position: fixed;
+                left: 50%;
+                bottom: 2rem;
+                transform: translate(-50%, 1.5rem);
+                background: var(--accent);
+                color: #090d16;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 0.9rem;
+                line-height: 1.35;
+                padding: 0.7rem 1.25rem;
+                border-radius: 12px;
+                box-shadow: 0 12px 28px rgba(56, 189, 248, 0.42);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.25s ease, transform 0.25s ease;
+                z-index: 2000;
+                max-width: calc(100vw - 2rem);
+                text-align: center;
+            }
+
+            .copy-toast.visible {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+
+            /* keep the toast clear of the floating WhatsApp button on small screens */
+            @media (max-width: 768px) {
+                .copy-toast {
+                    bottom: 4.75rem;
+                }
+            }
+
+            footer {
+                text-align: center;
+                padding: 2rem;
+                border-top: 1px solid var(--card-border);
+                color: var(--text-muted);
+                font-size: 0.85rem;
+            }
+
+            /* Lightbox Modal for Project Images */
+            .lightbox {
+                position: fixed;
+                inset: 0;
+                background: rgba(5, 8, 15, 0.92);
+                display: none;
+                justify-content: center;
+                align-items: center;
+                padding: 2rem;
+                z-index: 2000;
+                cursor: zoom-out;
+            }
+
+            .lightbox.open {
+                display: flex;
+            }
+
+            .lightbox img {
+                max-width: 92%;
+                max-height: 88vh;
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+            }
+
+            @keyframes slideUp {
+                from { opacity: 0; transform: translateY(18px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            @keyframes fadeInScale {
+                from { opacity: 0; transform: scale(0.94); }
+                to { opacity: 1; transform: scale(1); }
+            }
+            /* Hero headline */
+            .hero-headline {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: clamp(1.35rem, 2.9vw, 1.9rem);
+                font-weight: 800;
+                line-height: 1.3;
+                letter-spacing: -0.5px;
+                color: var(--text-main);
+                max-width: 660px;
+                margin-bottom: 0.95rem;
+                animation: slideUp 0.6s ease-out 0.04s both;
+            }
+
+
+            /* Secondary hero CTA */
+            .btn-secondary {
+                padding: 0.85rem 1.55rem;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                color: var(--text-main);
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 0.96rem;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                            background-color 0.25s ease,
+                            border-color 0.25s ease;
+            }
+
+            .btn-secondary:hover {
+                background: rgba(56, 189, 248, 0.14);
+                border-color: rgba(56, 189, 248, 0.55);
+                transform: translateY(-4px);
+            }
+
+            .btn-secondary svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            /* Poster frame + play badge on the Power BI card */
+            .card-thumb img.fit-contain {
+                object-fit: contain;
+                background: #070b14;
+            }
+
+            .play-badge {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 66px;
+                height: 66px;
+                border-radius: 50%;
+                background: rgba(9, 13, 22, 0.72);
+                border: 2px solid rgba(56, 189, 248, 0.8);
+                color: var(--accent);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 5;
+                pointer-events: none;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+                transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                            background-color 0.25s ease,
+                            color 0.25s ease;
+            }
+
+            .play-badge svg {
+                width: 24px;
+                height: 24px;
+                margin-left: 3px;
+            }
+
+            .project-card:hover .play-badge {
+                transform: translate(-50%, -50%) scale(1.09);
+                background: var(--accent);
+                color: #090d16;
+            }
+
+            /* Closing call to action */
+            .cta-band {
+                border-top: 1px solid var(--card-border);
+                text-align: center;
+                padding-top: 3rem;
+                margin-top: 3rem;
+            }
+
+            .cta-band h2 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: clamp(1.75rem, 3.2vw, 2.2rem);
+                font-weight: 800;
+                letter-spacing: -0.5px;
+                margin-bottom: 0.9rem;
+            }
+
+            .cta-band p {
+                color: var(--text-muted);
+                font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+                line-height: 1.7;
+                max-width: 640px;
+                margin: 0 auto 1.9rem;
+            }
+
+            .cta-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            /* Project cards: problem / what I did / result / proof */
+            .card-points {
+                margin: 0 0 1.35rem;
+            }
+
+            .card-points dt {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 0.7rem;
+                font-weight: 700;
+                letter-spacing: 0.09em;
+                text-transform: uppercase;
+                color: var(--accent);
+                margin-bottom: 0.28rem;
+            }
+
+            .card-points dd {
+                color: var(--text-muted);
+                font-size: 0.92rem;
+                line-height: 1.62;
+                margin: 0 0 0.95rem;
+            }
+
+            .card-points dd:last-of-type {
+                margin-bottom: 0;
+            }
+
+            /* Services */
+            .services-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.35rem;
+            }
+
+            @media (max-width: 1180px) {
+                .services-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @media (max-width: 640px) {
+                .services-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* Contact CTA under the service cards */
+            .services-cta {
+                display: flex;
+                justify-content: center;
+                margin-top: 2.5rem;
+            }
+
+            .service-card {
+                background: var(--card-bg);
+                border: 1px solid var(--card-border);
+                border-radius: 16px;
+                padding: 1.75rem 1.5rem;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .service-card h3 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 1.06rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .service-card p {
+                color: var(--text-muted);
+                font-size: 0.92rem;
+                line-height: 1.62;
+                margin: 0;
+            }
+
+            .service-meta {
+                margin-top: 0.9rem;
+                padding-top: 0.85rem;
+                border-top: 1px solid var(--card-border);
+                font-size: 0.86rem;
+                color: var(--text-muted);
+            }
+
+            .service-meta strong {
+                color: var(--text-main);
+                font-weight: 600;
+            }
+
+            /* About */
+            .about-text {
+                max-width: 720px;
+                margin: 0 auto;
+                text-align: center;
+                color: var(--text-muted);
+                font-size: clamp(0.98rem, 1.6vw, 1.06rem);
+                line-height: 1.78;
+            }
+
+            .about-text strong {
+                color: var(--text-main);
+                font-weight: 600;
+            }
+
+            /* Sticky contact button */
+            .sticky-cta {
+                position: fixed;
+                right: 1.25rem;
+                bottom: 1.25rem;
+                z-index: 40;
+                padding: 0.8rem 1.35rem;
+                border-radius: 999px;
+                background: var(--accent);
+                color: #090d16;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 0.9rem;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                transform: translateY(14px);
+                pointer-events: none;
+                transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+            }
+
+            .sticky-cta.visible {
+                opacity: 1;
+                transform: none;
+                pointer-events: auto;
+            }
+
+            .sticky-cta:hover {
+                background: var(--accent-hover);
+            }
+
+            @media (max-width: 768px) {
+                .sticky-cta {
+                    right: 1rem;
+                    bottom: 1rem;
+                    padding: 0.7rem 1.1rem;
+                    font-size: 0.85rem;
+                }
+            }
+        
+            .hero-split { flex-direction: row; }
+            .hero-info { order: 1; }
+            .profile-avatar-wrapper { order: 2; }
+            @media (max-width: 900px) {
+                .hero-split { flex-direction: column; }
+                .profile-avatar-wrapper { order: 1; }
+                .hero-info { order: 2; }
+            }
+
+        /* Language switch */
+        .lang-switch {
+            font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+            letter-spacing: 0;
+        }
+
+        /* Narrow screens: four nav items plus the language switch need a tighter bar */
+        @media (max-width: 700px) {
+            .site-nav { padding: 0.7rem 4%; gap: 0.5rem; }
+            .nav-brand { font-size: 0.9rem; }
+            .nav-links { gap: 0.25rem; }
+            .nav-links a { font-size: 0.76rem; padding: 0.32rem 0.5rem; }
+        }
+        </style>
+        <script data-goatcounter="https://datawithyoussef.goatcounter.com/count"
+                async src="//gc.zgo.at/count.js"></script>
+        <link rel="stylesheet" href="../rtl.css">
+        <script src="../lang.js"></script>
+    </head>
+    <body>
+
+        <nav class="site-nav">
+            <a href="#" class="nav-brand">يوسف أشرف</a>
+            <div class="nav-links">
+                <a href="#services">الخدمات</a>
+                <a href="#projects">أعمالي</a>
+                <a href="#contact">تواصل</a>
+                <a href="../index.html" class="lang-switch" hreflang="en" lang="en">English</a>
+            </div>
+        </nav>
+
+        <a href="https://wa.me/201093693837" target="_blank" rel="noopener noreferrer" class="sticky-cta" id="stickyCta">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+            كلّمني على واتساب
+        </a>
+
+        <div class="ambient-glow"></div>
+
+        <!-- Hero -->
+        <header class="hero">
+            <div class="hero-split">
+                <div class="profile-avatar-wrapper">
+                    <img src="../d33441cd.jpg" alt="يوسف أشرف" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                    <div class="avatar-fallback" aria-hidden="true">YA</div>
+                </div>
+
+                <div class="hero-info">
+                    <h1>يوسف <span>أشرف</span></h1>
+                    <h2 class="hero-headline">تحليل بيانات ولوحات معلومات Excel و Power BI للشركات التي تُدار من جداول البيانات.</h2>
+                    <p class="hero-bio">
+                        أنا محلل بيانات بخبرة تتجاوز سنتين. آخذ ملفًا خامًا فوضويًا وأوصل به إلى لوحة معلومات وتقرير مكتوب يشرح ما حدث، ولماذا، وما الخطوة التالية. كل مشروع عندي يمشي بالترتيب نفسه: السؤال، ثم الأسباب التي تدعمها البيانات فعلًا، ثم الحل، ثم ما تغيّر. معظم هذا العمل كان في بيانات كتالوجات المنتجات والتسعير في التجارة الإلكترونية، وعمليات شركات النقل عبر التطبيقات، وبيانات المتعلمين والموارد البشرية.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="https://wa.me/201093693837" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+                            كلّمني على واتساب
+                        </a>
+
+                        <a href="#projects" class="btn-secondary">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                            شوف المشاريع
+                        </a>
+
+                        <div class="hero-socials">
+                            <a href="https://github.com/datawithyoussef" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                            </a>
+
+                            <a href="https://www.upwork.com/freelancers/~01af6a0c445c1905c0" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Upwork" aria-label="Upwork">
+                                <svg viewBox="0 0 24 24"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg>
+                            </a>
+
+                            <a href="https://www.freelancer.com/u/youssefashraf116" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Freelancer" aria-label="Freelancer">
+                                <svg viewBox="0 0 24 24"><path d="M14.096 3.076l1.634 2.292L24 3.076M5.503 20.924l4.474-4.374-2.692-2.89m6.133-10.584L11.027 5.23l4.022.15M4.124 3.077l.857 1.76 4.734.294m-3.058 7.072l3.497-6.522L0 5.13m7.064 7.485l3.303 3.548 3.643-3.57 1.13-6.652-4.439-.228Z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tools-bar">
+                <p class="tools-label">أدوات أعمل بها</p>
+                <div class="tools-pills">
+                    <div class="tool-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                        Microsoft SQL Server
+                    </div>
+                    <div class="tool-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="9" x2="9" y2="21"></line></svg>
+                        Excel
+                    </div>
+                    <div class="tool-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        Power BI
+                    </div>
+                    <div class="tool-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        VS Code
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Services -->
+        <section id="services">
+            <div class="section-title">
+                <h2>كيف أساعدك</h2>
+                <p>أربع خدمات تحوّل ملفات شركتك الخام إلى صورة واضحة تتخذ عليها قرارًا:</p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card">
+                    <h3>تنظيف البيانات</h3>
+                    <p>ملف فوضوي واحد أو مجلد كامل من الملفات يتحوّل إلى جدول واحد منظّم: التكرارات، والصيغ، والقيم الناقصة، مع ملاحظة على كل قرار اتُّخذ.</p>
+                </article>
+
+                <article class="service-card">
+                    <h3>تقرير تحليل استكشافي</h3>
+                    <p>تحليل مكتوب لبياناتك: الأسئلة التي تريد إجابتها، والرسوم التي تجيب عنها، وما تدعمه البيانات وما لا تدعمه.</p>
+                </article>
+
+                <article class="service-card">
+                    <h3>بناء لوحة معلومات</h3>
+                    <p>جداولك أو قاعدة بياناتك تتحوّل إلى لوحة معلومات على Power BI: مبنية، ومنظّفة، وبالمؤشرات التي تسأل عنها فعلًا.</p>
+                </article>
+
+                <article class="service-card">
+                    <h3>مشروع كامل</h3>
+                    <p>التنظيف والتحليل ولوحة المعلومات معًا: بيانات واحدة من الملف الخام إلى تقرير Power BI نهائي، مع سبب كل خطوة مكتوبًا في مكانه.</p>
+                </article>
+            </div>
+
+            <div class="services-cta">
+                <a href="https://wa.me/201093693837" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+                    كلّمني على واتساب
+                </a>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <div class="section-title">
+                <h2>مشاريع مختارة</h2>
+                <p>مشروع من SQL Server إلى Power BI، وثلاثة تحليلات بـPython، ولوحة معلومات Power BI لفقدان المشتركين، ومشروع أتمتة على Excel وVBA، كل واحد منها مكتوب كدراسة حالة والكود على GitHub.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- 1 -->
+                <article class="project-card">
+                    <div class="card-thumb">
+                        <img src="../thumb-indian.jpg" alt="صفحة نظرة عامة على المبيعات في لوحة Power BI: 250 ألف طلب، ومبيعات إجمالية 5.93 مليار روبية، منها 4.31 مليار من الإلكترونيات">
+                        <span class="type-tag pbi">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            SQL Server + Power BI
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h3>تحليلات المبيعات والعملاء في تجارة إلكترونية هندية</h3>
+                        <dl class="card-points">
+                            <dt>المشكلة</dt>
+                            <dd>250,000 طلب موزّعة على ثلاثة جداول SQL خام، بلا رؤية واحدة تحدّد أي الأقسام والعملاء والمنتجات تعتمد عليها المبيعات.</dd>
+                            <dt>ما فعلته</dt>
+                            <dd>نظّفت الجداول وتحقّقت من صحتها في SQL Server، وبنيت مخطط نجمة (star schema) عبر ثلاث واجهات عرض، ثم بنيت لوحة معلومات من ثلاث صفحات فوقه على Power BI.</dd>
+                            <dt>النتيجة</dt>
+                            <dd>5.93 مليار روبية مبيعات إجمالية، منها 4.74 مليار مسلّمة (79.95%). الإلكترونيات نحو 72.6% منها، و68% من العملاء اشتروا بأكثر من 50,000 روبية.</dd>
+                            <dt>الدليل</dt>
+                            <dd>سكربت التنظيف وصفحات اللوحة والكود كلها في المستودع.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>SQL Server</span>
+                            <span>T-SQL</span>
+                            <span>Power BI</span>
+                            <span>Star Schema</span>
+                        </div>
+                        <a href="case-indian-ecommerce.html" class="card-btn card-btn--stretched">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+                            اقرأ دراسة الحالة كاملة
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 2 -->
+                <article class="project-card">
+                    <div class="card-thumb">
+                        <img src="../thumb-laptop-catalog.jpg" alt="نتيجة تنظيف الكتالوج: 1,303 سجل خام اختُصرت إلى 1,243 صفًا نظيفًا، و16 حقلًا موحّدًا، وبلا قيم ناقصة، بعد حذف 29 صفًا مكررًا">
+                        <span class="type-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Jupyter Notebook
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h3>كتالوج لابتوبات — تنظيف البيانات</h3>
+                        <dl class="card-points">
+                            <dt>المشكلة</dt>
+                            <dd>1,303 سجل لابتوب خام فيها تكرارات وصيغ مختلطة ومواصفات غير موحّدة.</dd>
+                            <dt>ما فعلته</dt>
+                            <dd>نظّفتها ووحّدتها بـPython وPandas، وسجّلت سبب كل قرار، وكتبت التقرير الفني بجانب الـnotebook.</dd>
+                            <dt>النتيجة</dt>
+                            <dd>1,243 صفًا جاهزًا للتحليل على 16 حقلًا موحّدًا، بلا قيم ناقصة، بعد حذف 29 صفًا مكررًا، والأسعار بالروبية.</dd>
+                            <dt>الدليل</dt>
+                            <dd>الـnotebook والرسوم والتقرير المكتوب في المستودع.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>Data Cleaning</span>
+                            <span>Jupyter</span>
+                        </div>
+                        <a href="case-laptop-catalog.html" class="card-btn card-btn--stretched">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+                            اقرأ دراسة الحالة كاملة
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 3 -->
+                <article class="project-card">
+                    <div class="card-thumb">
+                        <img src="../thumb-gett.jpg" alt="رسم للطلبات الفاشلة حسب سبب الفشل: 7,307 طلبًا ألغاها العميل و3,409 رفضها النظام">
+                        <span class="type-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Jupyter Notebook
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Gett — تحليل الطلبات الفاشلة</h3>
+                        <dl class="card-points">
+                            <dt>المشكلة</dt>
+                            <dd>كانت الطلبات الفاشلة تُعرض كرقم واحد، وهذا يخفي الفرق بين عميل يلغي والنظام يرفض الطلب.</dd>
+                            <dt>ما فعلته</dt>
+                            <dd>قسّمت 10,716 طلبًا فاشلًا حسب السبب، وربطت سجلات توزيع السائقين، وطبّقت تصفية القيم الشاذة (IQR) على أوقات التوصيل، ونظرت في أين تتعطّل تقديرات الوصول (ETA).</dd>
+                            <dt>النتيجة</dt>
+                            <dd>7,307 من 10,716 فشلًا (68%) إلغاء من العملاء و3,409 (32%) رفض من النظام؛ و74% انتهت قبل تعيين سائق، والعملاء الذين لم يجدوا سائقًا ألغوا بعد وسيط 85 ثانية.</dd>
+                            <dt>الدليل</dt>
+                            <dd>كل رسم وكل خلية في الـnotebook يمكن إعادة إنتاجها من المستودع.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>EDA</span>
+                            <span>Visualization</span>
+                        </div>
+                        <a href="case-gett.html" class="card-btn card-btn--stretched">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+                            اقرأ دراسة الحالة كاملة
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 4 -->
+                <article class="project-card">
+                    <div class="card-thumb">
+                        <img src="../thumb-coursera.jpg" alt="رسم لاستهلاك الذاكرة لكل عمود قبل التحسين وبعده، حيث انخفض حجم البيانات من 10.5 ميجابايت إلى 0.43 ميجابايت">
+                        <span class="type-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Jupyter Notebook
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h3>رؤى عن المسار المهني لمتعلمي Coursera</h3>
+                        <dl class="card-points">
+                            <dt>المشكلة</dt>
+                            <dd>استبيان لـ19,158 متعلمًا كان ثقيلًا في التعامل وصعب المقارنة بين أعمدته.</dd>
+                            <dt>ما فعلته</dt>
+                            <dd>دقّقت 19,158 سجلًا بحثًا عن التكرارات والقيم الناقصة وغير الصحيحة، ثم قارنت نسب تغيير الوظيفة حسب الخبرة ومؤشر تطوّر المدينة وحالة التسجيل ونوع الشركة.</dd>
+                            <dt>النتيجة</dt>
+                            <dd>24.9% من 19,158 متعلمًا يبحثون عن وظيفة جديدة: 38.4% بين من لديهم 0 إلى 2 سنة خبرة مقابل 17.4% لمن لديهم 10 سنوات وأكثر، و51.0% في المدن ذات مؤشر التطور الأدنى مقابل 16.8% في المدن الأعلى.</dd>
+                            <dt>الدليل</dt>
+                            <dd>جدول الذاكرة قبل وبعد وكل الرسوم في الـnotebook.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>EDA</span>
+                            <span>Jupyter</span>
+                        </div>
+                        <a href="case-coursera.html" class="card-btn card-btn--stretched">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+                            اقرأ دراسة الحالة كاملة
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 5 -->
+                <article class="project-card">
+                    <div class="card-thumb">
+                        <img src="../thumb-churn.jpg" alt="صفحة النتائج الرئيسية في لوحة فقدان المشتركين: 6,687 عميلًا، و1,796 غادروا، ونسبة فقدان 26.86%، و66,094 دولارًا إيرادًا شهريًا مفقودًا">
+                        <span class="type-tag pbi">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            Power BI Dashboard
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h3>تدقيق تشخيصي لفقدان المشتركين — بيانات اتصالات</h3>
+                        <dl class="card-points">
+                            <dt>المشكلة</dt>
+                            <dd>6,687 عميلًا في خدمة اشتراك اتصالات، بلا رؤية واحدة لمن يغادر، ولماذا، وبكم يكلّف.</dd>
+                            <dt>ما فعلته</dt>
+                            <dd>بنيت لوحة معلومات من خمس صفحات على البيانات المنظّفة: النتائج الرئيسية، ونظرة عامة على الفقدان، ومن يغادر، والعقد والخدمة، والاستخدام والباقات.</dd>
+                            <dt>النتيجة</dt>
+                            <dd>26.86% نسبة فقدان: 1,796 عميلًا غادروا و66,094 دولارًا إيرادًا شهريًا مفقودًا. المنافسون السبب الأول بنسبة 45.51%، وعملاء الشهر بشهر يفقدون بنسبة 46.29% مقابل 2.78% لعقود السنتين.</dd>
+                            <dt>الدليل</dt>
+                            <dd>الصفحات الخمس والتقرير في المستودع.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>Power BI</span>
+                            <span>DAX</span>
+                            <span>Churn Analysis</span>
+                            <span>Segmentation</span>
+                        </div>
+                        <a href="case-churn.html" class="card-btn card-btn--stretched">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+                            اقرأ دراسة الحالة كاملة
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 6 -->
+                <article class="project-card">
+                    <div class="card-thumb">
+                        <img src="../thumb-bahrain.jpg" alt="ورقة الملخص التي بناها المصنّف: 10 ملفات مستوردة، و228,832 صفًا تمت معالجتها، و4,004,723,010 دينار بحريني واردات من بداية العام، و0.3380 دينار للكيلو">
+                        <span class="type-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Excel + VBA
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h3>واردات البحرين 2026 — أتمتة على Excel وVBA</h3>
+                        <dl class="card-points">
+                            <dt>المشكلة</dt>
+                            <dd>عشرة ملفات CSV شهرية من بوابة البحرين للبيانات المفتوحة تُجمَّع يدويًا كل شهر: نسخ ولصق، وفحص أعمدة يسهل تخطيه، وملخص يُبنى من الصفر.</dd>
+                            <dt>ما فعلته</dt>
+                            <dd>كتبت وحدة VBA تقرأ كل ملفات CSV في مجلد تختاره، وتفحص ترويسة كل ملف مقابل 15 عمودًا متوقعة، وتفصل الحقول بنفسها حتى تبقى الفاصلة داخل اسم السلعة داخل حقل واحد، ثم تنظّف البيانات وتبني الملخص وتصدّر PDF وتسجّل كل ملف.</dd>
+                            <dt>النتيجة</dt>
+                            <dd>228,832 سجلًا من عشرة أشهر في تشغيل واحد: 4,004,723,010 دينار بحريني واردات بمتوسط 0.3380 دينار للكيلو. و87,455 سجلًا (38%) فيها فاصلة داخل اسم السلعة تُفسد التقسيم البسيط، فتُخرج مجموعًا قدره 2,626,485,860 دينارًا بدل السنة كاملة.</dd>
+                            <dt>الدليل</dt>
+                            <dd>قالب المصنّف ووحدة VBA ومعجم البيانات في المستودع.</dd>
+                        </dl>
+                        <div class="tech-tags">
+                            <span>Excel</span>
+                            <span>VBA</span>
+                        </div>
+                        <a href="case-bahrain.html" class="card-btn card-btn--stretched">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+                            اقرأ دراسة الحالة كاملة
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact-wrapper">
+            <div class="section-title">
+                <h2>لنعمل معًا</h2>
+                <p>متاح لمشاريع تحليل البيانات بالعمل الحر، والاستشارات، والوظائف بدوام كامل.</p>
+            </div>
+
+            <div class="contact-grid">
+                <a href="https://www.linkedin.com/in/youssef-ashraf-data/" target="_blank" rel="noopener noreferrer" class="contact-box">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </div>
+                    <h4>LinkedIn</h4>
+                    <span>linkedin.com/in/<wbr>youssef-ashraf-data</span>
+                </a>
+
+                <a href="https://github.com/datawithyoussef" target="_blank" rel="noopener noreferrer" class="contact-box">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                    </div>
+                    <h4>GitHub</h4>
+                    <span>@datawithyoussef</span>
+                </a>
+
+                <button type="button" class="contact-box copy-email" aria-label="نسخ البريد الإلكتروني">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <h4>البريد الإلكتروني</h4>
+                    <span>youssef.ashraaf1<wbr>@gmail.com</span>
+                </button>
+
+                <a href="https://wa.me/201093693837" target="_blank" rel="noopener noreferrer" class="contact-box">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+                    </div>
+                    <h4>واتساب</h4>
+                    <span>تواصل على واتساب</span>
+                </a>
+
+                <div class="contact-box">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                    </div>
+                    <h4>الموقع</h4>
+                    <span>القاهرة، مصر</span>
+                </div>
+            </div>
+            <div id="work-with-me" class="cta-band">
+                <p>
+                    لو بياناتك متفرقة بين جداول وملفات وتقارير نصف مكتملة، وتريد منها إجابات تساعد قرارك فعلًا، كلّمني. قُل لي ما تحاول معرفته، وأنا أقول لك ما يحتاجه الأمر.
+                </p>
+                <div class="cta-actions">
+                    <button type="button" class="btn-primary copy-email" aria-label="نسخ البريد الإلكتروني">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                            <polyline points="3 7 12 13 21 7"></polyline>
+                        </svg>
+                        راسلني على البريد
+                    </button>
+                    <a href="https://wa.me/201093693837" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+                        كلّمني على واتساب
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p><span dir="ltr">© 2026</span> يوسف أشرف — بورتفوليو محلل بيانات</p>
+        </footer>
+
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+            <img id="lightbox-img" src="" alt="معاينة المشروع">
+        </div>
+
+        <script>
+            (function initStickyCta() {
+                const sticky = document.getElementById('stickyCta');
+                const closing = document.getElementById('work-with-me');
+                if (!sticky) return;
+
+                function update() {
+                    const pastHero = window.scrollY > 480;
+                    let atEnd = false;
+                    if (closing) {
+                        atEnd = closing.getBoundingClientRect().top < window.innerHeight - 80;
+                    }
+                    sticky.classList.toggle('visible', pastHero && !atEnd);
+                }
+
+                window.addEventListener('scroll', update, { passive: true });
+                window.addEventListener('resize', update);
+                update();
+            })();
+
+            const avatarCandidates = ['../d33441cd.jpeg', '../d33441cd.png', '../d33441cd.webp', '../d33441cd.JPG', '../d33441cd.JPEG', '../d33441cd.PNG', '../d33441cd'];
+            let avatarTryIndex = 0;
+
+            function tryNextAvatarExt(img) {
+                if (avatarTryIndex < avatarCandidates.length) {
+                    img.src = avatarCandidates[avatarTryIndex++];
+                } else {
+                    img.style.display = 'none';
+                    if (img.nextElementSibling) {
+                        img.nextElementSibling.style.display = 'flex';
+                    }
+                }
+            }
+
+            function openLightbox(src) {
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightbox-img');
+                if (lightbox && lightboxImg && src) {
+                    lightboxImg.src = src;
+                    lightbox.classList.add('open');
+                }
+            }
+
+            function closeLightbox() {
+                const lightbox = document.getElementById('lightbox');
+                if (lightbox) {
+                    lightbox.classList.remove('open');
+                }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                }
+            });
+
+            const CONTACT_EMAIL = 'youssef.ashraaf1@gmail.com';
+
+            function showCopyToast(message) {
+                let toast = document.getElementById('copyToast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'copyToast';
+                    toast.className = 'copy-toast';
+                    toast.setAttribute('role', 'status');
+                    toast.setAttribute('aria-live', 'polite');
+                    document.body.appendChild(toast);
+                }
+                toast.textContent = message;
+                void toast.offsetWidth;
+                toast.classList.add('visible');
+                clearTimeout(showCopyToast.timer);
+                showCopyToast.timer = setTimeout(() => {
+                    toast.classList.remove('visible');
+                }, 2400);
+            }
+
+            function legacyCopy(text) {
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.top = '-1000px';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                let ok = false;
+                try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+                document.body.removeChild(area);
+                return ok;
+            }
+
+            function selectEmailText() {
+                const target = document.querySelector('.contact-box.copy-email span');
+                if (!target) return;
+                const range = document.createRange();
+                range.selectNodeContents(target);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }
+
+            async function copyContactEmail() {
+                let ok = false;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    try {
+                        await navigator.clipboard.writeText(CONTACT_EMAIL);
+                        ok = true;
+                    } catch (err) { ok = false; }
+                }
+                if (!ok) ok = legacyCopy(CONTACT_EMAIL);
+                if (ok) {
+                    showCopyToast('تم نسخ البريد الإلكتروني');
+                } else {
+                    selectEmailText();
+                    showCopyToast('تعذّر النسخ تلقائيًا. تم تحديد العنوان.');
+                }
+            }
+
+            document.querySelectorAll('.copy-email').forEach((el) => {
+                el.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    copyContactEmail();
+                });
+            });
+        </script>
+    </body>
+</html>

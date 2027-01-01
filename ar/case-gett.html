@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لماذا تفشل الطلبات؟ تحليل الطلبات الفاشلة في Gett | يوسف أشرف</title>
+    <meta name="description" content="تحليل 10,716 طلبًا فاشلًا و334,363 عرض سائق في Gett UK: أين يحدث الفشل، ومتى، وما الذي يمكن لعمليات التشغيل تغييره.">
+    <meta name="author" content="Youssef Ashraf">
+    <meta name="theme-color" content="#090d16">
+    <link rel="canonical" href="https://datawithyoussef.github.io/ar/case-gett.html">
+    <link rel="alternate" hreflang="ar" href="https://datawithyoussef.github.io/ar/case-gett.html">
+    <link rel="alternate" hreflang="en" href="https://datawithyoussef.github.io/case-gett.html">
+    <link rel="alternate" hreflang="x-default" href="https://datawithyoussef.github.io/case-gett.html">
+                        
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Youssef Ashraf">
+    <meta property="og:title" content="لماذا تفشل الطلبات؟ تحليل الطلبات الفاشلة في Gett">
+    <meta property="og:description" content="تحليل 10,716 طلبًا فاشلًا و334,363 عرض سائق في Gett UK: أين يحدث الفشل، ومتى، وما الذي يمكن لعمليات التشغيل تغييره.">
+    <meta property="og:url" content="https://datawithyoussef.github.io/ar/case-gett.html">
+    <meta property="og:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="لماذا تفشل الطلبات؟ تحليل الطلبات الفاشلة في Gett">
+    <meta name="twitter:description" content="تحليل 10,716 طلبًا فاشلًا و334,363 عرض سائق في Gett UK: أين يحدث الفشل، ومتى، وما الذي يمكن لعمليات التشغيل تغييره.">
+    <meta name="twitter:image" content="https://datawithyoussef.github.io/og-portrait.jpg">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../case-study.css">
+    <link rel="stylesheet" href="../rtl.css">
+    <script data-goatcounter="https://datawithyoussef.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+    <script src="../lang.js"></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="../index.html">يوسف أشرف</a>
+        <div class="topbar-actions"><a class="lang-switch" href="../case-gett.html" hreflang="en" lang="en">English</a><a class="back-link" href="../index.html">العودة إلى البورتفوليو</a></div>
+    </header>
+
+    <main>
+        <p class="eyebrow">دراسة حالة &middot; تحليل استكشافي</p>
+        <h1>لماذا تفشل الطلبات؟ نظرة على الطلبات الفاشلة في Gett (المملكة المتحدة)</h1>
+        <p class="lede">10,716 طلب رحلة فاشلًا و334,363 عرض سائق. كانت الطلبات الفاشلة تُعرض كرقم واحد، وهذا يخفي الفرق بين عميل يستسلم ونظام يرفض الطلب. هذا المشروع يفصل بين الاثنين ويحدد أين يمكن لعمليات التشغيل أن تتدخل.</p>
+
+        <ul class="chips">
+            <li>Python</li>
+            <li>Pandas</li>
+            <li>Matplotlib</li>
+            <li>Seaborn</li>
+            <li>Jupyter Notebook</li>
+        </ul>
+
+        <div class="stats">
+            <div class="stat"><b>10,716</b><span>طلب فاشل</span></div>
+            <div class="stat"><b>334,363</b><span>عرض سائق</span></div>
+            <div class="stat"><b>74%</b><span>انتهت قبل تعيين سائق</span></div>
+            <div class="stat"><b>85 ثانية</b><span>وسيط الانتظار قبل الإلغاء</span></div>
+        </div>
+
+        <div class="actions">
+            <a class="btn-secondary" href="../index.html">العودة إلى البورتفوليو</a>
+        </div>
+
+        <section class="cs-section">
+            <h2>الطلب</h2>
+            <p>عندما يفتح أحدهم تطبيق نقل ويطلب سيارة، فالأغلب أن الطلب ينجح. هذا المشروع يتناول المرات التي لا ينجح فيها: لماذا يفشل الطلب، ومتى يفشل، وأين يمكن لفريق التشغيل أن يتدخل لاستعادة جزء من هذا الطلب.</p>
+            <p>الخلاصة القصيرة أن المشكلة تبدأ قبل أن يُعيَّن سائق أصلًا. الرحلة نفسها نادرًا ما تكون هي ما يفشل.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>البيانات</h2>
+            <p><strong>data_orders.csv</strong> يحتوي 10,716 طلبًا فاشلًا ولا شيء غيرها. لا يوجد صف لأي رحلة مكتملة، وهذا يعني أن نسبة الفشل الحقيقية لا يمكن قياسها من هذا الملف وحده.</p>
+            <p><strong>data_offers.csv</strong> هو سجل التوزيع: 334,363 صفًا، صف واحد لكل عرض سائق على كل طلب، ويغطي 97,967 طلبًا مختلفًا. هذا الجدول هو ما يجعل الحديث عن ما حدث قبل أن يموت الطلب ممكنًا.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما فعلته</h2>
+            <ol class="steps">
+                <li><h3>دقّقت البيانات الخام</h3><p>أظهر عدد القيم الناقصة في كل عمود أن 73.7% من الصفوف بلا وقت وصول متوقع (ETA). وأثبت التدقيق أن هذا بنيوي وليس عشوائيًا: وقت الوصول لا يوجد إلا إذا عُيّن سائق، ولا يوجد لدى أي من الطلبات الـ7,902 التي لم يُعيَّن لها سائق.</p></li>
+                <li><h3>قسّمت الفشل حسب السبب وحالة السائق</h3><p>جدول تقاطعي بين سبب الفشل وتعيين السائق أظهر أي أنواع الفشل يحدث قبل التعيين وأيها بعده.</p></li>
+                <li><h3>رسمت الفشل حسب الساعة</h3><p>حجم الفشل حسب ساعة اليوم، مع نسبة رفض النظام في كل ساعة، للفصل بين قصة طلب وقصة معروض.</p></li>
+                <li><h3>قِست الوقت حتى الإلغاء</h3><p>قارنت أوقات الإلغاء بين الطلبات التي فيها سائق وتلك التي بلا سائق، بعد حذف القيم الشاذة بقاعدة IQR داخل كل مجموعة، حتى لا يحرّك انتظار واحد متطرف المتوسط.</p></li>
+                <li><h3>حلّلت سجل العروض</h3><p>عددت الطلبات الفاشلة التي لم يصبها عرض سائق واحد، وكم سائقًا رأى طلبًا رُفض في النهاية.</p></li>
+            </ol>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما تقوله البيانات</h2>
+            <ul class="findings">
+                <li><b>7,307 من 10,716 فشلًا (68%) إلغاء من العملاء</b>، و3,409 (32%) رفض من النظام. مشكلتان مختلفتان كانتا تُحسبان كواحدة.</li>
+                <li><b>74% من كل الفشل (7,902 طلب) انتهى قبل تعيين سائق.</b> رفض النظام بلا سائق شبه دائمًا: 3,406 من 3,409. أما إلغاء العملاء فينقسم العكس: 61.5% منه يحدث قبل التعيين.</li>
+                <li>الناس لا تنتظر طويلًا وليس هناك ما يحدث. عندما لا يُعيَّن سائق، <b>يلغي العميل الوسيط بعد 85 ثانية</b>. وبعد أن يصبح السائق في الطريق يرتفع الوسيط إلى 110 ثوانٍ، لأن هناك وعدًا ملموسًا يستحق الانتظار.</li>
+                <li>الفشل يتكدس عند <b>الثامنة صباحًا وبين التاسعة ومنتصف الليل</b>. وفي الليل ترتفع نسبة رفض النظام من 27.6% إلى 38.1%، وهذا يشير إلى معروض سائقين أقل لا إلى طلب أكبر.</li>
+                <li><b>3,106 طلبات فاشلة (29%) لم يصبها عرض سائق واحد</b>، والطلبات المرفوضة التي وصلتها عروض عُرضت على نحو خمسة سائقين لكل طلب، ولم يقبلها أحد.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما لا تستطيع أن تقوله</h2>
+            <ul class="limits">
+                <li>ملف الطلبات يحتوي الطلبات الفاشلة فقط، فنسبة الفشل 7.8% تقدير مبني على التقاطع مع سجل التوزيع، وليست نسبة مقيسة.</li>
+                <li>البيانات فيها ساعات اليوم ولا فيها تواريخ، فلا مقارنة بين أيام الأسبوع ولا موسمية.</li>
+                <li>ساعات الذروة فيها فشل أكثر بطبيعتها. ومن دون إجمالي الطلبات في كل ساعة، يستطيع التحليل أن يقول متى يكون الفشل أكثر عددًا، لا متى يكون أكثر احتمالًا.</li>
+                <li>لا توجد بيانات عن مستوى السائق أو موقع الالتقاط، فالتوصيات هنا أفكار مدعومة تستحق الاختبار، لا حلول مضمونة.</li>
+            </ul>
+        </section>
+
+        <section class="cs-section">
+            <h2>ما سأفعله بعد ذلك</h2>
+            <p>ينتهي التحليل بست توصيات عملية. اثنتان منهما تحملان معظم الوزن: الوصول إلى تعيين مؤكد في نحو 90 ثانية، لأن عندها يستسلم العملاء، واختبار حافز لوردية ليلية، لأن نسبة الرفض في الليل هي أوضح إشارة على المعروض في هذه البيانات.</p>
+            <p>الاثنتان تجربتان تُجرَّبان مقابل مجموعة ضابطة، لا نتائج تُعلَن. البيانات تُظهر أين تنظر، والخطوة التالية هي قياس ما إذا كان التصرف هناك يحرّك الرقم.</p>
+        </section>
+
+        <section class="cs-report">
+            <p>التقرير الكامل، بكل جدول ورسم</p>
+            <a class="btn-report" href="../reports/gett-failed-orders-report-ar.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                افتح التقرير العربي الكامل (PDF)
+            </a>
+            <p>أو، إذا أردت النظر في الكود</p>
+            <a class="btn-secondary" href="https://github.com/datawithyoussef/Gett-Failed-Orders-Analysis" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                افتح الكود على GitHub
+            </a>
+        </section>
+
+        <div class="actions" style="justify-content: center; margin-top: 2.6rem; margin-bottom: 0;">
+            <a class="btn-secondary" href="../index.html">العودة إلى البورتفوليو</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p><span dir="ltr">&copy; 2026</span> يوسف أشرف &middot; <a href="../index.html">البورتفوليو</a> &middot; <a href="mailto:youssef.ashraaf1@gmail.com">youssef.ashraaf1@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>
