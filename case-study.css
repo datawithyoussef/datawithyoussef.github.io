@@ -438,3 +438,24 @@ footer a:hover { color: var(--accent); }
   .finding-card h3 { font-size: 1rem; }
   .finding-card p, .finding-card p.finding-rec { font-size: 0.9rem; }
 }
+
+/* Language switch */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.46rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.13);
+  color: var(--accent);
+  font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.lang-switch:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #090d16;
+}
