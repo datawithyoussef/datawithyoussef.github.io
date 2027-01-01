@@ -8,17 +8,11 @@
   var KEY = 'youssef-site-lang';
   var current = document.documentElement.getAttribute('lang');
 
-  /* Behaviour switches. Set askOnEveryPage to true to show the language page on
-     every arrival, and askOnEveryPageWithChoice to true to show it even when a
-     choice is already stored. */
-  var askOnEveryPage = false;
-  var askOnEveryPageWithChoice = false;
-
   var path = location.pathname;
   var inAr = path.indexOf('/ar/') !== -1;
   var file = path.split('/').pop();
   if (!file || file.indexOf('.html') === -1) { file = 'index.html'; }
-  var isHome = file === 'index.html';
+  var isSiteRoot = path === '/' || path === '/index.html';
 
   function stored() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -40,7 +34,7 @@
     + '.lang-gate::before{content:"";position:fixed;top:-180px;left:50%;transform:translateX(-50%);width:850px;height:520px;'
     + 'background:radial-gradient(circle,rgba(56,189,248,0.16) 0%,rgba(9,13,22,0) 70%);pointer-events:none}'
     + '.lang-gate__inner{position:relative;width:100%;max-width:820px;text-align:center}'
-    + '.lang-gate__photo{display:block;width:132px;height:132px;margin:0 auto 1.2rem;border-radius:50%;'
+    + '.lang-gate__photo{display:block;width:450px;height:450px;margin:0 auto 1.2rem;border-radius:50%;'
     + 'object-fit:cover;border:3px solid #38bdf8;box-shadow:0 0 34px rgba(56,189,248,0.42);background:#151e30}'
     + '.lang-gate__name{font-family:"Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;font-weight:800;'
     + 'font-size:clamp(1.1rem,2.4vw,1.35rem);color:#f8fafc;letter-spacing:-0.2px;margin:0 0 0.5rem}'
@@ -56,9 +50,10 @@
     + '.lang-gate__label{font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif;font-weight:800;'
     + 'font-size:clamp(1.5rem,4vw,2rem);line-height:1.2}'
     + '.lang-gate__sub{font-family:"IBM Plex Sans Arabic","Inter",sans-serif;font-size:0.92rem;opacity:0.8;line-height:1.5}'
-    + '@media (max-width:560px){.lang-gate__photo{width:104px;height:104px;margin-bottom:1rem}'
+    + '@media (max-width:560px){.lang-gate__photo{width:min(440px,calc(100vw - 35px));height:min(440px,calc(100vw - 35px));margin-bottom:1rem}'
     + '.lang-gate__choices{grid-template-columns:1fr}'
-    + '.lang-gate__choice{padding:2rem 1rem}}';
+    + '.lang-gate__choice{padding:2rem 1rem}}'
+    + '@media (max-height:720px){.lang-gate{overflow-y:auto;align-items:flex-start}.lang-gate__inner{margin:auto 0}}';
 
   function buildGate() {
     var style = document.createElement('style');
@@ -112,8 +107,12 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var choice = stored();
+    var sameSiteReferrer = false;
+    try {
+      sameSiteReferrer = !!document.referrer && new URL(document.referrer).origin === location.origin;
+    } catch (e) {}
 
-    var ask = (askOnEveryPage || (isHome && !choice)) || (askOnEveryPageWithChoice && isHome);
+    var ask = isSiteRoot && (!choice || !sameSiteReferrer);
     if (ask) {
       buildGate();
     }
